@@ -1,15 +1,17 @@
 {
-  "version": "3.4.11",
-  "releaseDate": "2026-11-30",
-  "title": "AuditSoft v3.4.11: Thư Xác Nhận Theo Mẫu Mới, Chạy Lại GLV Đã Điền, Chuẩn Bị Dùng Mẫu Công Ty Khác",
+  "version": "3.5.0",
+  "releaseDate": "2026-12-03",
+  "title": "AuditSoft v3.5.0: Sửa Lỗi Nghiệp Vụ 12 Phần Hành, Chọn Mẫu Theo Quy Chế PACO, Hồ Sơ Đợt 1 Đúng Cột",
   "changelog": [
-    "Thư xác nhận D152, D352, E152, E252, F152, H148 theo bộ mẫu mới của công ty, có bản Việt-Anh và Việt-Hoa. Thư ngân hàng điền sẵn số tài khoản, để trống số dư cho ngân hàng tự ghi. Đối tác có số dư cả hai chiều thì in \"số dư chính / số dư chiều ngược lại\".",
-    "Bảng thủ tục x20 nhóm E, F, G: thủ tục máy đã làm được một phần theo sổ (E100 lãi vay, E200 số dư 331, E300 thuế GTGT đầu vào, E400 bảo hiểm, F100 lợi nhuận kết chuyển) ghi \"máy làm một phần\", tô vàng, chờ KTV, không tính là đã xong.",
-    "Chạy lại phần hành vào GLV đã điền (file đã mang tên khách hàng): D100 không còn báo lỗi không điền được, D600 không còn bỏ qua sheet D 690 và D 692.",
-    "Bên trong: 13 phần hành và G500 ghi GLV theo bản đồ ô của từng mẫu thay cho địa chỉ ô cố định, để sau này dùng được bộ mẫu GLV của công ty kiểm toán khác. Số liệu, công thức và câu chữ trên GLV mẫu hiện tại không đổi."
+    "Hồ sơ cả năm không còn cộng chứng từ sau ngày kết thúc niên độ: sổ nạp kéo sang tháng 1 năm sau để làm cut-off, phần đó chỉ dùng cho giấy cut-off, không cộng vào số năm nay ở D100, D200, D500, D600, D700, E300, F100, G100, G200. Hồ sơ đợt 1 không ghi các giấy cut-off.",
+    "Giấy chọn mẫu D100, D600, D700, G200 và G100 (thêm TK 521) chọn theo Quy chế chọn mẫu PACO. Chưa nhập mức trọng yếu thực hiện thì giấy để trống và ghi việc cho KTV; từ 10 nghiệp vụ trở xuống thì kê hết. Máy không còn tự ghi dấu \"P\" thay KTV.",
+    "D500 tồn kho: D 510 cộng hàng tồn kho theo số thuần, dự phòng ghi số âm. Hồ sơ cả năm ghi số XNT vào khối Đợt 2 của D553, hàng hóa 156 sang bảng riêng. Giá xuất kho ở D555 tính đủ các tháng, thành phẩm ghi đúng khối; mặt hàng không tính được giá thì kê cho KTV. D556.1 không tự kết luận khi chưa có bảng giá thành. D557 kê mã hàng chậm luân chuyển.",
+    "Hồ sơ đợt 1: công thức của mẫu không còn trỏ vào cột cuối kỳ đã bỏ trống mà trỏ sang cột \"kiểm toán đợt 1\" (G191.chonmau, E 320...). Nhãn ngày ghi theo ngày khóa sổ đợt 1.",
+    "E100 vay: tài khoản vay dài hạn có chữ \"ngân hàng\" không còn bị xếp nhầm sang ngắn hạn. Thư xác nhận vay ghép theo số hợp đồng. Không còn đề xuất bút toán chuyển 3412 sang 3411. Mã số dòng vay trên E 120 theo chế độ kế toán của hồ sơ (TT 200 hoặc TT 99).",
+    "D300, E200 công nợ: không tự đặt ra số dư khách hàng khi thiếu dữ liệu. Nợ quá hạn đủ 365 ngày trích dự phòng 50% theo TT 48. Kết quả chốt tuổi nợ 131 và 331 lưu riêng, dùng được cho cả D300 và E200. File D300 có thêm D 410, D 420, D451 cho phải thu nội bộ, phải thu khác, tạm ứng. E200 ghi bút toán điều chỉnh vào đúng một dòng."
   ],
-  "downloadUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.4.11/AuditSoft-3.4.11-Setup.exe",
-  "portableUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.4.11/AuditSoft-3.4.11-Portable.exe",
-  "sha256": "093f9f8ae91b27f46cdee8b9eee1a8310d47872cb86064365510242e05b37858",
-  "signature": "uGlIK78Mp4WOQGelStjNmoo_XF1SrwhcQbAUgsvwjy1amAu4tnXPm62st4yoaUi6U6U7m6xx6zhEhaqrWZpPBg"
+  "downloadUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.0/AuditSoft-3.5.0-Setup.exe",
+  "portableUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.0/AuditSoft-3.5.0-Portable.exe",
+  "sha256": "87f619c2618290d1c11c7af74339336d4139d9a051c215f315dbfe29d9bd759c",
+  "signature": "2_6qyokNk9QImr7YvfmiD4alThTbs59zofnqv9siX1t9dtHRbw9Ha65f813wQ6izUK6fAQAxeyTpbxgQH06dBA"
 }
