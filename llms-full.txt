@@ -144,6 +144,8 @@
 - Quản lý thuế từ 01/7/2026: điểm mới NĐ 252/2026 và TT 89/2026: https://tenstartup.com/cam-nang/quan-ly-thue-nghi-dinh-252-2026/
 - Xử phạt thuế, hóa đơn 2026: điểm mới NĐ 310/2025 và NĐ 291/2026: https://tenstartup.com/cam-nang/xu-phat-thue-hoa-don-2026/
 - Xử phạt kế toán, kiểm toán độc lập: NĐ 132/2026 và NĐ 228/2025: https://tenstartup.com/cam-nang/xu-phat-ke-toan-kiem-toan-2026/
+- Checklist khóa sổ kế toán cuối năm 2026: làm gì trước, làm gì sau: https://tenstartup.com/cam-nang/khoa-so-ke-toan-cuoi-nam-2026/
+- Đối chiếu hóa đơn điện tử đầu vào đầu ra cuối năm, làm sao cho nhanh mà không sót: https://tenstartup.com/cam-nang/doi-chieu-hoa-don-dien-tu-cuoi-nam/
 
 ## Câu hỏi thường gặp
 - Dữ liệu tài chính có bị đưa lên máy chủ không? Không. Sổ sách, hóa đơn và tờ khai được xử lý và lưu trên máy của bạn. InvoiceDesk và TaxInsight kết nối thẳng tới cổng của Cục Thuế bằng tài khoản của bạn để tải dữ liệu về. Trợ lý AI trong AuditSoft và InvoiceDesk là tùy chọn: chỉ khi bạn bật và nhập API key Gemini của mình, phần nội dung cần phân tích mới được gửi tới Google.

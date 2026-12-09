@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Đối chiếu hóa đơn điện tử đầu vào đầu ra cuối năm, làm sao cho nhanh mà không sót</title>
+  <meta name="description" content="Cách đối chiếu hóa đơn điện tử đầu vào, đầu ra cuối năm nhanh mà không sót dòng: tải đủ hóa đơn từ Cổng HĐĐT, dò chênh lệch, xử lý hóa đơn điều chỉnh và hóa đơn hủy.">
+  <meta name="keywords" content="đối chiếu hóa đơn điện tử cuối năm, đối chiếu hóa đơn đầu vào đầu ra, đối soát hóa đơn điện tử, cổng hóa đơn điện tử, hóa đơn điều chỉnh, hóa đơn thay thế, hóa đơn hủy">
+  <meta name="author" content="TenStartup">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Facebook SEO -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Đối chiếu hóa đơn điện tử đầu vào đầu ra cuối năm, làm sao cho nhanh mà không sót">
+  <meta property="og:description" content="Cách đối chiếu hóa đơn điện tử đầu vào, đầu ra cuối năm nhanh mà không sót dòng: tải đủ hóa đơn từ Cổng HĐĐT, dò chênh lệch, xử lý hóa đơn điều chỉnh và hóa đơn hủy.">
+  <meta property="og:url" content="https://tenstartup.com/cam-nang/doi-chieu-hoa-don-dien-tu-cuoi-nam/">
+  <meta property="og:image" content="https://tenstartup.com/assets/og-suite.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Đối chiếu hóa đơn điện tử đầu vào đầu ra cuối năm, làm sao cho nhanh mà không sót">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="TenStartup">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Đối chiếu hóa đơn điện tử đầu vào đầu ra cuối năm, làm sao cho nhanh mà không sót">
+  <meta name="twitter:description" content="Cách đối chiếu hóa đơn điện tử đầu vào, đầu ra cuối năm nhanh mà không sót dòng: tải đủ hóa đơn từ Cổng HĐĐT, dò chênh lệch, xử lý hóa đơn điều chỉnh và hóa đơn hủy.">
+  <meta name="twitter:image" content="https://tenstartup.com/assets/og-suite.png">
+
+  <!-- LLM Context Link -->
+  <link rel="alternate" type="text/markdown" title="LLM Context" href="https://tenstartup.com/llms.txt">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://tenstartup.com/cam-nang/doi-chieu-hoa-don-dien-tu-cuoi-nam/#article",
+      "headline": "Đối chiếu hóa đơn điện tử đầu vào đầu ra cuối năm, làm sao cho nhanh mà không sót",
+      "description": "Cách đối chiếu hóa đơn điện tử đầu vào, đầu ra cuối năm nhanh mà không sót dòng: tải đủ hóa đơn từ Cổng HĐĐT, dò chênh lệch, xử lý hóa đơn điều chỉnh và hóa đơn hủy.",
+      "datePublished": "2026-12-09T08:00:00+07:00",
+      "dateModified": "2026-12-09T08:00:00+07:00",
+      "author": {
+        "@type": "Organization",
+        "name": "TenStartup",
+        "url": "https://tenstartup.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "TenStartup",
+        "url": "https://tenstartup.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://tenstartup.com/assets/tenstartup-mark.svg"
+        }
+      },
+      "image": "https://tenstartup.com/assets/og-suite.png",
+      "inLanguage": "vi-VN",
+      "mainEntityOfPage": "https://tenstartup.com/cam-nang/doi-chieu-hoa-don-dien-tu-cuoi-nam/",
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "InvoiceDesk",
+        "url": "https://tenstartup.com/tools/invoicedesk/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://tenstartup.com/cam-nang/doi-chieu-hoa-don-dien-tu-cuoi-nam/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Trang Chủ",
+          "item": "https://tenstartup.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "InvoiceDesk",
+          "item": "https://tenstartup.com/tools/invoicedesk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Đối chiếu hóa đơn điện tử cuối năm",
+          "item": "https://tenstartup.com/cam-nang/doi-chieu-hoa-don-dien-tu-cuoi-nam/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="canonical" href="https://tenstartup.com/cam-nang/doi-chieu-hoa-don-dien-tu-cuoi-nam/">
+  <script type="speculationrules">
+  {"prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/assets/*"}}, {"not": {"selector_matches": "[target=_blank], [download]"}}]}, "eagerness": "moderate"}]}
+  </script>
+
+  <!-- Fonts & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/theme.css?v=3.2.1">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../../" class="nav-brand">
+        <img src="../../assets/tenstartup-mark.svg" alt="" width="28" height="28">
+        <span class="nav-brand-text">
+          <span class="nav-brand-name">TenStartup</span>
+          <span class="nav-brand-sub">Phần mềm kế toán, kiểm toán, thuế</span>
+        </span>
+      </a>
+
+      <ul class="nav-menu">
+        <li class="nav-item nav-dropdown">
+          <button class="nav-link nav-dropdown-toggle" type="button" popovertarget="navMenuProducts" aria-controls="navMenuProducts" style="color: var(--accent-primary);">
+            <span>Sản phẩm</span>
+            <svg class="nav-dropdown-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="navMenuProducts" class="nav-dropdown-menu" popover="auto">
+            <a href="../../tools/auditsoft/" class="nav-dropdown-item ">
+              <div class="nav-dropdown-icon">
+                <img src="../../assets/auditsoft.svg" alt="" width="24" height="24">
+              </div>
+              <div class="nav-dropdown-content">
+                <div class="nav-dropdown-title">AuditSoft</div>
+                <div class="nav-dropdown-desc">Hồ sơ kiểm toán BCTC từ sổ NKC đến Giấy làm việc VACPA</div>
+              </div>
+            </a>
+            <a href="../../tools/invoicedesk/" class="nav-dropdown-item ">
+              <div class="nav-dropdown-icon">
+                <img src="../../assets/invoicedesk.png" alt="" width="24" height="24">
+              </div>
+              <div class="nav-dropdown-content">
+                <div class="nav-dropdown-title">InvoiceDesk</div>
+                <div class="nav-dropdown-desc">Tải và đối soát hóa đơn điện tử cả năm từ Cổng HĐĐT</div>
+              </div>
+            </a>
+            <a href="../../tools/taxinsight/" class="nav-dropdown-item ">
+              <div class="nav-dropdown-icon">
+                <img src="../../assets/taxinsight.svg" alt="" width="24" height="24">
+              </div>
+              <div class="nav-dropdown-content">
+                <div class="nav-dropdown-title">TaxInsight</div>
+                <div class="nav-dropdown-desc">Tải tờ khai, giấy nộp tiền và đối chiếu nghĩa vụ thuế</div>
+              </div>
+            </a>
+            <a href="../../tools/vietstock/" class="nav-dropdown-item ">
+              <div class="nav-dropdown-icon">
+                <img src="../../assets/vietstock-mark.svg" alt="" width="24" height="24">
+              </div>
+              <div class="nav-dropdown-content">
+                <div class="nav-dropdown-title">Vietstock TP <span>· Công cụ khác</span></div>
+                <div class="nav-dropdown-desc">Phân tích giao dịch liên kết theo NĐ 132/2020/NĐ-CP</div>
+              </div>
+            </a>
+          </div>
+        </li>
+        <li><a href="../../#pricing" class="nav-link">Bảng giá</a></li>
+        <li class="nav-item nav-dropdown">
+          <button class="nav-link nav-dropdown-toggle" type="button" popovertarget="navMenuGuides" aria-controls="navMenuGuides">
+            <span>Tài liệu</span>
+            <svg class="nav-dropdown-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="navMenuGuides" class="nav-dropdown-menu" popover="auto">
+            <a href="../../cam-nang/so-khop-nkc/" class="nav-dropdown-item ">
+              <div class="nav-dropdown-content">
+                <div class="nav-dropdown-title">Cẩm nang so khớp NKC</div>
+                <div class="nav-dropdown-desc">Đối chiếu sổ NKC và hồ sơ kiểm toán</div>
+              </div>
+            </a>
+            <a href="../../cam-nang/tai-hoa-don-dien-tu-ca-nam/" class="nav-dropdown-item ">
+              <div class="nav-dropdown-content">
+                <div class="nav-dropdown-title">Tải hóa đơn điện tử cả năm</div>
+                <div class="nav-dropdown-desc">Mua vào, bán ra, máy tính tiền từ Cổng HĐĐT</div>
+              </div>
+            </a>
+            <a href="../../cam-nang/tai-to-khai-khong-can-usb-token/" class="nav-dropdown-item ">
+              <div class="nav-dropdown-content">
+                <div class="nav-dropdown-title">Tải tờ khai không cần USB Token</div>
+                <div class="nav-dropdown-desc">Tờ khai và giấy nộp tiền C1-02/NS</div>
+              </div>
+            </a>
+            <a href="../../cam-nang/ra-soat-thanh-toan-tien-mat-5-trieu/" class="nav-dropdown-item ">
+              <div class="nav-dropdown-content">
+                <div class="nav-dropdown-title">Rà soát chi tiền mặt từ 5 triệu</div>
+                <div class="nav-dropdown-desc">NĐ 181/2025/NĐ-CP và chi phí không được trừ</div>
+              </div>
+            </a>
+            <a href="../../cam-nang/chon-mau-kiem-toan-vsa-530/" class="nav-dropdown-item ">
+              <div class="nav-dropdown-content">
+                <div class="nav-dropdown-title">Chọn mẫu kiểm toán VSA 530</div>
+                <div class="nav-dropdown-desc">Cỡ mẫu, hệ số R và khoảng cách mẫu MUS</div>
+              </div>
+            </a>
+            <a href="../../cam-nang/hoa-don-dien-tu-nghi-dinh-254-2026/" class="nav-dropdown-item ">
+              <div class="nav-dropdown-content">
+                <div class="nav-dropdown-title">Hóa đơn điện tử theo NĐ 254/2026</div>
+                <div class="nav-dropdown-desc">Thay NĐ 123/2020 từ 01/7/2026</div>
+              </div>
+            </a>
+            <a href="../../cam-nang/quan-ly-thue-nghi-dinh-252-2026/" class="nav-dropdown-item ">
+              <div class="nav-dropdown-content">
+                <div class="nav-dropdown-title">Quản lý thuế theo NĐ 252/2026</div>
+                <div class="nav-dropdown-desc">TT 89/2026 thay TT 80/2021 từ 01/7/2026</div>
+              </div>
+            </a>
+            <a href="../../cam-nang/xu-phat-thue-hoa-don-2026/" class="nav-dropdown-item ">
+              <div class="nav-dropdown-content">
+                <div class="nav-dropdown-title">Xử phạt thuế, hóa đơn 2026</div>
+                <div class="nav-dropdown-desc">NĐ 310/2025 và NĐ 291/2026 sửa NĐ 125</div>
+              </div>
+            </a>
+            <a href="../../cam-nang/xu-phat-ke-toan-kiem-toan-2026/" class="nav-dropdown-item ">
+              <div class="nav-dropdown-content">
+                <div class="nav-dropdown-title">Xử phạt kế toán, kiểm toán 2026</div>
+                <div class="nav-dropdown-desc">NĐ 132/2026 và NĐ 228/2025</div>
+              </div>
+            </a>
+            <a href="../../cam-nang/khoa-so-ke-toan-cuoi-nam-2026/" class="nav-dropdown-item ">
+              <div class="nav-dropdown-content">
+                <div class="nav-dropdown-title">Checklist khóa sổ cuối năm 2026</div>
+                <div class="nav-dropdown-desc">Luật Kế toán và Thông tư 99/2025</div>
+              </div>
+            </a>
+            <a href="#" class="nav-dropdown-item active">
+              <div class="nav-dropdown-content">
+                <div class="nav-dropdown-title">Đối chiếu hóa đơn cuối năm</div>
+                <div class="nav-dropdown-desc">Đầu vào, đầu ra so với Cổng HĐĐT</div>
+              </div>
+            </a>
+            <a href="../../cam-nang/" class="nav-dropdown-item ">
+              <div class="nav-dropdown-content">
+                <div class="nav-dropdown-title">Tất cả cẩm nang</div>
+                <div class="nav-dropdown-desc">Danh sách bài hướng dẫn kế toán, thuế, kiểm toán</div>
+              </div>
+            </a>
+            <a href="../../#faq" class="nav-dropdown-item">
+              <div class="nav-dropdown-content">
+                <div class="nav-dropdown-title">Câu hỏi thường gặp</div>
+                <div class="nav-dropdown-desc">Dữ liệu, bản quyền và cập nhật</div>
+              </div>
+            </a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm nav-zalo-btn" title="Hỗ trợ qua Zalo: 0817.567.008">
+          <span>Zalo</span>
+          <span class="nav-zalo-text">0817.567.008</span>
+        </a>
+        <a href="../../#downloads"  class="btn btn-primary btn-sm nowrap nav-dl-btn">Tải dùng thử</a>
+        <button id="navMobileBtn" class="nav-mobile-toggle" type="button" aria-label="Mở menu điều hướng" popovertarget="navMobileDrawer" aria-controls="navMobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="navMobileDrawer" class="nav-mobile-drawer" popover="auto">
+      <div class="nav-drawer-title">Sản phẩm</div>
+      <ul>
+        <li><a href="../../tools/auditsoft/" class="nav-link">AuditSoft: hồ sơ kiểm toán BCTC</a></li>
+        <li><a href="../../tools/invoicedesk/" class="nav-link">InvoiceDesk: hóa đơn điện tử</a></li>
+        <li><a href="../../tools/taxinsight/" class="nav-link">TaxInsight: tờ khai và giấy nộp tiền</a></li>
+        <li><a href="../../tools/vietstock/" class="nav-link">Vietstock TP: công cụ khác</a></li>
+      </ul>
+      <div class="nav-drawer-title">Hỗ trợ</div>
+      <ul>
+        <li><a href="../../cam-nang/so-khop-nkc/" class="nav-link">Cẩm nang so khớp NKC</a></li>
+        <li><a href="../../cam-nang/tai-hoa-don-dien-tu-ca-nam/" class="nav-link">Tải hóa đơn điện tử cả năm</a></li>
+        <li><a href="../../cam-nang/tai-to-khai-khong-can-usb-token/" class="nav-link">Tải tờ khai không cần USB Token</a></li>
+        <li><a href="../../cam-nang/ra-soat-thanh-toan-tien-mat-5-trieu/" class="nav-link">Rà soát chi tiền mặt từ 5 triệu</a></li>
+        <li><a href="../../cam-nang/chon-mau-kiem-toan-vsa-530/" class="nav-link">Chọn mẫu kiểm toán VSA 530</a></li>
+        <li><a href="../../cam-nang/hoa-don-dien-tu-nghi-dinh-254-2026/" class="nav-link">Hóa đơn điện tử theo NĐ 254/2026</a></li>
+        <li><a href="../../cam-nang/quan-ly-thue-nghi-dinh-252-2026/" class="nav-link">Quản lý thuế theo NĐ 252/2026</a></li>
+        <li><a href="../../cam-nang/xu-phat-thue-hoa-don-2026/" class="nav-link">Xử phạt thuế, hóa đơn 2026</a></li>
+        <li><a href="../../cam-nang/xu-phat-ke-toan-kiem-toan-2026/" class="nav-link">Xử phạt kế toán, kiểm toán 2026</a></li>
+        <li><a href="../../cam-nang/khoa-so-ke-toan-cuoi-nam-2026/" class="nav-link">Checklist khóa sổ cuối năm 2026</a></li>
+        <li><a href="#" class="nav-link">Đối chiếu hóa đơn cuối năm</a></li>
+        <li><a href="../../#pricing" class="nav-link">Bảng giá</a></li>
+        <li><a href="../../#faq" class="nav-link">Câu hỏi thường gặp</a></li>
+        <li><a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="nav-link">Zalo: 0817.567.008</a></li>
+      </ul>
+      <a href="../../#downloads"  class="btn btn-primary btn-block">Tải dùng thử</a>
+    </div>
+  </header>
+  <main class="article-page-wrap">
+    <div class="container">
+      <!-- Breadcrumbs -->
+      <nav class="article-breadcrumbs" aria-label="Đường dẫn điều hướng">
+        <a href="../../">Trang chủ</a>
+        <span>/</span>
+        <a href="../../tools/invoicedesk/">InvoiceDesk</a>
+        <span>/</span>
+        <span class="article-breadcrumbs-current">Đối chiếu hóa đơn điện tử cuối năm</span>
+      </nav>
+
+      <!-- Article Header -->
+      <header class="article-header">
+        <span class="eyebrow">Cẩm nang hóa đơn điện tử</span>
+        <h1>Đối chiếu hóa đơn điện tử đầu vào đầu ra cuối năm, làm sao cho nhanh mà không sót</h1>
+        <p class="article-lead">
+          Cuối năm nào cũng vậy, hóa đơn dồn lại cả mười hai tháng, ngồi đối chiếu một lượt là thấy ngay chỗ nào mình lỡ bỏ sót từ hồi tháng ba, tháng tư.
+        </p>
+        <div class="article-header-meta">
+          <div class="article-meta-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Tác giả: <strong>TenStartup</strong></span>
+          </div>
+          <div class="article-meta-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Thời gian đọc: <strong>3 phút</strong></span>
+          </div>
+          <div class="article-meta-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Cập nhật: <strong>09/12/2026</strong></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- 2-Column Article Grid (Main Content & Sticky Sidebar) -->
+      <div class="article-layout-grid">
+        <article class="article-main-body">
+          <section id="phan-1">
+            <h2>Vì sao càng cuối năm càng dễ sót</h2>
+            <p>Hóa đơn điều chỉnh, hóa đơn thay thế phát sinh rải suốt năm, mỗi lần một hóa đơn gốc bị sửa thì sổ sách phải cập nhật theo, không cập nhật kịp là đến cuối năm số trên sổ và số trên Cổng hóa đơn điện tử lệch nhau mà không biết lệch từ đâu. Hóa đơn bị hủy cũng vậy — hủy trên hệ thống rồi nhưng sổ vẫn còn ghi, đối chiếu không kỹ là tính nhầm cả doanh thu, cả thuế giá trị gia tăng.</p>
+          </section>
+
+          <section id="phan-2">
+            <h2>Ba bước đối chiếu cơ bản</h2>
+            <p>Trước tiên, tải đủ hóa đơn đầu vào và đầu ra cả năm từ Cổng hóa đơn điện tử, đừng chỉ lấy tháng gần nhất rồi suy ra cả năm. Sau đó so khớp từng hóa đơn với sổ: số tiền hàng, tiền thuế, mã số thuế người mua người bán phải khớp từng dòng, không chỉ khớp tổng cho nhanh. Cuối cùng, khoanh vùng những hóa đơn lệch — thường là hóa đơn điều chỉnh, hóa đơn thay thế hoặc hóa đơn hủy — rồi xử lý riêng từng trường hợp, không gộp chung vào một khoản "chênh lệch chưa rõ nguyên nhân" rồi bỏ đó.</p>
+          </section>
+
+          <section id="phan-3">
+            <h2>Một điều nói thật</h2>
+            <p>Phần dò từng dòng hóa đơn này tốn thời gian hơn phần tính toán rất nhiều, vì sổ sách nhiều khi tính đúng hết, chỉ là một hóa đơn bị cập nhật muộn trên hệ thống mà sổ chưa kịp theo. <a href="../../tools/invoicedesk/">InvoiceDesk</a> tải và đối soát hóa đơn điện tử cả năm từ Cổng HĐĐT, để phần dò từng dòng cho phần mềm làm, mình chỉ cần xem lại những chỗ nó báo lệch.</p>
+            <p>Năm nào anh chị cũng phải đối chiếu lại từ đầu, hay có cách nào giữ sổ khớp theo Cổng hóa đơn điện tử ngay trong năm, không để dồn hết tới cuối năm?</p>
+          </section>
+
+          <div class="article-cta-actions">
+              <a href="../../tools/invoicedesk/" class="btn btn-primary btn-lg nowrap">
+                <span>Xem InvoiceDesk</span>
+              </a>
+              <a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg nowrap">
+                <span>Hỏi qua Zalo: 0817.567.008</span>
+              </a>
+          </div>
+
+          <!-- Author Bio Card -->
+          <div class="article-author-bio-card">
+            <div class="article-author-avatar">TS</div>
+            <div>
+              <h3>TenStartup</h3>
+              <p>
+                TenStartup phát triển AuditSoft, InvoiceDesk và TaxInsight cho kế toán, kiểm toán viên và đại lý thuế tại Việt Nam. Góp ý về nghiệp vụ xin gửi qua Zalo 0817.567.008.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sticky Right Sidebar: Table of Contents & Sticky Mini CTA -->
+        <aside class="article-sidebar-sticky">
+          <div class="article-toc-card">
+            <div class="article-toc-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <span>Mục lục bài viết</span>
+            </div>
+            <ul class="article-toc-list">
+              <li><a href="#phan-1">Vì sao càng cuối năm càng dễ sót</a></li>
+              <li><a href="#phan-2">Ba bước đối chiếu cơ bản</a></li>
+              <li><a href="#phan-3">Một điều nói thật</a></li>
+            </ul>
+          </div>
+
+          <div class="article-sticky-cta">
+            <span class="eyebrow">Dùng thử miễn phí</span>
+            <h4>Dùng thử InvoiceDesk</h4>
+            <p>
+              Dùng thử đầy đủ tính năng 7 ngày.
+            </p>
+            <a href="https://github.com/dacthinh05/InvoiceDesk/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nowrap">
+              Tải InvoiceDesk 4.5.4
+            </a>
+            <a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm nowrap">
+              Zalo: 0817.567.008
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="../../assets/tenstartup-mark.svg" alt="" width="24" height="24">
+            <strong>TenStartup</strong>
+          </div>
+          <p>Ba phần mềm Windows cho kế toán, kiểm toán viên và đại lý thuế: AuditSoft, InvoiceDesk, TaxInsight. Dữ liệu tài chính được xử lý trên máy của bạn.</p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Sản phẩm</div>
+          <ul class="footer-list">
+            <li><a href="../../tools/auditsoft/" class="nav-link">AuditSoft</a></li>
+            <li><a href="../../tools/invoicedesk/" class="nav-link">InvoiceDesk</a></li>
+            <li><a href="../../tools/taxinsight/" class="nav-link">TaxInsight</a></li>
+            <li><a href="../../tools/vietstock/" class="nav-link">Vietstock TP (công cụ khác)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Cẩm nang</div>
+          <ul class="footer-list">
+            <li><a href="../../cam-nang/so-khop-nkc/" class="nav-link">Cẩm nang đối chiếu sổ NKC (B360)</a></li>
+            <li><a href="../../cam-nang/tai-hoa-don-dien-tu-ca-nam/" class="nav-link">Tải hóa đơn điện tử cả năm</a></li>
+            <li><a href="../../cam-nang/tai-to-khai-khong-can-usb-token/" class="nav-link">Tải tờ khai không cần USB Token</a></li>
+            <li><a href="../../cam-nang/ra-soat-thanh-toan-tien-mat-5-trieu/" class="nav-link">Rà soát chi tiền mặt từ 5 triệu</a></li>
+            <li><a href="../../cam-nang/chon-mau-kiem-toan-vsa-530/" class="nav-link">Chọn mẫu kiểm toán VSA 530</a></li>
+            <li><a href="../../cam-nang/hoa-don-dien-tu-nghi-dinh-254-2026/" class="nav-link">Hóa đơn điện tử theo NĐ 254/2026</a></li>
+            <li><a href="../../cam-nang/quan-ly-thue-nghi-dinh-252-2026/" class="nav-link">Quản lý thuế theo NĐ 252/2026</a></li>
+            <li><a href="../../cam-nang/xu-phat-thue-hoa-don-2026/" class="nav-link">Xử phạt thuế, hóa đơn 2026</a></li>
+            <li><a href="../../cam-nang/xu-phat-ke-toan-kiem-toan-2026/" class="nav-link">Xử phạt kế toán, kiểm toán 2026</a></li>
+            <li><a href="../../cam-nang/khoa-so-ke-toan-cuoi-nam-2026/" class="nav-link">Checklist khóa sổ cuối năm 2026</a></li>
+            <li><a href="../../cam-nang/doi-chieu-hoa-don-dien-tu-cuoi-nam/" class="nav-link">Đối chiếu hóa đơn cuối năm</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Hỗ trợ</div>
+          <ul class="footer-list">
+            <li><a href="../../#downloads" class="nav-link">Tải bản dùng thử</a></li>
+            <li><a href="../../#pricing" class="nav-link">Bảng giá</a></li>
+            <li><a href="../../#about" class="nav-link">Về TenStartup</a></li>
+            <li><a href="../../#faq" class="nav-link">Câu hỏi thường gặp</a></li>
+            <li><a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="nav-link">Zalo: 0817.567.008</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 TenStartup. Toàn bộ quyền được bảo lưu.</span>
+        <span>Phiên bản mới nhất: AuditSoft 3.3.10 · InvoiceDesk 4.5.4 · TaxInsight 3.16.4</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/nav.js?v=1.1.1"></script>
+</body>
+</html>
