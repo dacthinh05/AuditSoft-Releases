@@ -15,7 +15,7 @@ const outArg = process.argv.indexOf('--out');
 const OUT = resolve(outArg > 0 ? process.argv[outArg + 1] : join(ROOT, '_site'));
 if (OUT === ROOT || ROOT.startsWith(OUT + sep)) throw new Error('--out phải là một thư mục con hoặc thư mục riêng');
 // Chỉ xóa thư mục do chính lệnh này tạo ra.
-const MARKER = 'assets/giao-dien.css';
+const MARKER = 'assets/fonts/OFL.txt';
 if (existsSync(OUT) && readdirSync(OUT).length && !existsSync(join(OUT, MARKER))) throw new Error(`${OUT} đã có tệp khác, không ghi đè`);
 
 const read = (p) => readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
@@ -156,7 +156,7 @@ function latestPosts(list, count = 3) {
   })).sort((a, b) => b.date.localeCompare(a.date) || b.order - a.order).slice(0, count);
 }
 
-function homePage(source, list, files, cssHref) {
+function homePage(source, list, files, theme) {
   const html = contactInsteadOfPrice(source, 'index.html');
   const faq = [...mustMatch(html, /<section id="faq"[\s\S]*?<\/section>/, 'mục hỏi đáp')[0]
     .matchAll(/<summary>([\s\S]*?)<\/summary>\s*<div>([\s\S]*?)<\/div>/g)];
@@ -187,8 +187,8 @@ function homePage(source, list, files, cssHref) {
   return `${head}
   <link rel="preload" href="./assets/fonts/be-vietnam-pro-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/be-vietnam-pro-700-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./${cssHref}">
   <style>
+${inlineCss(theme, './')}
 ${css}
   </style>
 </head>
@@ -205,16 +205,29 @@ ${read(join(SRC, 'home.js')).trim()}
   </script>
 </body>
 </html>
-`;
+`.replaceAll('assets/invoicedesk.png" alt=""', `${ICON}" alt=""`);
 }
 
+/* ---------- CSS nhúng thẳng vào trang để không phải chờ thêm một lượt tải ---------- */
+const ICON = 'assets/trang-chu/invoicedesk-96.webp';
+const compact = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n').trim();
+// Khối chuyển khoản không còn trên trang nào nên bỏ luôn các dòng CSS của nó.
+const inlineCss = (css, base) => compact(css)
+  .replace(/,\s*\.vietqr[\w-]*(?=\s*[,{])/g, '')
+  .replace(/^\.vietqr[^{}]*\{[^{}]*\}\n?/gm, '')
+  .replace(/url\(fonts\//g, `url(${base}assets/fonts/`);
+
 /* ---------- Trang con: cùng bộ giao diện ---------- */
-function subPage(html, file, cssHref) {
+function subPage(html, file, theme) {
   if (!html.includes('assets/theme.css')) return html; // trang chuyển hướng cũ
   let s = contactInsteadOfPrice(html, file);
   s = s.replace(/[ \t]*<link rel="preconnect" href="https:\/\/fonts\.[^>]*>\n/g, '');
   s = s.replace(/[ \t]*<link [^>]*fonts\.googleapis\.com[^>]*>\n/g, '');
-  return s.replace(/((?:\.\.\/)+)assets\/theme\.css[^"]*/, `$1${cssHref}`);
+  s = s.replaceAll('assets/invoicedesk.png" alt=""', `${ICON}" alt=""`);
+  s = s.replaceAll('assets/poster-invoicedesk.jpg" width', 'assets/trang-chu/poster-invoicedesk.webp" width');
+  s = s.replace(/<img src="((?:\.\.\/)+)assets\/shot-(\w+)\.webp"(?=[^>]*fetchpriority="high")/, (img, base, name) =>
+    `${img} srcset="${base}assets/trang-chu/shot-${name}-800.webp 800w, ${base}assets/shot-${name}.webp 1600w" sizes="(max-width: 1200px) calc(100vw - 32px), 1136px"`);
+  return s.replace(/<link rel="stylesheet" href="((?:\.\.\/)+)assets\/theme\.css[^>]*>/, (_, base) => `<style>\n${inlineCss(theme, base)}\n  </style>`);
 }
 
 /* ---------- Kiểm bản dựng: còn giá, mã QR hay số tài khoản thì dừng ---------- */
@@ -243,9 +256,7 @@ for (const name of readdirSync(ROOT)) if (!SKIP.has(name)) cpSync(join(ROOT, nam
 
 cpSync(join(SRC, 'fonts'), join(OUT, 'assets/fonts'), { recursive: true });
 cpSync(join(SRC, 'images'), join(OUT, 'assets/trang-chu'), { recursive: true });
-const css = `${read(join(ROOT, 'assets/theme.css'))}\n${read(join(SRC, 'so-cai.css'))}`;
-write(join(OUT, MARKER), css);
-const cssHref = `${MARKER}?v=${hash(css)}`;
+const theme = `${read(join(ROOT, 'assets/theme.css'))}\n${read(join(SRC, 'so-cai.css'))}`;
 
 const files = Object.fromEntries(await Promise.all(PRODUCTS.map(async (p) => [p.key, await installer(p)])));
 const changed = [];
@@ -254,9 +265,9 @@ for (const path of walk(OUT).filter((p) => p.endsWith('.html'))) {
   if (file === 'index.html') continue;
   const before = read(path);
   if (contactInsteadOfPrice(before, file) !== before) changed.push(file);
-  write(path, subPage(before, file, cssHref));
+  write(path, subPage(before, file, theme));
 }
-write(join(OUT, 'index.html'), homePage(read(join(ROOT, 'index.html')), read(join(ROOT, 'cam-nang/index.html')), files, cssHref));
+write(join(OUT, 'index.html'), homePage(read(join(ROOT, 'index.html')), read(join(ROOT, 'cam-nang/index.html')), files, theme));
 for (const name of ['llms.txt', 'llms-full.txt']) write(join(OUT, name), contactInsteadOfPrice(contactInLlms(read(join(ROOT, name))), name));
 
 const bad = leftovers(OUT);

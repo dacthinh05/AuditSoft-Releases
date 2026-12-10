@@ -11,9 +11,9 @@ lệnh dựng đọc chúng rồi ghi bản hoàn chỉnh vào thư mục `--out
 | Tệp | Việc |
 |---|---|
 | `home.html`, `home.css`, `home.js` | Thân trang chủ |
-| `so-cai.css` | Giao diện dùng chung, nối sau `assets/theme.css` |
+| `so-cai.css` | Giao diện dùng chung, nối sau `assets/theme.css` rồi nhúng thẳng vào từng trang |
 | `images/` | Ảnh đã nén; nén lại bằng `python site-src/make-images.py <thư mục ảnh gốc>` |
-| `fonts/` | Be Vietnam Pro, giấy phép OFL |
+| `fonts/` | Be Vietnam Pro đã rút gọn còn bộ chữ Latin và tiếng Việt, giấy phép OFL |
 | `bundle.mjs` | Gói trang chủ thành một tệp HTML nhúng sẵn ảnh, phông và video |
 
 Điều lệnh dựng tự làm:

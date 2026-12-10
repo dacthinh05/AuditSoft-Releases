@@ -17,7 +17,7 @@ html = html.replace(/<source [^>]*type="image\/webp"[^>]*>\s*/g, '');
 html = html.replace(/<img ([^>]*?)srcset="[^"]*" sizes="[^"]*"/g, '<img $1');
 html = html.replace(/ sizes="[^"]*"/g, '');
 html = html.replace(/\s*<link rel="preload"[^>]*>/g, '').replace(/\s*<script type="speculationrules">[\s\S]*?<\/script>/, '');
-html = html.replace(/<link rel="stylesheet" href="\.\/(assets\/[^"?]+)[^"]*">/, (_, p) => `<style>\n${text(p).replace(/url\((fonts\/[^)]+)\)/g, (_m, f) => `url(${dataUri(`assets/${f}`)})`)}</style>`);
+html = html.replace(/url\(\.\/(assets\/fonts\/[^)]+)\)/g, (_, p) => `url(${dataUri(p)})`);
 html = html.replace(/<script src="\.\/(assets\/[^"?]+)[^"]*" defer><\/script>/, (_, p) => `<script>\n${text(p)}</script>`);
 // Video nhúng một lần trong JavaScript; liên kết chỉ mở khung xem.
 const video = html.match(/\.\/(assets\/[^"]+\.mp4)/)[1];

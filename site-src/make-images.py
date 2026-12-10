@@ -24,5 +24,14 @@ for name, (source, ratio, widths) in JOBS.items():
         r.save(out / f'{name}-{width}.avif', quality=55, speed=3)
         r.save(out / f'{name}-{width}.webp', quality=76, method=6)
     print(name, '<-', source)
+# Biểu tượng InvoiceDesk ở menu chỉ hiện 24 đến 32 px, bản gốc 512 px nặng 62 KB.
+icon = Image.open(Path(__file__).parents[1] / 'assets/invoicedesk.png').convert('RGBA').resize((96, 96), Image.LANCZOS)
+icon.save(out / 'invoicedesk-96.webp', quality=85, method=6)
+# Ảnh chụp đầu trang sản phẩm: thêm cỡ 800 px cho điện thoại.
+for shot in ('auditsoft', 'invoicedesk', 'taxinsight', 'vietstock'):
+    im = Image.open(Path(__file__).parents[1] / f'assets/shot-{shot}.webp').convert('RGB')
+    im.resize((800, round(800 * im.height / im.width)), Image.LANCZOS).save(out / f'shot-{shot}-800.webp', quality=82, method=6)
+poster = Image.open(Path(__file__).parents[1] / 'assets/poster-invoicedesk.jpg').convert('RGB')
+poster.resize((1280, 720), Image.LANCZOS).save(out / 'poster-invoicedesk.webp', quality=80, method=6)
 for f in sorted(out.glob('*')):
     print(f.name, f.stat().st_size)
