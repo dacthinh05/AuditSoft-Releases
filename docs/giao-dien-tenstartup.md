@@ -12,18 +12,25 @@ lệnh dựng đọc chúng rồi ghi bản hoàn chỉnh vào thư mục `--out
 |---|---|
 | `home.html`, `home.css`, `home.js` | Thân trang chủ |
 | `so-cai.css` | Giao diện dùng chung, nối sau `assets/theme.css` rồi nhúng thẳng vào từng trang |
+| `token-chung.css` | Danh sách 8 cỡ chữ và 4 mức bo góc dùng chung với lynxai.vn. Đây là bản gốc |
+| `token.mjs` | Lúc dựng, đưa cỡ viết tay ở mọi trang về bậc gần nhất |
+| `do-trang.mjs`, `do-trang.json` | Đo trước khi đăng; phần riêng của trang này nằm ở tệp json |
 | `images/` | Ảnh đã nén; nén lại bằng `python site-src/make-images.py <thư mục ảnh gốc>` |
 | `fonts/` | Be Vietnam Pro đã rút gọn còn bộ chữ Latin và tiếng Việt, giấy phép OFL |
 | `bundle.mjs` | Gói trang chủ thành một tệp HTML nhúng sẵn ảnh, phông và video |
 
-Đo trước mỗi lần đăng (cần Node 22 trở lên và Chrome):
+GitHub Actions đo mọi trang trước mỗi lần đăng. Không đạt thì dừng và trang đang chạy giữ nguyên, kể cả `version.json`
+của lần đẩy đó. Đẩy lên nhánh `thu/...` thì chỉ dựng và đo, không đăng. Chạy ở máy (cần Node 22 trở lên và Chrome):
 
     node site-src/do-trang.mjs _site --json so-do.json --anh thu-muc-anh
     node site-src/do-trang.mjs _site --lighthouse 3
 
-Lệnh đầu đo mọi trang trong sitemap ở 1440, 1024, 768, 390, 360 và trả mã 1 khi không đạt: tràn ngang, bảng bị cắt mép,
-lỗi console, liên kết hỏng trong trang; riêng điện thoại còn xét chữ dưới 12px, vùng chạm dưới 44px và trang chủ phải có
-đúng một nút chính ở màn đầu. Liên kết giữa câu văn được miễn mốc 44px nhưng vẫn đếm. Thêm `--co 375,320` để đo cỡ khác.
+Lệnh đầu đo mọi trang trong sitemap ở 1440, 1024, 768, 390, 360. Mã 0 là đạt, 1 là trang không đạt, 2 là máy đo hỏng.
+Trang không đạt khi: tràn ngang, bảng bị cắt mép, lỗi console, liên kết hỏng trong trang, cỡ chữ hoặc bo góc ngoài
+`token-chung.css`; riêng điện thoại còn xét chữ dưới 12px, vùng chạm dưới 44px và trang chủ phải có đúng một nút chính ở
+màn đầu. Liên kết giữa câu văn được miễn mốc 44px nhưng vẫn đếm. Thêm `--co 375,320` để đo cỡ khác.
+
+`token-chung.css` và `do-trang.mjs` có bản chép ở repo lynxai.vn. Sửa ở đây trước rồi chép sang; bên đó có lệnh kiểm lệch.
 
 Điều lệnh dựng tự làm:
 

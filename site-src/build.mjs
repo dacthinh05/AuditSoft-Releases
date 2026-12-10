@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { snap, snapped, tokenCss } from './token.mjs';
 
 const SRC = dirname(fileURLToPath(import.meta.url));
 const ROOT = dirname(SRC);
@@ -256,7 +257,7 @@ for (const name of readdirSync(ROOT)) if (!SKIP.has(name)) cpSync(join(ROOT, nam
 
 cpSync(join(SRC, 'fonts'), join(OUT, 'assets/fonts'), { recursive: true });
 cpSync(join(SRC, 'images'), join(OUT, 'assets/trang-chu'), { recursive: true });
-const theme = `${read(join(ROOT, 'assets/theme.css'))}\n${read(join(SRC, 'so-cai.css'))}`;
+const theme = `${tokenCss}\n${read(join(ROOT, 'assets/theme.css'))}\n${read(join(SRC, 'so-cai.css'))}`;
 
 const files = Object.fromEntries(await Promise.all(PRODUCTS.map(async (p) => [p.key, await installer(p)])));
 const changed = [];
@@ -265,9 +266,9 @@ for (const path of walk(OUT).filter((p) => p.endsWith('.html'))) {
   if (file === 'index.html') continue;
   const before = read(path);
   if (contactInsteadOfPrice(before, file) !== before) changed.push(file);
-  write(path, subPage(before, file, theme));
+  write(path, snap(subPage(before, file, theme)));
 }
-write(join(OUT, 'index.html'), homePage(read(join(ROOT, 'index.html')), read(join(ROOT, 'cam-nang/index.html')), files, theme));
+write(join(OUT, 'index.html'), snap(homePage(read(join(ROOT, 'index.html')), read(join(ROOT, 'cam-nang/index.html')), files, theme)));
 for (const name of ['llms.txt', 'llms-full.txt']) write(join(OUT, name), contactInsteadOfPrice(contactInLlms(read(join(ROOT, name))), name));
 
 const bad = leftovers(OUT);
@@ -277,4 +278,5 @@ if (bad.length) {
 }
 for (const { key, name } of PRODUCTS) console.log(`${name}: ${files[key].file ?? 'trang phát hành'} ${files[key].bytes ?? ''}`);
 console.log(`Trang con có chữ về giá đã đổi: ${changed.length}\n  ${changed.join('\n  ')}`);
+console.log(`Cỡ chữ, bo góc viết tay đã đưa về token-chung.css: ${[...snapped].map(([from, to]) => `${from} → ${to}`).join('; ') || 'không có'}`);
 console.log(`Xong: ${walk(OUT).length} tệp, ${(walk(OUT).reduce((n, p) => n + statSync(p).size, 0) / 1048576).toFixed(1)} MB, ở ${OUT}`);

@@ -1,0 +1,17 @@
+/* Danh sách cỡ chữ và độ bo góc dùng chung cho tenstartup.com và lynxai.vn. Màu và phông nằm ở tệp riêng của từng trang.
+   BẢN GỐC: site-src/token-chung.css trong repo AuditSoft-Releases. Nơi khác là bản chép, sửa ở bản gốc rồi chép sang.
+   Lệnh dựng đổi mọi cỡ viết tay về bậc gần nhất ở đây; bước đo trước khi đăng dừng lại nếu trang có cỡ ngoài danh sách. */
+:root {
+  --chu-1: .75rem;   /* 12px, nhãn nhỏ nhất */
+  --chu-2: .875rem;  /* 14px, chú thích */
+  --chu-3: .9375rem; /* 15px, chữ phụ, menu */
+  --chu-4: 1.0625rem; /* 17px, chữ đọc chính */
+  --chu-5: 1.25rem;  /* 20px */
+  --chu-6: 1.5rem;   /* 24px, tiêu đề nhỏ */
+  --chu-7: clamp(1.625rem, 1.2rem + 1.2vw, 2.25rem); /* 26 tới 36px, tiêu đề mục */
+  --chu-8: clamp(2rem, 1.4rem + 1.8vw, 3rem); /* 32 tới 48px, tiêu đề trang */
+  --bo-1: 12px; /* nút, ô nhập, khung nhỏ */
+  --bo-2: 20px; /* thẻ */
+  --bo-3: 32px; /* khối lớn */
+  --bo-4: 56px; /* mảng nền */
+}

@@ -1,0 +1,7 @@
+{
+  "nut": ".btn, .nav-link",
+  "nutChinh": ".btn-primary, .btn-download",
+  "nutChinhManDau": { "/": 1 },
+  "menuDienThoai": "#navMobileDrawer",
+  "dinhTren": ".navbar"
+}

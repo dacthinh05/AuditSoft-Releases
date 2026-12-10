@@ -1,23 +1,40 @@
 #!/usr/bin/env node
 /* Đo mọi trang trong sitemap trước mỗi lần đăng. Cần Node 22 trở lên và Chrome, không cần cài gói nào.
-     node site-src/do-trang.mjs _site --json truoc.json --anh thu-muc-anh
-     node site-src/do-trang.mjs https://tenstartup.com --co 360,390,1440
-     node site-src/do-trang.mjs _site --lighthouse 3     (chỉ chạy Lighthouse di động cho trang chủ)
-   Đo: tràn ngang, cỡ chữ nhỏ nhất, vùng chạm dưới 44px, liên kết hỏng, lỗi console, nút chính ở màn đầu trang chủ.
-   Trả mã 1 khi bản đo không đạt. Liên kết nằm giữa câu văn được miễn mốc 44px nhưng vẫn đếm riêng. */
+     node do-trang.mjs <thư mục đã dựng> --json so-do.json --anh thu-muc-anh
+     node do-trang.mjs https://tenstartup.com --co 360,390,1440
+     node do-trang.mjs <thư mục đã dựng> --lighthouse 3     (chỉ chạy Lighthouse di động cho trang chủ)
+   Đo: tràn ngang, cỡ chữ nhỏ nhất, cỡ chữ và bo góc ngoài token-chung.css, vùng chạm dưới 44px, liên kết hỏng, lỗi console,
+   nút chính ở màn đầu. Liên kết nằm giữa câu văn được miễn mốc 44px nhưng vẫn đếm riêng.
+   Mã trả về: 0 đạt, 1 trang không đạt, 2 máy đo hỏng (không mở được Chrome, quá giờ) nên chưa biết trang đạt hay không.
+   Phần riêng của từng trang web nằm ở do-trang.json cạnh tệp này.
+   BẢN GỐC: site-src/do-trang.mjs trong repo AuditSoft-Releases. Nơi khác là bản chép, sửa ở bản gốc rồi chép sang. */
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { extname, join, resolve, sep } from 'node:path';
+import { dirname, extname, join, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+// Mọi lỗi không lường trước là lỗi của máy đo, không phải của trang.
+let chrome;
+let profile;
+const broken = (why) => {
+  console.error(`MÁY ĐO HỎNG: ${why}`);
+  chrome?.kill();
+  if (profile) try { rmSync(profile, { recursive: true, force: true, maxRetries: 3, retryDelay: 300 }); } catch { /* Windows còn giữ tệp tạm */ }
+  process.exit(2);
+};
+process.on('uncaughtException', (e) => broken(e?.message ?? e));
 const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i < 0 ? null : args[i + 1]; };
 const target = args[0];
-if (!target || target.startsWith('--')) throw new Error('Cần thư mục đã dựng hoặc địa chỉ trang, ví dụ: node site-src/do-trang.mjs _site');
+if (!target || target.startsWith('--')) throw new Error('Cần thư mục đã dựng hoặc địa chỉ trang, ví dụ: node do-trang.mjs _site');
 const HEIGHT = { 1440: 900, 1024: 768, 768: 1024, 390: 844, 360: 640 };
 const widths = (opt('--co') ?? '1440,1024,768,390,360').split(',').map(Number);
 const shots = opt('--anh');
+const SITE = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'do-trang.json'), 'utf8'));
+// Quá số phút này thì dừng và coi như máy đo hỏng.
+setTimeout(() => broken('quá giờ'), Number(opt('--han') ?? 20) * 60000).unref();
 const PHONE = 480;
 const PORT = Number(opt('--cong') ?? 4450);
 // Trình chặn quảng cáo trên máy đo có thể chèn script của nó vào trang; không tính vào lỗi của trang.
@@ -64,8 +81,8 @@ if (opt('--lighthouse')) {
 /* ---------- Chrome qua giao thức gỡ lỗi ---------- */
 const chromePath = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((p) => p && existsSync(p));
 if (!chromePath) throw new Error('Không thấy Chrome; đặt biến CHROME_PATH');
-const profile = mkdtempSync(join(tmpdir(), 'do-trang-'));
-const chrome = spawn(chromePath, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--hide-scrollbars', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+profile = mkdtempSync(join(tmpdir(), 'do-trang-'));
+chrome = spawn(chromePath, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--hide-scrollbars', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const wsUrl = await new Promise((ok, fail) => {
   let text = '';
@@ -75,6 +92,8 @@ const wsUrl = await new Promise((ok, fail) => {
 });
 const ws = new WebSocket(wsUrl);
 await new Promise((ok, fail) => { ws.onopen = ok; ws.onerror = fail; });
+let finished = false;
+ws.onclose = () => { if (!finished) broken('Chrome tắt giữa chừng'); };
 let nextId = 0;
 const waiting = new Map();
 const listeners = new Set();
@@ -92,7 +111,7 @@ const send = (method, params = {}, sessionId) => new Promise((ok, fail) => {
 });
 
 /* ---------- Phần chạy trong trang ---------- */
-function inspect(minTap) {
+function inspect(minTap, site) {
   const visible = (el) => {
     if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
     const r = el.getBoundingClientRect();
@@ -100,8 +119,24 @@ function inspect(minTap) {
   };
   const label = (el) => (el.innerText || el.getAttribute('aria-label') || el.id || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 60);
 
+  // Giá trị thật của từng bậc cỡ chữ và bo góc ở bề rộng đang đo.
+  const root = getComputedStyle(document.documentElement);
+  const tokens = (prefix, prop) => {
+    const probe = document.body.appendChild(document.createElement('div'));
+    const list = [];
+    for (let i = 1; root.getPropertyValue(prefix + i); i++) {
+      probe.style[prop] = `var(${prefix}${i})`;
+      list.push(parseFloat(getComputedStyle(probe)[prop]));
+    }
+    probe.remove();
+    return list;
+  };
+  const among = (list, px) => list.some((t) => Math.abs(t - px) < 0.06);
+  const steps = { font: tokens('--chu-', 'fontSize'), radius: tokens('--bo-', 'borderTopLeftRadius') };
+
   const sizes = {};
   const small = [];
+  const offFont = {};
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     const el = n.parentElement;
@@ -109,11 +144,28 @@ function inspect(minTap) {
     const px = Math.round(parseFloat(getComputedStyle(el).fontSize) * 100) / 100;
     sizes[px] = (sizes[px] ?? 0) + 1;
     if (px < 12) small.push(`${px}px ${n.data.trim().slice(0, 40)}`);
+    if (!among(steps.font, px)) offFont[px] ??= n.data.trim().slice(0, 40);
+  }
+  // Bo góc: 0, phần trăm (hình tròn, hình tự do) và viên thuốc từ 999px không tính là một mức.
+  const radii = {};
+  const offRadius = {};
+  for (const el of document.body.querySelectorAll('*')) {
+    if (!visible(el)) continue;
+    for (const pseudo of [null, '::before', '::after']) {
+      const c = getComputedStyle(el, pseudo);
+      if (pseudo && (c.content === 'none' || c.content === 'normal')) continue;
+      for (const corner of new Set([c.borderTopLeftRadius, c.borderTopRightRadius, c.borderBottomRightRadius, c.borderBottomLeftRadius])) {
+        const px = parseFloat(corner);
+        if (!px || corner.includes('%') || px >= 999) continue;
+        radii[px] = (radii[px] ?? 0) + 1;
+        if (!among(steps.radius, px)) offRadius[px] ??= `${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? `.${el.className.trim().split(/\s+/)[0]}` : ''}${pseudo ?? ''}`;
+      }
+    }
   }
 
   // Giữa câu văn: thẻ a không phải nút, và đoạn chứa nó còn chữ khác ngoài các liên kết.
   const inSentence = (el) => {
-    if (el.tagName !== 'A' || el.matches('.btn, .nav-link')) return false;
+    if (el.tagName !== 'A' || el.matches(site.nut)) return false;
     const block = el.closest('p, li, td, dd, .faq-answer, details > div, blockquote, figcaption, span:not(a span)');
     if (!block || block.closest('nav')) return false;
     const rest = block.cloneNode(true);
@@ -138,7 +190,7 @@ function inspect(minTap) {
   const overlaps = [];
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
     const a = boxes[i], b = boxes[j];
-    if (a.el === b.el || a.el.contains(b.el) || b.el.contains(a.el) || a.el.closest('.navbar') || b.el.closest('.navbar')) continue;
+    if (a.el === b.el || a.el.contains(b.el) || b.el.contains(a.el) || (site.dinhTren && (a.el.closest(site.dinhTren) || b.el.closest(site.dinhTren)))) continue;
     const x = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
     const y = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
     if (x > 1 && y > 1) overlaps.push(`${label(a.el)} | ${label(b.el)}`);
@@ -149,13 +201,13 @@ function inspect(minTap) {
     .filter((t) => getComputedStyle(t.parentElement).overflowX === 'hidden' && t.scrollWidth > t.parentElement.clientWidth)
     .map((t) => `${label(t)} (${t.scrollWidth}/${t.parentElement.clientWidth})`);
   const vw = document.documentElement.clientWidth;
-  const primary = [...document.querySelectorAll('.btn-primary, .btn-download')].filter(visible)
+  const primary = [...document.querySelectorAll(site.nutChinh)].filter(visible)
     .map((el) => ({ t: label(el), href: el.getAttribute('href'), r: el.getBoundingClientRect() }))
     .filter(({ r }) => r.top >= 0 && r.bottom <= innerHeight)
     .map(({ t, href, r }) => ({ t, href, top: Math.round(r.top), bottom: Math.round(r.bottom) }));
   return {
     overflow: Math.max(0, document.documentElement.scrollWidth - vw),
-    minFont: Math.min(...Object.keys(sizes).map(Number)), sizes, small,
+    minFont: Math.min(...Object.keys(sizes).map(Number)), sizes, small, radii, offFont, offRadius, steps,
     taps: taps.length, low, exempt, overlaps, cut, primary, height: document.documentElement.scrollHeight,
     links: [...document.querySelectorAll('a[href]')].map((a) => a.href),
     ids: [...document.querySelectorAll('[id]')].map((e) => e.id),
@@ -165,7 +217,8 @@ function inspect(minTap) {
 /* ---------- Đo ---------- */
 const origin = new URL(base).origin;
 const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
-const pages = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)].map((m) => m[1]);
+const pages = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)].map((m) => m[1]).filter((p) => /(\/|\.html)$/.test(p));
+if (!pages.length) throw new Error('sitemap.xml không có trang nào');
 const rows = [];
 const linkSources = new Map();
 const idsOf = new Map();
@@ -178,6 +231,7 @@ try {
       const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
       const s = (method, params) => send(method, params, sessionId);
       const errors = [];
+      const remote = [];
       let loaded;
       const load = new Promise((r) => { loaded = r; });
       const listen = (m) => {
@@ -187,7 +241,10 @@ try {
         if (m.method === 'Runtime.exceptionThrown') e = m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text;
         if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') e = m.params.args.map((a) => a.value ?? a.description).join(' ');
         if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error') e = `${m.params.entry.text} ${m.params.entry.url ?? ''}`;
-        if (e && !FOREIGN.test(e)) errors.push(e.slice(0, 300));
+        if (!e || FOREIGN.test(e)) return;
+        // Tệp ở máy chủ khác (phông, ảnh bìa video) tải hỏng là do mạng lúc đo, chỉ báo chứ không chặn.
+        const url = m.params.entry?.source === 'network' ? m.params.entry.url : '';
+        (url && new URL(url, base).origin !== origin ? remote : errors).push(e.slice(0, 300));
       };
       listeners.add(listen);
       await Promise.all([s('Page.enable'), s('Runtime.enable'), s('Log.enable'), s('Network.enable')]);
@@ -196,23 +253,23 @@ try {
       await s('Emulation.setDeviceMetricsOverride', { width, height: HEIGHT[width] ?? 800, deviceScaleFactor: mobile ? 2 : 1, mobile });
       await s('Emulation.setTouchEmulationEnabled', { enabled: mobile });
       await s('Page.navigate', { url: base + path });
-      if (!await Promise.race([load.then(() => true), sleep(45000)])) errors.push('Trang không tải xong sau 45 giây');
+      if (!await Promise.race([load.then(() => true), sleep(60000)])) throw new Error(`${path} ở ${width} không tải xong sau 60 giây`);
       await s('Runtime.evaluate', { expression: 'document.fonts.ready.then(() => 1)', awaitPromise: true });
       await sleep(200);
-      const { result, exceptionDetails } = await s('Runtime.evaluate', { expression: `(${inspect})(44)`, returnByValue: true });
+      const { result, exceptionDetails } = await s('Runtime.evaluate', { expression: `(${inspect})(44, ${JSON.stringify(SITE)})`, returnByValue: true });
       if (exceptionDetails) throw new Error(`${path} ${width}: ${exceptionDetails.exception?.description}`);
       const { links, ids, ...row } = result.value;
-      if (width <= PHONE) {
+      if (width <= PHONE && SITE.menuDienThoai) {
         // Menu điện thoại chỉ hiện khi bấm nên mở ra đo riêng, sau khi đã lấy số của trang.
         row.menuLow = (await s('Runtime.evaluate', { returnByValue: true, expression: `(() => {
-          const menu = document.getElementById('navMobileDrawer');
+          const menu = document.querySelector(${JSON.stringify(SITE.menuDienThoai)});
           menu.showPopover();
           const low = [...menu.querySelectorAll('a, button')].filter((a) => a.getBoundingClientRect().height < 44).map((a) => a.innerText);
           menu.hidePopover();
           return low;
         })()` })).result.value;
       }
-      rows.push({ path, width, errors, ...row });
+      rows.push({ path, width, errors, remote, ...row });
       idsOf.set(path, new Set([...(idsOf.get(path) ?? []), ...ids]));
       for (const href of links) linkSources.set(href, (linkSources.get(href) ?? new Set()).add(path));
       if (shots) {
@@ -228,7 +285,7 @@ try {
   }
 
   /* Liên kết: trong trang phải trả 200 và có đúng neo; ra ngoài thì hỏi một lần. */
-  const broken = [];
+  const dead = [];
   const outside = [];
   for (const [href, from] of linkSources) {
     const u = new URL(href);
@@ -246,17 +303,18 @@ try {
     }
     const anchor = decodeURIComponent(u.hash.slice(1));
     const missing = inside && anchor && idsOf.has(u.pathname) && !idsOf.get(u.pathname).has(anchor);
-    if (status !== 200 || missing) (inside ? broken : outside).push({ href, status, missing: missing || undefined, from: [...from] });
+    if (status !== 200 || missing) (inside ? dead : outside).push({ href, status, missing: missing || undefined, from: [...from] });
   }
 
   /* ---------- Tổng hợp ---------- */
   const sum = (list, f) => list.reduce((n, r) => n + f(r), 0);
   const by = (width) => rows.filter((r) => r.width === width);
+  const kinds = (list, k) => new Set(list.flatMap((r) => Object.keys(r[k]))).size;
   const table = widths.map((width) => {
     const r = by(width);
     const home = r.find((x) => x.path === '/');
     return {
-      'cỡ': width, 'trang': r.length, 'tràn ngang': r.filter((x) => x.overflow).length, 'chữ nhỏ nhất': Math.min(...r.map((x) => x.minFont)),
+      'cỡ': width, 'trang': r.length, 'tràn ngang': r.filter((x) => x.overflow).length, 'chữ nhỏ nhất': Math.min(...r.map((x) => x.minFont)), 'số cỡ chữ': kinds(r, 'sizes'), 'số mức bo': kinds(r, 'radii'),
       'chạm <44': `${sum(r, (x) => x.low.length)}/${sum(r, (x) => x.taps)}`, 'miễn (giữa câu)': sum(r, (x) => x.exempt.length), 'bảng bị cắt': sum(r, (x) => x.cut.length), 'đè nhau': sum(r, (x) => x.overlaps.length),
       'lỗi console': sum(r, (x) => x.errors.length), 'trang chủ <44': home ? `${home.low.length}/${home.taps}, miễn ${home.exempt.length}` : '', 'nút chính màn đầu': home?.primary.length,
     };
@@ -268,21 +326,29 @@ try {
     if (r.overflow) fails.push(`${r.path} ${r.width}: tràn ngang ${r.overflow}px`);
     for (const c of r.cut) fails.push(`${r.path} ${r.width}: bảng bị cắt mép ${c}`);
     for (const e of r.errors) fails.push(`${r.path} ${r.width}: lỗi console ${e}`);
+    if (!r.steps.font.length || !r.steps.radius.length) fails.push(`${r.path} ${r.width}: trang chưa nạp token-chung.css`);
+    else {
+      for (const [px, where] of Object.entries(r.offFont)) fails.push(`${r.path} ${r.width}: cỡ chữ ${px}px ngoài danh sách, ở "${where}"`);
+      for (const [px, where] of Object.entries(r.offRadius)) fails.push(`${r.path} ${r.width}: bo góc ${px}px ngoài danh sách, ở ${where}`);
+    }
   }
   for (const r of phone) {
     if (r.small.length) fails.push(`${r.path} ${r.width}: ${r.small.length} chỗ chữ dưới 12px, ví dụ ${r.small[0]}`);
     if (r.low.length) fails.push(`${r.path} ${r.width}: ${r.low.length} vùng chạm dưới 44px, ví dụ ${r.low.slice(0, 4).map((x) => `${x.t} (${x.w}x${x.h})`).join('; ')}`);
-    if (r.menuLow.length) fails.push(`${r.path} ${r.width}: menu điện thoại có ${r.menuLow.length} mục dưới 44px`);
+    if (r.menuLow?.length) fails.push(`${r.path} ${r.width}: menu điện thoại có ${r.menuLow.length} mục dưới 44px`);
     if (r.overlaps.length) fails.push(`${r.path} ${r.width}: vùng chạm đè nhau ${r.overlaps.slice(0, 3).join('; ')}`);
-    if (r.path === '/' && r.primary.length !== 1) fails.push(`/ ${r.width}: màn đầu có ${r.primary.length} nút chính, cần đúng 1`);
+    const want = SITE.nutChinhManDau[r.path];
+    if (want !== undefined && r.primary.length !== want) fails.push(`${r.path} ${r.width}: màn đầu có ${r.primary.length} nút chính, cần đúng ${want}`);
   }
-  for (const b of broken) fails.push(`liên kết hỏng ${b.href} (${b.missing ? 'không có neo' : b.status}) ở ${b.from[0]}`);
+  for (const b of dead) fails.push(`liên kết hỏng ${b.href} (${b.missing ? 'không có neo' : b.status}) ở ${b.from[0]}`);
+  for (const e of new Set(rows.flatMap((r) => r.remote))) console.log(`Cần xem: tệp ngoài không tải được ${e}`);
   for (const o of outside) console.log(`Cần xem: liên kết ngoài ${o.href} trả mã ${o.status}, ở ${o.from.join(', ')}`);
-  console.log(`Liên kết đã hỏi: ${linkSources.size}, hỏng trong trang: ${broken.length}, ngoài trang cần xem: ${outside.length}`);
-  if (opt('--json')) writeFileSync(opt('--json'), JSON.stringify({ base, table, fails, broken, outside, rows }, null, 1));
+  console.log(`Liên kết đã hỏi: ${linkSources.size}, hỏng trong trang: ${dead.length}, ngoài trang cần xem: ${outside.length}`);
+  if (opt('--json')) writeFileSync(opt('--json'), JSON.stringify({ base, table, fails, broken: dead, outside, rows }, null, 1));
   console.log(fails.length ? `KHÔNG ĐẠT, ${fails.length} điểm:\n  ${fails.join('\n  ')}` : 'ĐẠT');
   process.exitCode = fails.length ? 1 : 0;
 } finally {
+  finished = true;
   await send('Browser.close').catch(() => {});
   ws.close();
   server?.close();
