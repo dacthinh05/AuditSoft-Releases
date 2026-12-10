@@ -5,7 +5,7 @@ Dựng và xem thử ở máy (cần Node 20 trở lên, không cần cài gói 
     node site-src/build.mjs --out _site
     node site-src/bundle.mjs _site trang-chu.html
 
-`build.mjs` không sửa các trang ở gốc repo. Các trang đó do `scripts/build-multi-landing-pages.py` bên AuditSoft-Source sinh ra;
+`build.mjs` không sửa các trang ở gốc repo. Các trang đó do bộ sinh trang ở kho mã nguồn phần mềm sinh ra;
 lệnh dựng đọc chúng rồi ghi bản hoàn chỉnh vào thư mục `--out`.
 
 | Tệp | Việc |
