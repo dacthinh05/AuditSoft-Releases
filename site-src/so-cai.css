@@ -123,3 +123,19 @@ main > .hero + .section { border-top: 0; }
   .table-responsive table:has(th:nth-child(4)) { min-width: 640px; }
   main div:has(> .btn.nowrap:last-child) { flex-wrap: wrap; }
 }
+/* Màn cảm ứng nhỏ: mọi nút và liên kết đứng riêng cao ít nhất 44px, chữ nhỏ nhất 12px.
+   Liên kết nằm giữa câu văn giữ nguyên, trừ số Zalo. */
+@media (max-width: 768px) {
+  .btn-sm { min-height: 44px; }
+  .nav-brand { min-height: 44px; }
+  .footer-heading { margin-bottom: 2px; }
+  .footer-list, .article-toc-list { gap: 0; }
+  .footer .nav-link, .article-toc-list a { display: flex; align-items: center; min-height: 44px; }
+  .article-breadcrumbs { align-items: center; gap: 0 8px; margin: -11px 0 17px; }
+  .article-breadcrumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  .article-toc-title { margin-bottom: 4px; }
+  /* Số Zalo trong câu: lề âm bù đúng phần đệm nên vùng bấm cao hơn mà dòng chữ không giãn. */
+  main a[href*="zalo.me"]:not(.btn) { display: inline-block; padding: 13px 0; margin: -13px 0; }
+  main input.sim-slider { min-height: 44px !important; }
+  main [style*="font-size: 0.72rem"] { font-size: .75rem !important; }
+}

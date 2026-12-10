@@ -44,10 +44,14 @@
 
 @container (max-width: 350px) {
   .ui table { font-size: .75rem; }
-  .ui th { font-size: .71875rem; }
   .ui :is(th, td) { padding: 9px 4px; }
   .ui :is(th, td):first-child { padding-left: 10px; }
   .ui :is(th, td):last-child { padding-right: 10px; }
+}
+@container (max-width: 310px) {
+  .ui :is(th, td) { padding: 9px 3px; }
+  .ui :is(th, td):first-child { padding-left: 8px; }
+  .ui :is(th, td):last-child { padding-right: 8px; }
 }
 /* Máy rất hẹp: bỏ cột phụ thay vì cắt chữ */
 @container (max-width: 298px) {
@@ -127,6 +131,9 @@
   .h-facts dt { font-size: .8125rem; }
   .h-end { grid-template-columns: minmax(0, 1fr); padding-bottom: 40px; }
 }
-@media (min-width: 360px) and (max-width: 640px) {
-  .nav-actions .nav-dl-btn { display: inline-flex !important; min-height: 44px; }
+/* Điện thoại: nút tải ở thanh đầu đã ẩn từ theme.css nên màn đầu chỉ còn một nút chính trong .h-cta.
+   Các liên kết nhỏ cao đủ 44px cho ngón tay, phần chữ giữ nguyên cỡ. */
+@media (max-width: 768px) {
+  .h-card__foot a:not(.btn), .h-more { display: inline-flex; align-items: center; min-height: 44px; }
+  .h-more { padding: 0; }
 }

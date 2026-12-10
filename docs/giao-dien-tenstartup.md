@@ -16,6 +16,15 @@ lệnh dựng đọc chúng rồi ghi bản hoàn chỉnh vào thư mục `--out
 | `fonts/` | Be Vietnam Pro đã rút gọn còn bộ chữ Latin và tiếng Việt, giấy phép OFL |
 | `bundle.mjs` | Gói trang chủ thành một tệp HTML nhúng sẵn ảnh, phông và video |
 
+Đo trước mỗi lần đăng (cần Node 22 trở lên và Chrome):
+
+    node site-src/do-trang.mjs _site --json so-do.json --anh thu-muc-anh
+    node site-src/do-trang.mjs _site --lighthouse 3
+
+Lệnh đầu đo mọi trang trong sitemap ở 1440, 1024, 768, 390, 360 và trả mã 1 khi không đạt: tràn ngang, bảng bị cắt mép,
+lỗi console, liên kết hỏng trong trang; riêng điện thoại còn xét chữ dưới 12px, vùng chạm dưới 44px và trang chủ phải có
+đúng một nút chính ở màn đầu. Liên kết giữa câu văn được miễn mốc 44px nhưng vẫn đếm. Thêm `--co 375,320` để đo cỡ khác.
+
 Điều lệnh dựng tự làm:
 
 - Link và dung lượng bộ cài lấy từ bản phát hành mới nhất trên GitHub, có hỏi lại đúng tệp. Không lấy được thì ẩn dung lượng và nút dẫn tới trang phát hành.
