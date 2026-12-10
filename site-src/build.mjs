@@ -249,7 +249,7 @@ function leftovers(out) {
 }
 
 /* ---------- Dựng ---------- */
-const SKIP = new Set(['.git', '.github', '.gitignore', '.claude', 'site-src', 'plans', 'docs', 'README.md', relative(ROOT, OUT).split(sep)[0]]);
+const SKIP = new Set(['.git', '.github', '.gitignore', '.claude', 'site-src', 'plans', 'docs', relative(ROOT, OUT).split(sep)[0]]);
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 for (const name of readdirSync(ROOT)) if (!SKIP.has(name)) cpSync(join(ROOT, name), join(OUT, name), { recursive: true });
