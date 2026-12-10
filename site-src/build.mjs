@@ -1,0 +1,280 @@
+#!/usr/bin/env node
+/* Dựng tenstartup.com vào một thư mục riêng, không sửa tệp nguồn nào:
+     node site-src/build.mjs --out _site
+   Các trang HTML ở gốc repo do script bên AuditSoft-Source sinh ra và có thể bị ghi đè ở lần đăng sau.
+   Lệnh này giữ nguyên phần đầu trang (tiêu đề, mô tả, Open Graph, dữ liệu có cấu trúc), thanh menu và chân trang
+   của các tệp đó, thay thân trang chủ, nối bộ giao diện chung và đổi mọi chỗ ghi giá thành "Liên hệ". */
+import { createHash } from 'node:crypto';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const SRC = dirname(fileURLToPath(import.meta.url));
+const ROOT = dirname(SRC);
+const outArg = process.argv.indexOf('--out');
+const OUT = resolve(outArg > 0 ? process.argv[outArg + 1] : join(ROOT, '_site'));
+if (OUT === ROOT || ROOT.startsWith(OUT + sep)) throw new Error('--out phải là một thư mục con hoặc thư mục riêng');
+// Chỉ xóa thư mục do chính lệnh này tạo ra.
+const MARKER = 'assets/fonts/OFL.txt';
+if (existsSync(OUT) && readdirSync(OUT).length && !existsSync(join(OUT, MARKER))) throw new Error(`${OUT} đã có tệp khác, không ghi đè`);
+
+const read = (p) => readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
+const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, s); };
+const hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 10);
+const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
+const fill = (s, data) => s.replace(/\{\{([\w.]+)\}\}/g, (_, k) => {
+  if (!(k in data)) throw new Error(`Thiếu dữ liệu cho {{${k}}}`);
+  return data[k];
+});
+function mustMatch(s, re, what) {
+  const m = s.match(re);
+  if (!m) throw new Error(`Không thấy ${what}; trang nguồn đã đổi cấu trúc`);
+  return m;
+}
+
+const ZALO = 'https://zalo.me/0817567008';
+const ZALO_LINK = `<a href="${ZALO}" target="_blank" rel="noopener noreferrer" class="nowrap">0817.567.008</a>`;
+
+/* ---------- Bộ cài: link và dung lượng lấy từ bản phát hành mới nhất ---------- */
+const PRODUCTS = [
+  { key: 'auditsoft', name: 'AuditSoft', repo: 'dacthinh05/AuditSoft-Releases' },
+  { key: 'invoicedesk', name: 'InvoiceDesk', repo: 'dacthinh05/InvoiceDesk' },
+  { key: 'taxinsight', name: 'TaxInsight', repo: 'dacthinh05/TaxInsight-Releases' },
+];
+
+async function installer({ name, repo }) {
+  const page = `https://github.com/${repo}/releases/latest`;
+  try {
+    const token = process.env.GITHUB_TOKEN;
+    const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+      headers: { accept: 'application/vnd.github+json', ...(token && { authorization: `Bearer ${token}` }) },
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!res.ok) throw new Error(`GitHub trả mã ${res.status}`);
+    const asset = (await res.json()).assets.find((a) => /setup.*\.exe$/i.test(a.name) && a.state === 'uploaded');
+    if (!asset) throw new Error('bản phát hành không có bộ cài Setup .exe');
+    // Hỏi đúng tệp sẽ tải (chỉ đọc phần đầu phản hồi) rồi so với dung lượng đã công bố.
+    const head = await fetch(asset.browser_download_url, { method: 'HEAD', signal: AbortSignal.timeout(20000) });
+    const length = Number(head.headers.get('content-length'));
+    if (!head.ok || length !== asset.size) throw new Error(`link tải trả mã ${head.status}, ${length} byte, khác ${asset.size} byte đã công bố`);
+    return { url: asset.browser_download_url, file: asset.name, bytes: asset.size, mb: Math.round(asset.size / 1048576) };
+  } catch (e) {
+    console.warn(`CẢNH BÁO ${name}: ${e.message}. Ẩn dung lượng, nút dẫn tới trang phát hành.`);
+    return { url: page, mb: null };
+  }
+}
+
+/* ---------- Giá: đổi thành "Liên hệ" ở mọi trang ---------- */
+const contactSection = (name, trial) => `<section id="pricing" class="section">
+      <div class="container">
+        <div class="contact">
+          <div>
+            <h2>Giá bản quyền ${name}: Liên hệ</h2>
+            <p>${trial} Khi cần mua hoặc gia hạn, nhắn Zalo&nbsp;0817.567.008 để được báo&nbsp;giá.</p>
+          </div>
+          <div class="contact-actions">
+            <a href="${ZALO}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Nhắn Zalo 0817.567.008</a>
+          </div>
+        </div>
+      </div>
+    </section>`;
+
+function dropOffers(node) {
+  if (Array.isArray(node)) node.forEach(dropOffers);
+  else if (node && typeof node === 'object') {
+    delete node.offers;
+    Object.values(node).forEach(dropOffers);
+  }
+}
+
+function contactInsteadOfPrice(html, file) {
+  let s = html;
+  // Dữ liệu có cấu trúc: bỏ khối offers.
+  s = s.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (all, a, json, b) => {
+    if (!json.includes('"offers"')) return all;
+    const data = JSON.parse(json);
+    dropOffers(data);
+    return `${a}\n${JSON.stringify(data, null, 2)}\n  ${b}`;
+  });
+  // Trang sản phẩm: cả khối bảng giá, mã QR và số tài khoản thành khối liên hệ.
+  if (/^tools\/\w+\/index\.html$/.test(file)) {
+    const name = { auditsoft: 'AuditSoft', invoicedesk: 'InvoiceDesk', taxinsight: 'TaxInsight', vietstock: 'Vietstock TP' }[file.split('/')[1]];
+    s = s.replace(/<section id="pricing"[\s\S]*?<\/section>/, (block) => {
+      if (!/vietqr|price|VNĐ/i.test(block)) return block;
+      const trial = name === 'Vietstock TP'
+        ? 'Đang mở dùng thử trực tuyến miễn phí.'
+        : mustMatch(block, /<p>(Dùng thử[^.<]*\.)/, `câu dùng thử ở ${file}`)[1];
+      return contactSection(name, trial);
+    });
+    s = s.replace(/\n[ \t]*\/\/ Dynamic VietQR Plan Selector[\s\S]*?(?=\n[ \t]*\/\/ FAQ Accordion)/, '');
+    s = s.replace(' & Payment (thanh menu', ' (thanh menu');
+    s = s.replace('<!-- 8. Pricing & VietQR Section -->', '<!-- 8. Liên hệ mua -->');
+    s = s.replace(/Từ 1\.890\.000 đ\/năm \(tiết kiệm 99%\)/, 'Liên hệ');
+    s = s.replace(/Mua Bản Quyền Ngay/, 'Liên hệ mua bản quyền');
+  }
+  // Cẩm nang: bảng các gói thành một câu liên hệ; các bảng mức phạt không có ô price-cell nên giữ nguyên.
+  s = s.replace(/<div class="table-responsive">(?:(?!<\/table>)[\s\S])*?class="price-cell"[\s\S]*?<\/table>\s*<\/div>\s*<p><a href="[^"]*#pricing">[^<]*<\/a><\/p>/g,
+    `<p><strong>Giá bản quyền: Liên hệ.</strong> Nhắn Zalo ${ZALO_LINK} để được báo giá.</p>`);
+  s = s.replace(/ Giá tính theo máy và trùng với màn hình Bản quyền trong phần mềm\./g, '');
+  s = s.replace(/Mỗi phần mềm mua riêng, giá tính theo máy và trùng với màn hình Bản quyền trong phần mềm\./g, 'Mỗi phần mềm cài và mua riêng.');
+  s = s.replace(/(\d\. )Bảng giá( \w+)?(?=<)/g, (_, n, p) => `${n}Giá bản quyền${p ?? ''}`);
+  s = s.replace(/\(890\.000 đ, 1 năm \/ 2 máy\)/g, 'dùng cho 2 máy');
+  s = s.replace(/Các gói còn lại tính theo máy, xem chi tiết ở bảng giá\./g, 'Giá: Liên hệ qua Zalo 0817.567.008.');
+  s = s.replace(/2 máy, giá 890\.000 đ\./g, '2 máy. Giá: Liên hệ qua Zalo 0817.567.008.');
+  // Menu, chân trang và nút dẫn tới khối giá.
+  s = s.replace(/(<a [^>]*#pricing"[^>]*>)\s*(?:Xem bảng giá|Bảng giá)\s*(?=<\/a>)/g, (_, a) => `${a}${a.includes('btn') ? 'Liên hệ mua' : 'Liên hệ'}`);
+  return s;
+}
+
+function contactInLlms(text) {
+  const out = [];
+  let inPrices = false;
+  for (const line of text.split('\n')) {
+    if (line.startsWith('- Bảng giá')) {
+      inPrices = true;
+      out.push('- Giá bản quyền: Liên hệ qua Zalo 0817.567.008');
+    } else if (!(inPrices && line.startsWith('  - '))) {
+      inPrices = false;
+      out.push(line);
+    }
+  }
+  return out.join('\n');
+}
+
+/* ---------- Trang chủ ---------- */
+const DOWNLOAD_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+const vnDate = (iso) => iso.slice(0, 10).split('-').reverse().join('/');
+
+/* Ba bài mới nhất: tên và nhóm lấy từ trang danh sách cẩm nang, ngày lấy từ chính bài viết. */
+function latestPosts(list, count = 3) {
+  const cards = [...list.matchAll(/<a href="\.\.\/(cam-nang\/[^"]+\/)" class="card">\s*<span class="eyebrow">([^<]*)<\/span>\s*<h2[^>]*>([^<]*)<\/h2>/g)];
+  if (cards.length < count) throw new Error('Danh sách cẩm nang đã đổi cấu trúc');
+  return cards.map(([, href, group, title], order) => ({
+    href, title, order,
+    group: group.split('·')[0].replace(/^Cẩm nang /, '').trim().replace(/^./, (c) => c.toUpperCase()),
+    date: mustMatch(read(join(ROOT, href, 'index.html')), /"datePublished": "([^"]+)"/, `ngày đăng ở ${href}`)[1],
+  })).sort((a, b) => b.date.localeCompare(a.date) || b.order - a.order).slice(0, count);
+}
+
+function homePage(source, list, files, theme) {
+  const html = contactInsteadOfPrice(source, 'index.html');
+  const faq = [...mustMatch(html, /<section id="faq"[\s\S]*?<\/section>/, 'mục hỏi đáp')[0]
+    .matchAll(/<summary>([\s\S]*?)<\/summary>\s*<div>([\s\S]*?)<\/div>/g)];
+  if (!faq.length) throw new Error('Mục hỏi đáp đã đổi cấu trúc');
+
+  const data = {
+    'icon.download': DOWNLOAD_ICON,
+    posts: latestPosts(list).map((p) => `          <a class="h-post" href="./${p.href}"><small>${p.group}</small><h3>${p.title}</h3><time datetime="${p.date.slice(0, 10)}">${vnDate(p.date)}</time></a>`).join('\n'),
+    faq: faq.map(([, q, a]) => `            <details name="hoi-dap"><summary>${q}</summary><div>${a}</div></details>`).join('\n'),
+  };
+  for (const { key, name } of PRODUCTS) {
+    const f = files[key];
+    data[`${key}.url`] = f.url;
+    data[`${key}.attrs`] = f.mb ? ` data-bytes="${f.bytes}"` : ' target="_blank" rel="noopener noreferrer"';
+    data[`${key}.label`] = f.mb ? `Tải dùng thử · ${f.mb} MB` : 'Mở trang tải bản dùng thử';
+    data[`${key}.heroLabel`] = f.mb ? `Tải ${name} dùng thử` : `Mở trang tải ${name}`;
+    data[`${key}.heroNote`] = f.mb
+      ? `Windows 10/11 · tải thẳng bộ cài ${f.mb} MB · không&nbsp;cần&nbsp;đăng&nbsp;ký`
+      : 'Windows 10/11 · không cần đăng ký · dùng thử đủ tính năng';
+  }
+
+  const head = mustMatch(html, /^[\s\S]*?<!-- Fonts & Styles -->/, 'phần đầu trang chủ')[0];
+  const header = mustMatch(html, /<header class="navbar">[\s\S]*?<\/header>/, 'thanh menu')[0];
+  // Chân trang lấy từ trang cẩm nang để mọi trang dùng đúng một mẫu; dòng số phiên bản viết tay thì bỏ ở trang chủ.
+  const footer = mustMatch(contactInsteadOfPrice(list, 'cam-nang/index.html'), /<footer class="footer">[\s\S]*?<\/footer>/, 'chân trang')[0]
+    .replaceAll('"../', '"./').replace(/\s*<span>Phiên bản mới nhất:[^<]*<\/span>/, '');
+  const css = read(join(SRC, 'home.css')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n').trim();
+  return `${head}
+  <link rel="preload" href="./assets/fonts/be-vietnam-pro-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/be-vietnam-pro-700-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+${inlineCss(theme, './')}
+${css}
+  </style>
+</head>
+<body>
+  <a href="#noi-dung" class="skip-to-content">Bỏ qua, tới nội dung</a>
+  ${header}
+
+${fill(read(join(SRC, 'home.html')), data)}
+  ${footer}
+
+  <script src="./assets/nav.js?v=${hash(read(join(ROOT, 'assets/nav.js')))}" defer></script>
+  <script>
+${read(join(SRC, 'home.js')).trim()}
+  </script>
+</body>
+</html>
+`.replaceAll('assets/invoicedesk.png" alt=""', `${ICON}" alt=""`);
+}
+
+/* ---------- CSS nhúng thẳng vào trang để không phải chờ thêm một lượt tải ---------- */
+const ICON = 'assets/trang-chu/invoicedesk-96.webp';
+const compact = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n').trim();
+// Khối chuyển khoản không còn trên trang nào nên bỏ luôn các dòng CSS của nó.
+const inlineCss = (css, base) => compact(css)
+  .replace(/,\s*\.vietqr[\w-]*(?=\s*[,{])/g, '')
+  .replace(/^\.vietqr[^{}]*\{[^{}]*\}\n?/gm, '')
+  .replace(/url\(fonts\//g, `url(${base}assets/fonts/`);
+
+/* ---------- Trang con: cùng bộ giao diện ---------- */
+function subPage(html, file, theme) {
+  if (!html.includes('assets/theme.css')) return html; // trang chuyển hướng cũ
+  let s = contactInsteadOfPrice(html, file);
+  s = s.replace(/[ \t]*<link rel="preconnect" href="https:\/\/fonts\.[^>]*>\n/g, '');
+  s = s.replace(/[ \t]*<link [^>]*fonts\.googleapis\.com[^>]*>\n/g, '');
+  s = s.replaceAll('assets/invoicedesk.png" alt=""', `${ICON}" alt=""`);
+  s = s.replaceAll('assets/poster-invoicedesk.jpg" width', 'assets/trang-chu/poster-invoicedesk.webp" width');
+  s = s.replace(/<img src="((?:\.\.\/)+)assets\/shot-(\w+)\.webp"(?=[^>]*fetchpriority="high")/, (img, base, name) =>
+    `${img} srcset="${base}assets/trang-chu/shot-${name}-800.webp 800w, ${base}assets/shot-${name}.webp 1600w" sizes="(max-width: 1200px) calc(100vw - 32px), 1136px"`);
+  return s.replace(/<link rel="stylesheet" href="((?:\.\.\/)+)assets\/theme\.css[^>]*>/, (_, base) => `<style>\n${inlineCss(theme, base)}\n  </style>`);
+}
+
+/* ---------- Kiểm bản dựng: còn giá, mã QR hay số tài khoản thì dừng ---------- */
+const PAYMENT = /vietqr|MB ?Bank|số tài khoản|chủ tài khoản|"price-cell|"price-val|"offers"|"lowPrice"|"price"/i;
+const SOFTWARE_PRICE = /\b(?:1\.990|4\.490|2\.490|1\.490|1\.190|1\.290|1\.890|490|690|890)\.000\b|\d{3}k\)/;
+const ANY_PRICE = /\d{1,3}(?:\.\d{3})+(?:&nbsp;|\s)?(?:đ|VNĐ|VND)(?![\wÀ-ỹ])|\b0 VNĐ/;
+
+function leftovers(out) {
+  const bad = [];
+  for (const path of walk(out).filter((p) => /\.(html|txt|xml|js|json)$/.test(p))) {
+    const file = relative(out, path).split(sep).join('/');
+    read(path).split('\n').forEach((line, i) => {
+      // Cẩm nang được nêu mức phạt, ngưỡng tiền trong luật nên chỉ soát giá phần mềm.
+      const hit = line.match(PAYMENT) ?? line.match(SOFTWARE_PRICE) ?? (file.startsWith('cam-nang/') ? null : line.match(ANY_PRICE));
+      if (hit) bad.push(`${file}:${i + 1}: ${hit[0]}`);
+    });
+  }
+  return bad;
+}
+
+/* ---------- Dựng ---------- */
+const SKIP = new Set(['.git', '.github', '.gitignore', '.claude', 'site-src', 'plans', 'docs', relative(ROOT, OUT).split(sep)[0]]);
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
+for (const name of readdirSync(ROOT)) if (!SKIP.has(name)) cpSync(join(ROOT, name), join(OUT, name), { recursive: true });
+
+cpSync(join(SRC, 'fonts'), join(OUT, 'assets/fonts'), { recursive: true });
+cpSync(join(SRC, 'images'), join(OUT, 'assets/trang-chu'), { recursive: true });
+const theme = `${read(join(ROOT, 'assets/theme.css'))}\n${read(join(SRC, 'so-cai.css'))}`;
+
+const files = Object.fromEntries(await Promise.all(PRODUCTS.map(async (p) => [p.key, await installer(p)])));
+const changed = [];
+for (const path of walk(OUT).filter((p) => p.endsWith('.html'))) {
+  const file = relative(OUT, path).split(sep).join('/');
+  if (file === 'index.html') continue;
+  const before = read(path);
+  if (contactInsteadOfPrice(before, file) !== before) changed.push(file);
+  write(path, subPage(before, file, theme));
+}
+write(join(OUT, 'index.html'), homePage(read(join(ROOT, 'index.html')), read(join(ROOT, 'cam-nang/index.html')), files, theme));
+for (const name of ['llms.txt', 'llms-full.txt']) write(join(OUT, name), contactInsteadOfPrice(contactInLlms(read(join(ROOT, name))), name));
+
+const bad = leftovers(OUT);
+if (bad.length) {
+  console.error(`DỪNG: bản dựng còn giá hoặc thông tin chuyển khoản:\n${bad.join('\n')}`);
+  process.exit(1);
+}
+for (const { key, name } of PRODUCTS) console.log(`${name}: ${files[key].file ?? 'trang phát hành'} ${files[key].bytes ?? ''}`);
+console.log(`Trang con có chữ về giá đã đổi: ${changed.length}\n  ${changed.join('\n  ')}`);
+console.log(`Xong: ${walk(OUT).length} tệp, ${(walk(OUT).reduce((n, p) => n + statSync(p).size, 0) / 1048576).toFixed(1)} MB, ở ${OUT}`);

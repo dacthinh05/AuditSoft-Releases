@@ -1,0 +1,125 @@
+/* Bộ giao diện "giấy kem, sổ cái" dùng chung cho trang chủ và mọi trang con.
+   Lệnh dựng nối tệp này sau assets/theme.css, nên ở đây chỉ ghi phần khác đi.
+   Trang luôn sáng: không có bản tối, kể cả khi máy người xem để chế độ tối. */
+
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 400; font-display: swap; src: url(fonts/be-vietnam-pro-400-vietnamese.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 400; font-display: swap; src: url(fonts/be-vietnam-pro-400-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2194, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 600; font-display: swap; src: url(fonts/be-vietnam-pro-600-vietnamese.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 600; font-display: swap; src: url(fonts/be-vietnam-pro-600-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2194, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 700; font-display: swap; src: url(fonts/be-vietnam-pro-700-vietnamese.woff2) format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 700; font-display: swap; src: url(fonts/be-vietnam-pro-700-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2194, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Phông chờ có bề rộng gần bằng phông thật để chữ không nhảy khi phông tải xong. */
+@font-face { font-family: "Be Vietnam cho"; src: local("Segoe UI"), local("Roboto"), local("Arial"); size-adjust: 106%; ascent-override: 94%; descent-override: 26%; line-gap-override: 0%; }
+
+:root {
+  color-scheme: light;
+  --bg-page: #fbf6ea;
+  --bg-canvas: #f6efdd;
+  --bg-surface: #fffdf7;
+  --bg-subtle: #f4ecd8;
+  --bg-hover: #eadfc4;
+  --border-color: #e6dcc3;
+  --border-strong: #d3c49d;
+  --border-focus: #14264f;
+  --text-main: #14264f;
+  --text-muted: #4f5b79;
+  --text-faint: #5f6a86;
+  --accent-primary: #14264f;
+  --accent-primary-hover: #223970;
+  --accent-success: #17705f;
+  --accent-danger: #a83a25;
+  --teal: #17705f;
+  --teal-hover: #115a4c;
+  --gold: #c9a04a;
+  --badge-bg: #f4ecd8;
+  --badge-text: #14264f;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --shadow-frame: 0 1px 2px rgb(20 38 79 / .06), 0 14px 32px -12px rgb(20 38 79 / .2);
+  --font-sans: "Be Vietnam Pro", "Be Vietnam cho", "Segoe UI", system-ui, sans-serif;
+  --gutter: clamp(20px, 5vw, 72px);
+  --ledger: repeating-linear-gradient(90deg, var(--gold) 0 10px, transparent 10px 20px);
+}
+
+html { scroll-padding-top: 84px; }
+body { background: var(--bg-page); }
+h1, h2 { letter-spacing: -.012em; word-spacing: .06em; }
+p, li, dd, figcaption { text-wrap: pretty; }
+::selection { background: #f0dfb3; color: var(--text-main); }
+
+.container, .navbar .nav-container { max-width: 1440px; padding-left: var(--gutter); padding-right: var(--gutter); }
+
+/* Nhãn nhỏ màu xanh ngọc */
+.eyebrow, .badge, .section-badge, .featured-pill { color: var(--teal); font-weight: 700; letter-spacing: .04em; }
+.footer-heading, .nav-drawer-title { letter-spacing: .04em; }
+
+/* Nút */
+.btn { border-radius: 12px; font-weight: 700; }
+.btn-primary { box-shadow: 0 1px 2px rgb(20 38 79 / .2); }
+.btn-secondary { border-width: 2px; background: transparent; }
+.btn-secondary:hover { background: var(--bg-surface); }
+.btn-download { background: var(--teal); color: #fff; }
+.btn-download:hover { background: var(--teal-hover); }
+.btn:active { transform: translateY(1px); }
+
+/* Thanh đầu */
+.navbar .nav-container { min-height: 72px; gap: 32px; }
+.nav-menu { gap: 26px; }
+.nav-link { color: var(--text-muted); }
+.nav-brand-name { font-size: 1.25rem; }
+.nav-mobile-toggle { border-radius: 12px; }
+@media (min-width: 1201px) {
+  .nav-actions .nav-zalo-btn { display: inline-flex !important; border-color: transparent; }
+  .nav-actions .nav-zalo-btn .nav-zalo-text { display: inline !important; }
+}
+@media (max-width: 640px) {
+  .navbar .nav-container { min-height: 64px; gap: 12px; }
+}
+
+/* Mảng và thẻ của trang con */
+.hero, .section { background: var(--bg-page); }
+.section { border-top-color: var(--border-color); }
+.section--alt { background: var(--bg-canvas); }
+.card, .pricing-card, .article-author-bio-card, .article-toc-card, .article-sticky-cta { border-radius: var(--radius-md); }
+.card, .pricing-card { background: var(--bg-surface); }
+.article-main-body blockquote { border-left-color: var(--gold); border-radius: 0 12px 12px 0; }
+.faq-question { color: var(--text-main); }
+/* Vạch sổ cái dưới phần mở đầu trang con, cùng mô típ với trang chủ. */
+main > .hero::after, .article-header::after { content: ""; display: block; height: 10px; background: var(--ledger); opacity: .6; }
+main > .hero::after { width: calc(100% - 2 * var(--gutter)); max-width: 1296px; margin: 48px auto 0; }
+main > .hero { padding-bottom: 0; }
+main > .hero + .section { border-top: 0; }
+.article-header::after { margin-top: 28px; }
+
+/* Khối liên hệ thay cho bảng giá */
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 40px; align-items: center; padding: clamp(22px, 3vw, 36px) clamp(20px, 3vw, 40px); background: var(--bg-surface); border: 1px solid var(--border-color); border-top: 0; border-radius: 0 0 var(--radius-md) var(--radius-md); position: relative; }
+.contact::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; background: var(--ledger); opacity: .75; }
+.contact h2 { font-size: clamp(1.375rem, 2.4vw, 1.75rem); }
+.contact p { margin-top: 8px; max-width: 62ch; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 860px) {
+  .contact { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+@media (max-width: 480px) {
+  .contact-actions .btn { width: 100%; }
+}
+
+/* Chân trang sáng */
+.footer { padding: 40px 0 24px; background: var(--bg-surface); }
+.footer-grid { gap: 32px 40px; }
+.footer-list { gap: 4px; }
+.footer .nav-link { min-height: 28px; }
+.footer-bottom { margin-top: 28px; padding-top: 16px; }
+@media (max-width: 720px) {
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
+  .footer-grid > :nth-child(1), .footer-grid > :nth-child(3) { grid-column: 1 / -1; }
+  .footer-grid > :nth-child(3) { order: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+/* Màn hẹp: bảng từ bốn cột giữ bề rộng đọc được và cuộn ngang trong khung; chữ cạnh nút xuống dòng riêng. */
+@media (max-width: 720px) {
+  .table-responsive table:has(th:nth-child(4)) { min-width: 640px; }
+  main div:has(> .btn.nowrap:last-child) { flex-wrap: wrap; }
+}

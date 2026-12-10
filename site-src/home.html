@@ -1,0 +1,170 @@
+  <main id="noi-dung">
+    <section class="h-hero" aria-labelledby="h-chinh">
+      <div class="container">
+        <div class="h-copy">
+          <p class="eyebrow">Phần mềm Windows cho mùa quyết toán</p>
+          <h1 id="h-chinh">Bớt việc tay từ hóa&nbsp;đơn đến hồ&nbsp;sơ kiểm&nbsp;toán</h1>
+          <p class="lead">InvoiceDesk tải hóa đơn, TaxInsight tải tờ khai, AuditSoft dựng hồ sơ theo mẫu VACPA. Cả ba chạy ngay trên máy tính của&nbsp;bạn.</p>
+          <div class="h-cta">
+            <a href="{{auditsoft.url}}" class="btn btn-primary btn-lg"{{auditsoft.attrs}}>{{icon.download}}<span>{{auditsoft.heroLabel}}</span></a>
+            <a href="#downloads" class="btn btn-secondary btn-lg">Xem ba phần mềm</a>
+          </div>
+          <p class="h-note">{{auditsoft.heroNote}}</p>
+        </div>
+      </div>
+      <picture class="h-pic">
+        <source media="(max-width: 600px)" type="image/avif" srcset="./assets/trang-chu/hero-dt-420.avif 420w, ./assets/trang-chu/hero-dt-800.avif 800w, ./assets/trang-chu/hero-dt-1125.avif 1125w" sizes="100vw" width="1125" height="1125">
+        <source media="(max-width: 600px)" type="image/webp" srcset="./assets/trang-chu/hero-dt-420.webp 420w, ./assets/trang-chu/hero-dt-800.webp 800w, ./assets/trang-chu/hero-dt-1125.webp 1125w" sizes="100vw" width="1125" height="1125">
+        <source type="image/avif" srcset="./assets/trang-chu/hero-960.avif 960w, ./assets/trang-chu/hero-1440.avif 1440w, ./assets/trang-chu/hero-2000.avif 2000w" sizes="(max-width: 900px) 100vw, (max-width: 1279px) 1000px, 1160px" width="2000" height="1000">
+        <img src="./assets/trang-chu/hero-1440.webp" srcset="./assets/trang-chu/hero-960.webp 960w, ./assets/trang-chu/hero-1440.webp 1440w, ./assets/trang-chu/hero-2000.webp 2000w" sizes="(max-width: 900px) 100vw, (max-width: 1279px) 1000px, 1160px" alt="Lynx Kế Toán, mascot máy tính bỏ túi đeo cà vạt, đứng trên bàn làm việc, giơ ngón cái" width="2000" height="1000" fetchpriority="high" decoding="async">
+      </picture>
+    </section>
+    <div class="h-ledger" aria-hidden="true"></div>
+
+    <section id="downloads" class="h-sec" aria-labelledby="h-san-pham">
+      <div class="container">
+        <span id="comparison"></span><span id="pipeline"></span>
+        <div class="h-head">
+          <h2 id="h-san-pham">Ba phần mềm, tải dùng thử ngay</h2>
+          <p>Mỗi phần mềm cài riêng. Hình minh họa theo màn hình phần mềm, dùng dữ liệu&nbsp;mẫu.</p>
+        </div>
+        <div class="h-cards">
+          <article class="h-card" aria-labelledby="sp-auditsoft">
+            <span class="h-tag">Dùng thử đến 31/12/2026</span>
+            <div class="h-card__text">
+              <h3 id="sp-auditsoft"><img src="./assets/auditsoft.svg" alt="" width="32" height="32">AuditSoft</h3>
+              <p>Đối chiếu hai sổ NKC, chọn mẫu theo VSA 530, tự điền 18 mẫu Giấy làm việc&nbsp;VACPA.</p>
+            </div>
+            <div class="ui">
+              <div class="ui__bar">Đối chiếu 2 sổ NKC <span>B360</span></div>
+              <table>
+                <thead><tr><th scope="col" class="x">Chứng từ</th><th scope="col" class="r">Sổ trước</th><th scope="col" class="r">Sổ sau</th><th scope="col">Kết quả</th></tr></thead>
+                <tbody>
+                  <tr><td class="x">PC015</td><td class="r">12.500.000</td><td class="r">12.500.000</td><td class="ok">Khớp</td></tr>
+                  <tr class="hl"><td class="x">UNC042</td><td class="r">845.300.000</td><td class="r">850.300.000</td><td class="bad">Lệch</td></tr>
+                  <tr><td class="x">PKT007</td><td class="r">31.000.000</td><td class="r">31.000.000</td><td class="ok">Khớp</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="h-card__foot">
+              <a href="{{auditsoft.url}}" class="btn btn-download"{{auditsoft.attrs}}>{{icon.download}}<span>{{auditsoft.label}}</span></a>
+              <p><span>Kiểm soát chất lượng hồ sơ</span><a href="./tools/auditsoft/">Xem AuditSoft</a></p>
+            </div>
+          </article>
+
+          <article class="h-card" aria-labelledby="sp-invoicedesk">
+            <span class="h-tag">Dùng thử 7 ngày</span>
+            <div class="h-card__text">
+              <h3 id="sp-invoicedesk"><img src="./assets/invoicedesk.png" alt="" width="32" height="32">InvoiceDesk</h3>
+              <p>Tải hóa đơn mua vào, bán ra và máy tính tiền cả năm từ Cổng HĐĐT, xuất&nbsp;Excel.</p>
+            </div>
+            <div class="ui">
+              <div class="ui__bar">Hóa đơn mua vào <span>Năm 2026</span></div>
+              <table>
+                <thead><tr><th scope="col" class="x">Ngày lập</th><th scope="col">Bên bán</th><th scope="col" class="r">Tổng tiền</th><th scope="col">Trạng thái</th></tr></thead>
+                <tbody>
+                  <tr><td class="x">30/09</td><td>Công ty ABC</td><td class="r">15.390.000</td><td class="ok">Gốc</td></tr>
+                  <tr class="hl"><td class="x">29/09</td><td>Công ty XYZ</td><td class="r">2.527.200</td><td class="bad">Thay thế</td></tr>
+                  <tr><td class="x">28/09</td><td>Công ty ABC</td><td class="r">13.500.000</td><td class="ok">Gốc</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="h-card__foot">
+              <a href="{{invoicedesk.url}}" class="btn btn-download"{{invoicedesk.attrs}}>{{icon.download}}<span>{{invoicedesk.label}}</span></a>
+              <p><span>Dữ liệu về thẳng máy bạn</span><a href="./tools/invoicedesk/">Xem InvoiceDesk</a></p>
+            </div>
+          </article>
+
+          <article class="h-card" aria-labelledby="sp-taxinsight">
+            <span class="h-tag">Dùng thử 7 ngày</span>
+            <div class="h-card__text">
+              <h3 id="sp-taxinsight"><img src="./assets/taxinsight.svg" alt="" width="32" height="32">TaxInsight</h3>
+              <p>Tải tờ khai, giấy nộp tiền của nhiều khách hàng, không cần USB&nbsp;Token.</p>
+            </div>
+            <div class="ui">
+              <div class="ui__bar">Tất cả tờ khai <span>Công ty ABC</span></div>
+              <table>
+                <thead><tr><th scope="col">Tờ khai</th><th scope="col">Kỳ</th><th scope="col" class="x">Ngày nộp</th><th scope="col">Trạng thái</th></tr></thead>
+                <tbody>
+                  <tr><td>01/GTGT</td><td>08/2026</td><td class="x">19/09</td><td class="ok">Đã chấp nhận</td></tr>
+                  <tr><td>01/GTGT</td><td>07/2026</td><td class="x">15/08</td><td class="ok">Đã chấp nhận</td></tr>
+                  <tr><td>01/GTGT</td><td>06/2026</td><td class="x">14/07</td><td class="ok">Đã chấp nhận</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="h-card__foot">
+              <a href="{{taxinsight.url}}" class="btn btn-download"{{taxinsight.attrs}}>{{icon.download}}<span>{{taxinsight.label}}</span></a>
+              <p><span>Chỉ cần tài khoản eTax</span><a href="./tools/taxinsight/">Xem TaxInsight</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="h-sec" aria-labelledby="h-bang-gia">
+      <div class="container">
+        <div class="contact" id="dung-thu">
+          <div>
+            <h2 id="h-bang-gia">Giá bản quyền: Liên hệ</h2>
+            <p>Cứ dùng thử đủ tính năng trước. Khi cần mua, gia hạn hay hỏi gói cho nhiều máy, nhắn Zalo&nbsp;0817.567.008 để được báo&nbsp;giá.</p>
+          </div>
+          <div class="contact-actions">
+            <a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Nhắn Zalo 0817.567.008</a>
+            <a href="#downloads" class="btn btn-secondary">Tải bản dùng thử</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="h-sec" aria-labelledby="h-xem">
+      <div class="container h-watch">
+        <a class="h-watch__pic" href="./assets/video-invoicedesk.mp4" data-video tabindex="-1" aria-hidden="true"><picture>
+          <source type="image/avif" srcset="./assets/trang-chu/xem-480.avif 480w, ./assets/trang-chu/xem-800.avif 800w, ./assets/trang-chu/xem-1280.avif 1280w" sizes="(max-width: 760px) calc(100vw - 40px), 650px">
+          <img src="./assets/trang-chu/xem-800.webp" srcset="./assets/trang-chu/xem-480.webp 480w, ./assets/trang-chu/xem-800.webp 800w, ./assets/trang-chu/xem-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 40px), 650px" alt="" width="1400" height="1050" loading="lazy" decoding="async">
+        </picture></a>
+        <div>
+          <h2 id="h-xem">Xem InvoiceDesk trong 24&nbsp;giây</h2>
+          <p>Tải hóa đơn hàng loạt, phân loại trạng thái, xuất Excel và rà soát trước khi kê khai. Video minh họa dùng dữ liệu&nbsp;mẫu.</p>
+          <a class="btn btn-primary" href="./assets/video-invoicedesk.mp4" data-video><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4v16l14-8z"/></svg><span>Xem video</span></a>
+          <dl class="h-facts">
+            <div><dt>phần mềm</dt><dd>3</dd></div>
+            <div><dt>mẫu VACPA</dt><dd>18</dd></div>
+            <div><dt>xử lý dữ liệu</dt><dd>Trên máy</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="h-sec" aria-labelledby="h-bai-moi">
+      <div class="container">
+        <div class="h-head h-head--row">
+          <h2 id="h-bai-moi">Bài mới trong cẩm nang</h2>
+          <a class="h-more" href="./cam-nang/">Tất cả bài</a>
+        </div>
+        <div class="h-posts">
+{{posts}}
+        </div>
+      </div>
+    </section>
+
+    <section class="h-sec">
+      <div class="container h-end">
+        <div id="about">
+          <h2 id="h-ve-tenstartup">Về TenStartup</h2>
+          <p>TenStartup do Thinh Lynx sáng lập và trực tiếp phát triển AuditSoft, InvoiceDesk, TaxInsight cho kế toán, kiểm toán viên và đại lý thuế tại Việt Nam.</p>
+          <p>Hỗ trợ kỹ thuật và cấp mã kích hoạt qua Zalo <a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="nowrap">0817.567.008</a>. Phần mềm tự kiểm tra bản mới mỗi khi&nbsp;mở.</p>
+        </div>
+        <div id="faq">
+          <h2 id="h-hoi-dap">Câu hỏi thường gặp</h2>
+          <div class="h-faq">
+{{faq}}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="h-video" aria-label="Video InvoiceDesk">
+      <form method="dialog"><span>InvoiceDesk trong 24 giây</span><button class="btn btn-ghost" autofocus>Đóng</button></form>
+      <video data-poster="./assets/trang-chu/poster-invoicedesk.webp" controls playsinline preload="none" width="1920" height="1080"></video>
+    </dialog>
+  </main>
