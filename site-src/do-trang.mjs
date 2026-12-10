@@ -132,7 +132,7 @@ function inspect(minTap, site) {
     return list;
   };
   const among = (list, px) => list.some((t) => Math.abs(t - px) < 0.06);
-  const steps = { font: tokens('--chu-', 'fontSize'), radius: tokens('--bo-', 'borderTopLeftRadius') };
+  const steps = { font: tokens('--co-', 'fontSize'), radius: tokens('--bo-', 'borderTopLeftRadius') };
 
   const sizes = {};
   const small = [];
@@ -252,6 +252,8 @@ try {
       const mobile = width <= 768;
       await s('Emulation.setDeviceMetricsOverride', { width, height: HEIGHT[width] ?? 800, deviceScaleFactor: mobile ? 2 : 1, mobile });
       await s('Emulation.setTouchEmulationEnabled', { enabled: mobile });
+      // Không theo chế độ sáng tối của máy đo, để máy nào đo cũng ra cùng một trang.
+      await s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: args.includes('--toi') ? 'dark' : 'light' }] });
       await s('Page.navigate', { url: base + path });
       if (!await Promise.race([load.then(() => true), sleep(60000)])) throw new Error(`${path} ở ${width} không tải xong sau 60 giây`);
       await s('Runtime.evaluate', { expression: 'document.fonts.ready.then(() => 1)', awaitPromise: true });

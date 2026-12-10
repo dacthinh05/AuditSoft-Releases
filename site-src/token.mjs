@@ -17,7 +17,7 @@ const pixels = (text) => {
   return WIDTHS.map((w) => (clamp ? Math.min(Math.max(length(clamp[1], w), length(clamp[2], w)), length(clamp[3], w)) : length(text, w)));
 };
 const steps = (prefix) => [...tokenCss.matchAll(/--(\w+)-(\d+):\s*([^;]+);/g)].filter((m) => m[1] === prefix).map(([, , n, value]) => ({ name: `--${prefix}-${n}`, px: pixels(value) }));
-const FONT = steps('chu');
+const FONT = steps('co');
 const RADIUS = [{ name: null, px: [0, 0] }, ...steps('bo')];
 if (FONT.length < 2 || RADIUS.length < 2 || [...FONT, ...RADIUS].some((s) => s.px.some(Number.isNaN))) throw new Error('token-chung.css hỏng');
 

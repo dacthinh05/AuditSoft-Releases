@@ -25,7 +25,7 @@ của lần đẩy đó. Đẩy lên nhánh `thu/...` thì chỉ dựng và đo,
     node site-src/do-trang.mjs _site --json so-do.json --anh thu-muc-anh
     node site-src/do-trang.mjs _site --lighthouse 3
 
-Lệnh đầu đo mọi trang trong sitemap ở 1440, 1024, 768, 390, 360. Mã 0 là đạt, 1 là trang không đạt, 2 là máy đo hỏng.
+Lệnh đầu đo mọi trang trong sitemap ở 1440, 1024, 768, 390, 360, nền sáng (thêm `--toi` để đo nền tối). Mã 0 là đạt, 1 là trang không đạt, 2 là máy đo hỏng.
 Trang không đạt khi: tràn ngang, bảng bị cắt mép, lỗi console, liên kết hỏng trong trang, cỡ chữ hoặc bo góc ngoài
 `token-chung.css`; riêng điện thoại còn xét chữ dưới 12px, vùng chạm dưới 44px và trang chủ phải có đúng một nút chính ở
 màn đầu. Liên kết giữa câu văn được miễn mốc 44px nhưng vẫn đếm. Thêm `--co 375,320` để đo cỡ khác.
