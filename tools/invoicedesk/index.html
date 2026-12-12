@@ -43,13 +43,6 @@
       "name": "InvoiceDesk — Tải và đối soát hóa đơn điện tử cả năm từ Cổng HĐĐT",
       "operatingSystem": "Windows 10, Windows 11",
       "applicationCategory": "BusinessApplication",
-      "offers": {
-        "@type": "AggregateOffer",
-        "lowPrice": "490000",
-        "highPrice": "1190000",
-        "offerCount": "3",
-        "priceCurrency": "VND"
-      },
       "description": "Tải hàng loạt hóa đơn mua vào, bán ra và hóa đơn máy tính tiền từ Cổng HĐĐT của Cục Thuế, tự chia khoảng tra cứu theo tháng để lấy đủ cả năm. Xuất bảng kê chi tiết từng dòng hàng và mẫu nhập MISA AMIS, FAST, HTKK.",
       "image": "https://tenstartup.com/assets/og-suite.png",
       "author": {
@@ -89,7 +82,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="../../assets/theme.css?v=3.2.1">
+  <link rel="stylesheet" href="../../assets/theme.css?v=3.2.3">
 </head>
 <body>
   <header class="navbar">
@@ -147,7 +140,7 @@
             </a>
           </div>
         </li>
-        <li><a href="../../#pricing" class="nav-link">Bảng giá</a></li>
+        <li><a href="../../#pricing" class="nav-link">Liên hệ</a></li>
         <li class="nav-item nav-dropdown">
           <button class="nav-link nav-dropdown-toggle" type="button" popovertarget="navMenuGuides" aria-controls="navMenuGuides">
             <span>Tài liệu</span>
@@ -208,6 +201,18 @@
                 <div class="nav-dropdown-desc">NĐ 132/2026 và NĐ 228/2025</div>
               </div>
             </a>
+            <a href="../../cam-nang/khoa-so-ke-toan-cuoi-nam-2026/" class="nav-dropdown-item ">
+              <div class="nav-dropdown-content">
+                <div class="nav-dropdown-title">Checklist khóa sổ cuối năm 2026</div>
+                <div class="nav-dropdown-desc">Luật Kế toán và Thông tư 99/2025</div>
+              </div>
+            </a>
+            <a href="../../cam-nang/doi-chieu-hoa-don-dien-tu-cuoi-nam/" class="nav-dropdown-item ">
+              <div class="nav-dropdown-content">
+                <div class="nav-dropdown-title">Đối chiếu hóa đơn cuối năm</div>
+                <div class="nav-dropdown-desc">Đầu vào, đầu ra so với Cổng HĐĐT</div>
+              </div>
+            </a>
             <a href="../../cam-nang/" class="nav-dropdown-item ">
               <div class="nav-dropdown-content">
                 <div class="nav-dropdown-title">Tất cả cẩm nang</div>
@@ -255,7 +260,9 @@
         <li><a href="../../cam-nang/quan-ly-thue-nghi-dinh-252-2026/" class="nav-link">Quản lý thuế theo NĐ 252/2026</a></li>
         <li><a href="../../cam-nang/xu-phat-thue-hoa-don-2026/" class="nav-link">Xử phạt thuế, hóa đơn 2026</a></li>
         <li><a href="../../cam-nang/xu-phat-ke-toan-kiem-toan-2026/" class="nav-link">Xử phạt kế toán, kiểm toán 2026</a></li>
-        <li><a href="../../#pricing" class="nav-link">Bảng giá</a></li>
+        <li><a href="../../cam-nang/khoa-so-ke-toan-cuoi-nam-2026/" class="nav-link">Checklist khóa sổ cuối năm 2026</a></li>
+        <li><a href="../../cam-nang/doi-chieu-hoa-don-dien-tu-cuoi-nam/" class="nav-link">Đối chiếu hóa đơn cuối năm</a></li>
+        <li><a href="../../#pricing" class="nav-link">Liên hệ</a></li>
         <li><a href="../../#faq" class="nav-link">Câu hỏi thường gặp</a></li>
         <li><a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="nav-link">Zalo: 0817.567.008</a></li>
       </ul>
@@ -266,7 +273,7 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">InvoiceDesk 4.5.4</span>
+          <span class="eyebrow">InvoiceDesk 4.9.6</span>
           <h1>Tải đủ hóa đơn điện tử cả năm, không phải tra cứu từng tháng</h1>
           <p class="hero-lead">Cổng HĐĐT chỉ cho tra cứu tối đa 1 tháng mỗi lần. InvoiceDesk tự chia khoảng ngày và tải đủ hóa đơn mua vào, bán ra, máy tính tiền kèm XML gốc và PDF.</p>
           <div class="hero-actions">
@@ -274,7 +281,7 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span>Tải bộ cài InvoiceDesk (.exe)</span>
             </a>
-            <a href="#pricing" class="btn btn-ghost">Xem bảng giá</a>
+            <a href="#pricing" class="btn btn-ghost">Liên hệ</a>
           </div>
         </div>
         <figure class="hero-figure">
@@ -442,133 +449,39 @@
     <section id="pricing" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Bảng giá</span>
-          <h2>Giá bản quyền InvoiceDesk</h2>
-          <p>Dùng thử đầy đủ tính năng 7 ngày. Giá tính theo máy và trùng với màn hình Bản quyền trong phần mềm.</p>
+          <span class="eyebrow">Liên hệ</span>
+          <h2>Mua bản quyền InvoiceDesk</h2>
+          <p>Dùng thử đầy đủ tính năng 7 ngày. Bản quyền tính theo máy. Nhắn Zalo 0817.567.008 để được tư vấn gói phù hợp và nhận mã kích hoạt.</p>
         </div>
 
         <div class="pricing-grid-3">
           <div class="pricing-card">
             <span class="eyebrow">1 năm / 1 máy</span>
             <h3 class="plan-name">PRO 1 Năm</h3>
-            <p class="plan-note">Khoảng 41.000 đ/tháng.</p>
-            <div class="plan-price">
-              <span class="price-val">490.000&nbsp;đ</span>
-            </div>
+            <p class="plan-note">Dùng trong 1 năm cho 1 máy.</p>
             <div class="plan-cta">
-              <button type="button" class="btn btn-secondary btn-block" onclick="setVietQRPlan('invoicedesk_pro_1y', 490000, 'HDDT PRO 1 NAM', 'InvoiceDesk — PRO 1 Năm'); location.href='#vietqr';">Chọn gói này</button>
+              <a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block nowrap">Liên hệ qua Zalo</a>
             </div>
           </div>
           <div class="pricing-card featured">
             <div class="featured-pill">Khuyên dùng</div>
             <span class="eyebrow">2 năm / 1 máy</span>
             <h3 class="plan-name">PRO 2 Năm</h3>
-            <p class="plan-note">Khoảng 29.000 đ/tháng.</p>
-            <div class="plan-price">
-              <span class="price-val">690.000&nbsp;đ</span>
-              <del class="tier-orig-crossed">980.000&nbsp;đ</del>
-            </div>
-            <div class="tier-savings-badge">Giảm 290.000&nbsp;đ (30%)</div>
+            <p class="plan-note">Dùng trong 2 năm cho 1 máy.</p>
             <div class="plan-cta">
-              <button type="button" class="btn btn-primary btn-block" onclick="setVietQRPlan('invoicedesk_pro_2y', 690000, 'HDDT PRO 2 NAM', 'InvoiceDesk — PRO 2 Năm'); location.href='#vietqr';">Chọn gói này</button>
+              <a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block nowrap">Liên hệ qua Zalo</a>
             </div>
           </div>
           <div class="pricing-card">
             <span class="eyebrow">Trọn đời / 1 máy</span>
             <h3 class="plan-name">Dùng Trọn Đời</h3>
             <p class="plan-note">Dùng vĩnh viễn.</p>
-            <div class="plan-price">
-              <span class="price-val">1.190.000&nbsp;đ</span>
-              <del class="tier-orig-crossed">1.490.000&nbsp;đ</del>
-            </div>
-            <div class="tier-savings-badge">Giảm 300.000&nbsp;đ (20%)</div>
             <div class="plan-cta">
-              <button type="button" class="btn btn-secondary btn-block" onclick="setVietQRPlan('invoicedesk_lifetime', 1190000, 'HDDT TRON DOI', 'InvoiceDesk — Dùng Trọn Đời'); location.href='#vietqr';">Chọn gói này</button>
+              <a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block nowrap">Liên hệ qua Zalo</a>
             </div>
           </div>
         </div>
 
-
-      <div id="vietqr" class="vietqr">
-        <div class="vietqr-head">
-          <span class="eyebrow">Thanh toán qua VietQR</span>
-          <h3>Chuyển khoản qua MB Bank</h3>
-          <p>Chọn gói, mã QR sẽ điền sẵn số tài khoản, số tiền và nội dung chuyển khoản.</p>
-        </div>
-        <div class="vietqr-plans" id="planSelectorGroup">
-          <button type="button" class="btn btn-sm btn-secondary plan-pill active" data-plan="invoicedesk_pro_1y" onclick="setVietQRPlan('invoicedesk_pro_1y', 490000, 'HDDT PRO 1 NAM', 'InvoiceDesk — PRO 1 Năm')">PRO 1 Năm (490k)</button>
-          <button type="button" class="btn btn-sm btn-secondary plan-pill" data-plan="invoicedesk_pro_2y" onclick="setVietQRPlan('invoicedesk_pro_2y', 690000, 'HDDT PRO 2 NAM', 'InvoiceDesk — PRO 2 Năm')">PRO 2 Năm (690k)</button>
-          <button type="button" class="btn btn-sm btn-secondary plan-pill" data-plan="invoicedesk_lifetime" onclick="setVietQRPlan('invoicedesk_lifetime', 1190000, 'HDDT TRON DOI', 'InvoiceDesk — Dùng Trọn Đời')">Dùng Trọn Đời (1.190k)</button>
-        </div>
-
-        <div class="vietqr-box">
-          <div class="vietqr-code">
-            <img id="qrImage" src="https://img.vietqr.io/image/MB-0817567008-compact2.png?amount=490000&addInfo=HDDT%20PRO%201%20NAM&accountName=NGUYEN%20DAC%20THINH" alt="Mã VietQR MB Bank" class="vietqr-img" width="220" height="220" loading="lazy" decoding="async">
-            <p>Quét bằng app ngân hàng</p>
-          </div>
-
-          <div class="vietqr-fields">
-            <div>
-              <span class="vietqr-label">Ngân hàng thụ hưởng</span>
-              <span class="vietqr-value">MB Bank (Ngân hàng Quân Đội)</span>
-            </div>
-            <div>
-              <span class="vietqr-label">Chủ tài khoản</span>
-              <span class="vietqr-value">NGUYỄN ĐẮC THỊNH</span>
-            </div>
-            <div>
-              <span class="vietqr-label">Số tài khoản MB</span>
-              <div class="vietqr-copy-row">
-                <span class="vietqr-value vietqr-value-lg">0817567008</span>
-                <button type="button" class="btn btn-sm btn-secondary" onclick="copyVietQRText(this, '0817567008')">Sao chép</button>
-              </div>
-            </div>
-            <div>
-              <span class="vietqr-label">Số tiền thanh toán</span>
-              <span id="qrAmountDisplay" class="vietqr-value vietqr-value-lg nowrap">490.000&nbsp;đ</span>
-            </div>
-            <div class="vietqr-field-wide">
-              <span class="vietqr-label">Nội dung chuyển khoản (bắt buộc)</span>
-              <div class="vietqr-copy-row">
-                <span id="qrMemoDisplay" class="vietqr-memo-code">HDDT PRO 1 NAM [SĐT CỦA BẠN]</span>
-                <button type="button" class="btn btn-sm btn-secondary" onclick="copyVietQRText(this, document.getElementById('qrMemoDisplay').textContent.trim())">Sao chép</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="vietqr-foot">
-          <span>Sau khi chuyển khoản, nhắn Zalo <strong>0817.567.008</strong> kèm mã máy (xem trong màn hình Bản quyền của phần mềm) để nhận mã kích hoạt.</span>
-          <a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">Xác nhận qua Zalo</a>
-        </div>
-      </div>
-  <script>
-    function setVietQRPlan(planKey, amount, memoPrefix, planLabel) {
-      document.querySelectorAll('.plan-pill').forEach(function (pill) {
-        pill.classList.toggle('active', pill.getAttribute('data-plan') === planKey);
-      });
-      var qrImage = document.getElementById('qrImage');
-      if (qrImage) {
-        qrImage.src = 'https://img.vietqr.io/image/MB-0817567008-compact2.png?amount=' + amount + '&addInfo=' + encodeURIComponent(memoPrefix) + '&accountName=NGUYEN%20DAC%20THINH';
-      }
-      var amountDisplay = document.getElementById('qrAmountDisplay');
-      if (amountDisplay) {
-        amountDisplay.innerHTML = new Intl.NumberFormat('vi-VN').format(amount) + '&nbsp;đ';
-      }
-      var memoDisplay = document.getElementById('qrMemoDisplay');
-      if (memoDisplay) {
-        memoDisplay.textContent = memoPrefix + ' [SĐT CỦA BẠN]';
-      }
-    }
-
-    function copyVietQRText(button, text) {
-      navigator.clipboard.writeText(text).then(function () {
-        var label = button.textContent;
-        button.textContent = 'Đã chép';
-        setTimeout(function () { button.textContent = label; }, 1500);
-      });
-    }
-  </script>
       </div>
     </section>
 
@@ -591,7 +504,7 @@
   </main>
   <footer class="footer">
     <div class="container">
-      <div class="footer-grid">
+      <div class="footer-grid footer-grid--no-policy">
         <div>
           <div class="footer-brand">
             <img src="../../assets/tenstartup-mark.svg" alt="" width="24" height="24">
@@ -622,6 +535,8 @@
             <li><a href="../../cam-nang/quan-ly-thue-nghi-dinh-252-2026/" class="nav-link">Quản lý thuế theo NĐ 252/2026</a></li>
             <li><a href="../../cam-nang/xu-phat-thue-hoa-don-2026/" class="nav-link">Xử phạt thuế, hóa đơn 2026</a></li>
             <li><a href="../../cam-nang/xu-phat-ke-toan-kiem-toan-2026/" class="nav-link">Xử phạt kế toán, kiểm toán 2026</a></li>
+            <li><a href="../../cam-nang/khoa-so-ke-toan-cuoi-nam-2026/" class="nav-link">Checklist khóa sổ cuối năm 2026</a></li>
+            <li><a href="../../cam-nang/doi-chieu-hoa-don-dien-tu-cuoi-nam/" class="nav-link">Đối chiếu hóa đơn cuối năm</a></li>
           </ul>
         </div>
 
@@ -629,17 +544,18 @@
           <div class="footer-heading">Hỗ trợ</div>
           <ul class="footer-list">
             <li><a href="../../#downloads" class="nav-link">Tải bản dùng thử</a></li>
-            <li><a href="../../#pricing" class="nav-link">Bảng giá</a></li>
+            <li><a href="../../#pricing" class="nav-link">Liên hệ</a></li>
             <li><a href="../../#about" class="nav-link">Về TenStartup</a></li>
             <li><a href="../../#faq" class="nav-link">Câu hỏi thường gặp</a></li>
             <li><a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="nav-link">Zalo: 0817.567.008</a></li>
           </ul>
         </div>
+
       </div>
 
       <div class="footer-bottom">
         <span>&copy; 2026 TenStartup. Toàn bộ quyền được bảo lưu.</span>
-        <span>Phiên bản mới nhất: AuditSoft 3.3.10 · InvoiceDesk 4.5.4 · TaxInsight 3.16.4</span>
+        <span>Phiên bản mới nhất: AuditSoft 3.5.0 · InvoiceDesk 4.9.6 · TaxInsight 3.16.5</span>
       </div>
     </div>
   </footer>

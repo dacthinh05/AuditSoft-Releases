@@ -77,13 +77,6 @@
       "name": "AuditSoft, InvoiceDesk & TaxInsight Suite",
       "operatingSystem": "Windows 10, Windows 11",
       "applicationCategory": "BusinessApplication",
-      "offers": {
-        "@type": "AggregateOffer",
-        "lowPrice": "490000",
-        "highPrice": "4490000",
-        "offerCount": "10",
-        "priceCurrency": "VND"
-      },
       "description": "Ba phần mềm Windows cho kế toán, kiểm toán viên và đại lý thuế: InvoiceDesk tải hóa đơn điện tử cả năm từ Cổng HĐĐT, TaxInsight tải tờ khai và giấy nộp tiền không cần USB Token, AuditSoft lập hồ sơ kiểm toán BCTC theo mẫu VACPA.",
       "image": "https://tenstartup.com/assets/og-suite.png",
       "author": {
@@ -131,7 +124,7 @@
           "name": "Làm dịch vụ kế toán cho nhiều công ty nên chọn gói nào?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "TaxInsight có Gói Dịch Vụ / Đại Lý (1 Năm) (890.000 đ, 1 năm / 2 máy); gói cá nhân (1 năm) cũng không giới hạn số mã số thuế tải. Các gói còn lại tính theo máy, xem chi tiết ở bảng giá."
+            "text": "TaxInsight có Gói Dịch Vụ / Đại Lý (1 Năm) (1 năm / 2 máy); gói cá nhân (1 năm) cũng không giới hạn số mã số thuế tải. Các gói còn lại tính theo máy; nhắn Zalo 0817.567.008 để được tư vấn gói phù hợp."
           }
         }
       ]
@@ -149,7 +142,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="./assets/home.css?v=6.3.0">
+  <link rel="stylesheet" href="./assets/home.css?v=6.3.2">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -209,7 +202,7 @@
             </a>
           </div>
         </li>
-        <li><a href="./#pricing" class="nav-link">Bảng giá</a></li>
+        <li><a href="./#pricing" class="nav-link">Liên hệ</a></li>
         <li class="nav-item nav-dropdown">
           <button class="nav-link nav-dropdown-toggle" type="button" popovertarget="navMenuGuides" aria-controls="navMenuGuides">
             <span>Tài liệu</span>
@@ -270,6 +263,18 @@
                 <div class="nav-dropdown-desc">NĐ 132/2026 và NĐ 228/2025</div>
               </div>
             </a>
+            <a href="./cam-nang/khoa-so-ke-toan-cuoi-nam-2026/" class="nav-dropdown-item ">
+              <div class="nav-dropdown-content">
+                <div class="nav-dropdown-title">Checklist khóa sổ cuối năm 2026</div>
+                <div class="nav-dropdown-desc">Luật Kế toán và Thông tư 99/2025</div>
+              </div>
+            </a>
+            <a href="./cam-nang/doi-chieu-hoa-don-dien-tu-cuoi-nam/" class="nav-dropdown-item ">
+              <div class="nav-dropdown-content">
+                <div class="nav-dropdown-title">Đối chiếu hóa đơn cuối năm</div>
+                <div class="nav-dropdown-desc">Đầu vào, đầu ra so với Cổng HĐĐT</div>
+              </div>
+            </a>
             <a href="./cam-nang/" class="nav-dropdown-item ">
               <div class="nav-dropdown-content">
                 <div class="nav-dropdown-title">Tất cả cẩm nang</div>
@@ -317,7 +322,9 @@
         <li><a href="./cam-nang/quan-ly-thue-nghi-dinh-252-2026/" class="nav-link">Quản lý thuế theo NĐ 252/2026</a></li>
         <li><a href="./cam-nang/xu-phat-thue-hoa-don-2026/" class="nav-link">Xử phạt thuế, hóa đơn 2026</a></li>
         <li><a href="./cam-nang/xu-phat-ke-toan-kiem-toan-2026/" class="nav-link">Xử phạt kế toán, kiểm toán 2026</a></li>
-        <li><a href="./#pricing" class="nav-link">Bảng giá</a></li>
+        <li><a href="./cam-nang/khoa-so-ke-toan-cuoi-nam-2026/" class="nav-link">Checklist khóa sổ cuối năm 2026</a></li>
+        <li><a href="./cam-nang/doi-chieu-hoa-don-dien-tu-cuoi-nam/" class="nav-link">Đối chiếu hóa đơn cuối năm</a></li>
+        <li><a href="./#pricing" class="nav-link">Liên hệ</a></li>
         <li><a href="./#faq" class="nav-link">Câu hỏi thường gặp</a></li>
         <li><a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="nav-link">Zalo: 0817.567.008</a></li>
       </ul>
@@ -334,7 +341,7 @@
           <p class="hero__lead"><strong>InvoiceDesk</strong> tải hóa đơn, <strong>TaxInsight</strong> tải tờ khai, <strong>AuditSoft</strong> dựng hồ sơ kiểm toán theo mẫu VACPA. Cả ba chạy trên máy tính của bạn.</p>
           <div class="actions">
             <a href="#downloads" class="btn btn--primary btn--lg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Tải bản dùng thử</a>
-            <a href="#pricing" class="btn btn--secondary btn--lg">Xem bảng giá</a>
+            <a href="#pricing" class="btn btn--secondary btn--lg">Liên hệ</a>
           </div>
           <div class="versus">
             <div class="versus__col versus__col--manual">
@@ -426,14 +433,14 @@
           <article class="product" aria-labelledby="sp-auditsoft">
             <figure class="product__shot" data-reveal><img src="./assets/real-auditsoft-hub-1600.webp" srcset="./assets/real-auditsoft-hub-800.webp 800w, ./assets/real-auditsoft-hub-1600.webp 1600w" sizes="(max-width: 1024px) 100vw, 640px" alt="AuditSoft: tổng quan hồ sơ, nạp sổ NKC và các phần hành kiểm toán" width="1600" height="1000" loading="lazy" decoding="async"></figure>
             <div class="product__body" data-reveal>
-              <div class="product__title"><img src="./assets/auditsoft.svg" alt="" width="44" height="44"><div><h3 id="sp-auditsoft">AuditSoft</h3><span>Phiên bản 3.3.10</span></div></div>
+              <div class="product__title"><img src="./assets/auditsoft.svg" alt="" width="44" height="44"><div><h3 id="sp-auditsoft">AuditSoft</h3><span>Phiên bản 3.5.0</span></div></div>
               <p class="product__desc">Hồ sơ kiểm toán BCTC từ sổ NKC đến Giấy làm việc VACPA.</p>
               <ul class="checks"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Đối chiếu 2 sổ NKC trước và sau điều chỉnh (B360)</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Chọn mẫu kiểm toán theo VSA 530</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Tự điền 18 mẫu Giấy làm việc theo mẫu VACPA</li></ul>
               <details class="product__manual">
                 <summary><span class="versus__label">Làm tay</span>Sổ NKC hàng trăm nghìn dòng</summary>
                 <ul class="product__chores"><li><span class="product__chore-task">Đối chiếu 2 sổ NKC (B360)</span><span class="product__chore-bad">Viết VLOOKUP, SUMIFS cả&nbsp;ngày</span></li><li><span class="product__chore-task">Chọn mẫu kiểm toán (VSA 530)</span><span class="product__chore-bad">Chọn mẫu cảm tính, khó giải&nbsp;trình</span></li><li><span class="product__chore-task">Thanh toán tiền mặt từ 5 triệu đồng</span><span class="product__chore-bad">Dò từng phiếu&nbsp;chi</span></li><li><span class="product__chore-task">Thư xác nhận (VSA 505)</span><span class="product__chore-bad">Soạn thư và theo dõi phản hồi trên Excel&nbsp;rời</span></li><li><span class="product__chore-task">Giấy làm việc</span><span class="product__chore-bad">Chép số dư, phát sinh vào từng&nbsp;mẫu</span></li><li><span class="product__chore-task">Kiểm soát chất lượng hồ sơ</span><span class="product__chore-bad">Rà soát theo checklist&nbsp;giấy</span></li></ul>
               </details>
-              <p class="panel__meta"><span>Từ <strong class="nowrap">1.990.000&nbsp;đ/năm</strong></span><span>Dùng thử đến 31/12/2026</span></p>
+              <p class="panel__meta"><span>Dùng thử đến 31/12/2026</span></p>
               <div class="panel__actions">
                 <a href="https://github.com/dacthinh05/AuditSoft-Releases/releases" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Tải bản dùng thử</a>
                 <a href="./tools/auditsoft/" class="btn btn--secondary">Xem chi tiết</a>
@@ -443,14 +450,14 @@
           <article class="product product--flip" aria-labelledby="sp-invoicedesk">
             <figure class="product__shot" data-reveal><img src="./assets/shot-invoicedesk.webp" alt="InvoiceDesk: danh sách hóa đơn mua vào theo ngày lập, thuế GTGT và trạng thái" width="1600" height="853" loading="lazy" decoding="async"></figure>
             <div class="product__body" data-reveal>
-              <div class="product__title"><img src="./assets/invoicedesk.png" alt="" width="44" height="44"><div><h3 id="sp-invoicedesk">InvoiceDesk</h3><span>Phiên bản 4.5.4</span></div></div>
+              <div class="product__title"><img src="./assets/invoicedesk.png" alt="" width="44" height="44"><div><h3 id="sp-invoicedesk">InvoiceDesk</h3><span>Phiên bản 4.9.6</span></div></div>
               <p class="product__desc">Tải và đối soát hóa đơn điện tử cả năm từ Cổng HĐĐT.</p>
               <ul class="checks"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Tải hóa đơn mua vào, bán ra và máy tính tiền cả năm</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Bảng kê Excel chi tiết từng dòng hàng</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Xuất mẫu nhập MISA AMIS, FAST, HTKK</li></ul>
               <details class="product__manual">
                 <summary><span class="versus__label">Làm tay</span>Hóa đơn tra cứu từng tháng</summary>
                 <ul class="product__chores"><li><span class="product__chore-task">Khoảng ngày tra cứu</span><span class="product__chore-bad">Cổng HĐĐT chỉ cho tra 1 tháng mỗi lần, phải chia nhiều&nbsp;đợt</span></li><li><span class="product__chore-task">Mã captcha</span><span class="product__chore-bad">Gõ tay mỗi lần đăng&nbsp;nhập</span></li><li><span class="product__chore-task">Dữ liệu xuất Excel</span><span class="product__chore-bad">Chỉ có tổng tiền và mã số&nbsp;thuế</span></li><li><span class="product__chore-task">Tệp gốc</span><span class="product__chore-bad">Tải lẻ từng XML hoặc&nbsp;PDF</span></li><li><span class="product__chore-task">Đưa vào phần mềm kế toán</span><span class="product__chore-bad">Nhập tay lại từng hóa&nbsp;đơn</span></li></ul>
               </details>
-              <p class="panel__meta"><span>Từ <strong class="nowrap">490.000&nbsp;đ/năm</strong></span><span>Dùng thử 7 ngày</span></p>
+              <p class="panel__meta"><span>Dùng thử 7 ngày</span></p>
               <div class="panel__actions">
                 <a href="https://github.com/dacthinh05/InvoiceDesk/releases" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Tải bản dùng thử</a>
                 <a href="./tools/invoicedesk/" class="btn btn--secondary">Xem chi tiết</a>
@@ -460,14 +467,14 @@
           <article class="product" aria-labelledby="sp-taxinsight">
             <figure class="product__shot" data-reveal><img src="./assets/shot-taxinsight.webp" alt="TaxInsight: danh sách tờ khai GTGT và TNCN theo kỳ, trạng thái đã chấp nhận" width="1600" height="858" loading="lazy" decoding="async"></figure>
             <div class="product__body" data-reveal>
-              <div class="product__title"><img src="./assets/taxinsight.svg" alt="" width="44" height="44"><div><h3 id="sp-taxinsight">TaxInsight</h3><span>Phiên bản 3.16.4</span></div></div>
+              <div class="product__title"><img src="./assets/taxinsight.svg" alt="" width="44" height="44"><div><h3 id="sp-taxinsight">TaxInsight</h3><span>Phiên bản 3.16.5</span></div></div>
               <p class="product__desc">Tải tờ khai, giấy nộp tiền và đối chiếu nghĩa vụ thuế.</p>
               <ul class="checks"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Tải tờ khai và giấy nộp tiền không cần USB Token</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Giấy làm việc GTGT chỉ tiêu [22] ↔ [43]</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Khớp giấy nộp tiền với nghĩa vụ và hạn nộp</li></ul>
               <details class="product__manual">
                 <summary><span class="versus__label">Làm tay</span>Tờ khai đăng nhập từng tài khoản</summary>
                 <ul class="product__chores"><li><span class="product__chore-task">Chữ ký số</span><span class="product__chore-bad">Phải mượn USB Token hoặc xin OTP của khách&nbsp;hàng</span></li><li><span class="product__chore-task">Nhiều doanh nghiệp</span><span class="product__chore-bad">Đăng nhập lần lượt từng tài&nbsp;khoản</span></li><li><span class="product__chore-task">Giấy nộp tiền C1-02/NS</span><span class="product__chore-bad">Tra cứu từng giấy nộp tiền trên&nbsp;eTax</span></li><li><span class="product__chore-task">GTGT và TNCN</span><span class="product__chore-bad">Tự dò chỉ tiêu giữa các&nbsp;kỳ</span></li><li><span class="product__chore-task">Lưu trữ hồ sơ</span><span class="product__chore-bad">Tệp tải về nằm rải rác nhiều&nbsp;máy</span></li></ul>
               </details>
-              <p class="panel__meta"><span>Từ <strong class="nowrap">490.000&nbsp;đ/năm</strong></span><span>Dùng thử 7 ngày</span></p>
+              <p class="panel__meta"><span>Dùng thử 7 ngày</span></p>
               <div class="panel__actions">
                 <a href="https://github.com/dacthinh05/TaxInsight-Releases/releases" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Tải bản dùng thử</a>
                 <a href="./tools/taxinsight/" class="btn btn--secondary">Xem chi tiết</a>
@@ -527,47 +534,47 @@
       </div>
     </section>
 
-    <section id="pricing" class="section section--paper" aria-labelledby="h-bang-gia">
+    <section id="pricing" class="section section--paper" aria-labelledby="h-lien-he">
       <div class="wrap">
         <div class="section__head" data-reveal>
-          <p class="eyebrow">Bảng giá</p>
-          <h2 id="h-bang-gia">Giá bản quyền từng phần mềm</h2>
-          <p>Mỗi phần mềm mua riêng, giá tính theo máy và trùng với màn hình Bản quyền trong phần mềm.</p>
+          <p class="eyebrow">Liên hệ</p>
+          <h2 id="h-lien-he">Mua bản quyền từng phần mềm</h2>
+          <p>Mỗi phần mềm mua riêng, bản quyền tính theo máy. Nhắn Zalo để được tư vấn gói phù hợp và nhận mã kích hoạt.</p>
         </div>
         <div class="prices" data-reveal>
           <div class="pricing-card" data-product="auditsoft" data-featured>
             <div class="price__head"><img src="./assets/auditsoft.svg" alt="" width="32" height="32"><h3>AuditSoft</h3><span class="price__badge">KIỂM TOÁN BCTC</span></div>
-            <p class="price__from">Từ<strong>1.990.000&nbsp;đ</strong></p>
+            <p class="price__from"><strong>Liên hệ</strong></p>
             <p class="price__trial">Dùng thử đầy đủ tính năng đến 31/12/2026.</p>
             <ul class="price__list">
-              <li><span><span class="price__name">Gói 1 Năm (Chuyên Nghiệp)</span><span class="price__term">1 năm (365 ngày) / 1 máy</span></span><span class="price__amount">1.990.000&nbsp;đ</span></li>
-              <li><span><span class="price__name">Gói 3 Năm</span><span class="price__term">3 năm (1.095 ngày) / 1 máy</span></span><span class="price__amount">4.490.000&nbsp;đ</span></li>
-              <li><span><span class="price__name">Early Bird — Vĩnh Viễn</span><span class="price__term">Trọn đời / 1 máy, giá mở bán đến 31/12/2026</span></span><span class="price__amount">2.490.000&nbsp;đ</span></li>
-              <li><span><span class="price__name">Gia Hạn 1 Năm</span><span class="price__term">1 năm (gia hạn)</span></span><span class="price__amount">1.490.000&nbsp;đ</span></li>
+              <li><span><span class="price__name">Gói 1 Năm (Chuyên Nghiệp)</span><span class="price__term">1 năm (365 ngày) / 1 máy</span></span></li>
+              <li><span><span class="price__name">Gói 3 Năm</span><span class="price__term">3 năm (1.095 ngày) / 1 máy</span></span></li>
+              <li><span><span class="price__name">Early Bird — Vĩnh Viễn</span><span class="price__term">Trọn đời / 1 máy, mở bán đến 31/12/2026</span></span></li>
+              <li><span><span class="price__name">Gia Hạn 1 Năm</span><span class="price__term">1 năm (gia hạn)</span></span></li>
             </ul>
-            <a href="./tools/auditsoft/#pricing" class="btn btn--primary btn--block">Chọn gói và thanh toán</a>
+            <a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--block">Liên hệ qua Zalo</a>
           </div>
           <div class="pricing-card" data-product="invoicedesk">
             <div class="price__head"><img src="./assets/invoicedesk.png" alt="" width="32" height="32"><h3>InvoiceDesk</h3></div>
-            <p class="price__from">Từ<strong>490.000&nbsp;đ</strong></p>
+            <p class="price__from"><strong>Liên hệ</strong></p>
             <p class="price__trial">Dùng thử đầy đủ tính năng 7 ngày.</p>
             <ul class="price__list">
-              <li><span><span class="price__name">PRO 1 Năm</span><span class="price__term">1 năm / 1 máy</span></span><span class="price__amount">490.000&nbsp;đ</span></li>
-              <li><span><span class="price__name">PRO 2 Năm</span><span class="price__term">2 năm / 1 máy</span></span><span class="price__amount">690.000&nbsp;đ</span></li>
-              <li><span><span class="price__name">Dùng Trọn Đời</span><span class="price__term">Trọn đời / 1 máy</span></span><span class="price__amount">1.190.000&nbsp;đ</span></li>
+              <li><span><span class="price__name">PRO 1 Năm</span><span class="price__term">1 năm / 1 máy</span></span></li>
+              <li><span><span class="price__name">PRO 2 Năm</span><span class="price__term">2 năm / 1 máy</span></span></li>
+              <li><span><span class="price__name">Dùng Trọn Đời</span><span class="price__term">Trọn đời / 1 máy</span></span></li>
             </ul>
-            <a href="./tools/invoicedesk/#pricing" class="btn btn--secondary btn--block">Chọn gói và thanh toán</a>
+            <a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--block">Liên hệ qua Zalo</a>
           </div>
           <div class="pricing-card" data-product="taxinsight">
             <div class="price__head"><img src="./assets/taxinsight.svg" alt="" width="32" height="32"><h3>TaxInsight</h3></div>
-            <p class="price__from">Từ<strong>490.000&nbsp;đ</strong></p>
+            <p class="price__from"><strong>Liên hệ</strong></p>
             <p class="price__trial">Dùng thử đầy đủ tính năng 7 ngày.</p>
             <ul class="price__list">
-              <li><span><span class="price__name">Gói Cá Nhân (1 Năm)</span><span class="price__term">1 năm / 1 máy</span></span><span class="price__amount">490.000&nbsp;đ</span></li>
-              <li><span><span class="price__name">Gói Dịch Vụ / Đại Lý (1 Năm)</span><span class="price__term">1 năm / 2 máy</span></span><span class="price__amount">890.000&nbsp;đ</span></li>
-              <li><span><span class="price__name">Gói Vĩnh Viễn</span><span class="price__term">Trọn đời / 1 máy</span></span><span class="price__amount">1.290.000&nbsp;đ</span></li>
+              <li><span><span class="price__name">Gói Cá Nhân (1 Năm)</span><span class="price__term">1 năm / 1 máy</span></span></li>
+              <li><span><span class="price__name">Gói Dịch Vụ / Đại Lý (1 Năm)</span><span class="price__term">1 năm / 2 máy</span></span></li>
+              <li><span><span class="price__name">Gói Vĩnh Viễn</span><span class="price__term">Trọn đời / 1 máy</span></span></li>
             </ul>
-            <a href="./tools/taxinsight/#pricing" class="btn btn--secondary btn--block">Chọn gói và thanh toán</a>
+            <a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--block">Liên hệ qua Zalo</a>
           </div>
         </div>
         <p class="price__note">Cần tư vấn chọn gói? <a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer">Nhắn Zalo 0817.567.008</a></p>
@@ -616,7 +623,7 @@
           </details>
           <details name="hoi-dap">
             <summary>Làm dịch vụ kế toán cho nhiều công ty nên chọn gói nào?</summary>
-            <div>TaxInsight có Gói Dịch Vụ / Đại Lý (1 Năm) (890.000 đ, 1 năm / 2 máy); gói cá nhân (1 năm) cũng không giới hạn số mã số thuế tải. Các gói còn lại tính theo máy, xem chi tiết ở bảng giá.</div>
+            <div>TaxInsight có Gói Dịch Vụ / Đại Lý (1 Năm) (1 năm / 2 máy); gói cá nhân (1 năm) cũng không giới hạn số mã số thuế tải. Các gói còn lại tính theo máy; nhắn Zalo 0817.567.008 để được tư vấn gói phù hợp.</div>
           </details>
         </div>
       </div>
@@ -625,7 +632,7 @@
 
   <footer class="footer">
     <div class="wrap">
-      <div class="footer__grid">
+      <div class="footer__grid footer__grid--no-policy">
         <div>
           <a href="./" class="brand"><img src="./assets/tenstartup-mark.svg" alt="" width="24" height="24"><strong>TenStartup</strong></a>
           <p>Ba phần mềm Windows cho kế toán, kiểm toán viên và đại lý thuế: AuditSoft, InvoiceDesk, TaxInsight. Dữ liệu tài chính được xử lý trên máy của bạn.</p>
@@ -651,13 +658,15 @@
             <li><a href="./cam-nang/quan-ly-thue-nghi-dinh-252-2026/">Quản lý thuế theo NĐ 252/2026</a></li>
             <li><a href="./cam-nang/xu-phat-thue-hoa-don-2026/">Xử phạt thuế, hóa đơn 2026</a></li>
             <li><a href="./cam-nang/xu-phat-ke-toan-kiem-toan-2026/">Xử phạt kế toán, kiểm toán 2026</a></li>
+            <li><a href="./cam-nang/khoa-so-ke-toan-cuoi-nam-2026/">Checklist khóa sổ cuối năm 2026</a></li>
+            <li><a href="./cam-nang/doi-chieu-hoa-don-dien-tu-cuoi-nam/">Đối chiếu hóa đơn cuối năm</a></li>
           </ul>
         </div>
         <div>
           <h2>Hỗ trợ</h2>
           <ul>
             <li><a href="./#downloads">Tải bản dùng thử</a></li>
-            <li><a href="./#pricing">Bảng giá</a></li>
+            <li><a href="./#pricing">Liên hệ</a></li>
             <li><a href="./#about">Về TenStartup</a></li>
             <li><a href="./#faq">Câu hỏi thường gặp</a></li>
             <li><a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer">Zalo: 0817.567.008</a></li>
@@ -666,12 +675,12 @@
       </div>
       <div class="footer__bottom">
         <span>&copy; 2026 TenStartup. Toàn bộ quyền được bảo lưu.</span>
-        <span>Phiên bản mới nhất: AuditSoft 3.3.10 · InvoiceDesk 4.5.4 · TaxInsight 3.16.4</span>
+        <span>Phiên bản mới nhất: AuditSoft 3.5.0 · InvoiceDesk 4.9.6 · TaxInsight 3.16.5</span>
       </div>
     </div>
   </footer>
 
   <script src="./assets/nav.js?v=1.1.1"></script>
-  <script src="./assets/home.js?v=6.3.0"></script>
+  <script src="./assets/home.js?v=6.3.2"></script>
 </body>
 </html>

@@ -12,17 +12,17 @@
 
 ## Sản phẩm
 
-### AuditSoft 3.3.10
+### AuditSoft 3.5.0
 - Trang: https://tenstartup.com/tools/auditsoft/
 - Tải về: https://github.com/dacthinh05/AuditSoft-Releases/releases
 - Tóm tắt: Phần mềm làm hồ sơ kiểm toán báo cáo tài chính theo 4 giai đoạn: tiếp nhận sổ NKC và CĐSPS, lập kế hoạch và mức trọng yếu, thực hiện thủ tục theo từng phần hành, hoàn thành và lưu trữ hồ sơ. Tự điền bộ Giấy làm việc theo mẫu VACPA từ số liệu sổ sách.
 - Dùng thử: Dùng thử đầy đủ tính năng đến 31/12/2026
 - Dữ liệu: Sổ sách và hồ sơ được xử lý và lưu trên máy của bạn. Trợ lý AI là tùy chọn: chỉ khi bạn bật và nhập API key Gemini của mình, phần nội dung cần soát xét mới được gửi tới Google.
-- Bảng giá (theo máy):
-  - Gói 1 Năm (Chuyên Nghiệp): 1.990.000 đ (1 năm (365 ngày) / 1 máy)
-  - Gói 3 Năm: 4.490.000 đ (3 năm (1.095 ngày) / 1 máy)
-  - Early Bird — Vĩnh Viễn: 2.490.000 đ (Trọn đời / 1 máy, giá mở bán đến 31/12/2026)
-  - Gia Hạn 1 Năm: 1.490.000 đ (1 năm (gia hạn))
+- Các gói bản quyền (theo máy; giá liên hệ Zalo 0817.567.008):
+  - Gói 1 Năm (Chuyên Nghiệp) (1 năm (365 ngày) / 1 máy)
+  - Gói 3 Năm (3 năm (1.095 ngày) / 1 máy)
+  - Early Bird — Vĩnh Viễn (Trọn đời / 1 máy, mở bán đến 31/12/2026)
+  - Gia Hạn 1 Năm (1 năm (gia hạn))
 
 #### Tiếp nhận dữ liệu
 - Chuẩn hóa sổ NKC và bảng CĐSPS xuất từ MISA, Bravo, FAST vào biểu mẫu kiểm toán.
@@ -68,16 +68,16 @@
 - G200: Chi phí SXKD & giá vốn
 - G500: Doanh thu & CP tài chính
 
-### InvoiceDesk 4.5.4
+### InvoiceDesk 4.9.6
 - Trang: https://tenstartup.com/tools/invoicedesk/
 - Tải về: https://github.com/dacthinh05/InvoiceDesk/releases
 - Tóm tắt: Tải hàng loạt hóa đơn mua vào, bán ra và hóa đơn máy tính tiền từ Cổng HĐĐT của Cục Thuế, tự chia khoảng tra cứu theo tháng để lấy đủ cả năm. Xuất bảng kê chi tiết từng dòng hàng và mẫu nhập MISA AMIS, FAST, HTKK.
 - Dùng thử: Dùng thử đầy đủ tính năng 7 ngày
 - Dữ liệu: Hóa đơn được tải thẳng từ Cổng HĐĐT về máy của bạn, thông tin đăng nhập lưu mã hóa trên máy, không qua máy chủ trung gian. Trợ lý AI Gemini là tùy chọn và dùng API key của bạn.
-- Bảng giá (theo máy):
-  - PRO 1 Năm: 490.000 đ (1 năm / 1 máy)
-  - PRO 2 Năm: 690.000 đ (2 năm / 1 máy)
-  - Dùng Trọn Đời: 1.190.000 đ (Trọn đời / 1 máy)
+- Các gói bản quyền (theo máy; giá liên hệ Zalo 0817.567.008):
+  - PRO 1 Năm (1 năm / 1 máy)
+  - PRO 2 Năm (2 năm / 1 máy)
+  - Dùng Trọn Đời (Trọn đời / 1 máy)
 
 #### Tải đủ hóa đơn cả năm
 - Tải hóa đơn mua vào, bán ra và hóa đơn khởi tạo từ máy tính tiền (MTT).
@@ -99,16 +99,16 @@
 - Xuất mẫu nhập MISA AMIS, FAST và HTKK (tách thuế suất 0%, 5%, 8%, 10%).
 - Đối soát danh sách hóa đơn trên Cổng thuế với bảng kê của bạn theo mã số thuế và số hóa đơn, nhận diện mã số thuế chi nhánh.
 
-### TaxInsight 3.16.4
+### TaxInsight 3.16.5
 - Trang: https://tenstartup.com/tools/taxinsight/
 - Tải về: https://github.com/dacthinh05/TaxInsight-Releases/releases
 - Tóm tắt: Dành cho đại lý thuế và kế toán dịch vụ: tải tờ khai đã nộp và giấy nộp tiền C1-02/NS của nhiều doanh nghiệp từ eTax và Cổng dịch vụ công ngành thuế chỉ bằng tài khoản tra cứu, không cần chữ ký số (USB Token). Lập Giấy làm việc GTGT, đối chiếu quyết toán TNCN và khớp giấy nộp tiền với nghĩa vụ thuế.
 - Dùng thử: Dùng thử đầy đủ tính năng 7 ngày
 - Dữ liệu: Tờ khai và giấy nộp tiền được tải thẳng từ cổng thuế về máy của bạn. Mật khẩu doanh nghiệp được mã hóa bằng cơ chế bảo vệ của Windows, nhật ký được che mật khẩu và cookie.
-- Bảng giá (theo máy):
-  - Gói Cá Nhân (1 Năm): 490.000 đ (1 năm / 1 máy)
-  - Gói Dịch Vụ / Đại Lý (1 Năm): 890.000 đ (1 năm / 2 máy)
-  - Gói Vĩnh Viễn: 1.290.000 đ (Trọn đời / 1 máy)
+- Các gói bản quyền (theo máy; giá liên hệ Zalo 0817.567.008):
+  - Gói Cá Nhân (1 Năm) (1 năm / 1 máy)
+  - Gói Dịch Vụ / Đại Lý (1 Năm) (1 năm / 2 máy)
+  - Gói Vĩnh Viễn (Trọn đời / 1 máy)
 
 #### Tải tờ khai không cần USB Token
 - Tra cứu và tải tờ khai đã nộp chỉ cần tài khoản eTax, không cần chữ ký số (việc ký nộp tờ khai vẫn cần chữ ký số).
@@ -152,4 +152,4 @@
 - Dùng thử được bao lâu? Bản dùng thử có đầy đủ tính năng. AuditSoft: dùng thử đến 31/12/2026; InvoiceDesk: dùng thử 7 ngày; TaxInsight: dùng thử 7 ngày.
 - Đổi máy tính thì bản quyền có chuyển sang máy mới được không? Có. Bản quyền gắn với mã máy. Khi đổi máy, cài lại Windows hoặc máy hỏng, nhắn Zalo 0817.567.008 kèm mã máy mới để được cấp lại mã kích hoạt.
 - Khi Cục Thuế thay đổi cổng hoặc mẫu tờ khai thì sao? Các phần mềm tự kiểm tra bản cập nhật mỗi khi mở. Bản sửa lỗi tương thích được phát hành qua GitHub Releases trong thời hạn bản quyền của bạn.
-- Làm dịch vụ kế toán cho nhiều công ty nên chọn gói nào? TaxInsight có Gói Dịch Vụ / Đại Lý (1 Năm) (890.000 đ, 1 năm / 2 máy); gói cá nhân (1 năm) cũng không giới hạn số mã số thuế tải. Các gói còn lại tính theo máy, xem chi tiết ở bảng giá.
+- Làm dịch vụ kế toán cho nhiều công ty nên chọn gói nào? TaxInsight có Gói Dịch Vụ / Đại Lý (1 Năm) (1 năm / 2 máy); gói cá nhân (1 năm) cũng không giới hạn số mã số thuế tải. Các gói còn lại tính theo máy; nhắn Zalo 0817.567.008 để được tư vấn gói phù hợp.

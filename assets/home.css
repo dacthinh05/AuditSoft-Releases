@@ -294,7 +294,9 @@ strong { font-weight: 600; color: var(--ink); }
 
 /* -------------------------------------------------------------- footer -- */
 .footer { background: #fff; border-top: 1px solid var(--line); padding-block: 3.5rem 2rem; font-size: .9375rem; color: var(--ink-soft); }
-.footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1.4fr 1fr; gap: 2rem; }
+.footer__grid { display: grid; grid-template-columns: 1.3fr 1fr 1.4fr 1fr 1fr; gap: 2rem; }
+/* Chưa có cột Chính sách (thông tin người bán chưa điền): lưới 4 cột như trước. */
+.footer__grid--no-policy { grid-template-columns: 1.4fr 1fr 1.4fr 1fr; }
 .footer h2 { font-size: .875rem; margin-bottom: 1rem; letter-spacing: 0; }
 .footer ul { list-style: none; display: grid; gap: .5rem; }
 .footer a { color: var(--ink-soft); text-decoration: none; }
