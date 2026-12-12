@@ -1,15 +1,17 @@
 {
-  "version": "3.5.1",
+  "version": "3.5.2",
   "releaseDate": "2026-12-12",
-  "title": "AuditSoft v3.5.1: Lưu Mẫu Vào Hồ Sơ, Kiểm Toán Nhiều Kho, Bảng Gọn Như Excel",
+  "title": "AuditSoft v3.5.2: Chọn Mẫu Nhiều Tài Khoản Theo Quy Chế PACO 6.8, Thư Xác Nhận Như PACO 7.0, Giữ Phần KTV Đã Làm",
   "changelog": [
-    "Mẫu đã chọn và kết quả kiểm tra được lưu vào hồ sơ, riêng từng tài khoản, kèm người lưu và giờ lưu; đóng phần mềm hay đổi tài khoản không còn mất. Đổi mức trọng yếu làm danh sách mẫu thay đổi thì kết quả của dòng không còn được chọn nằm ở mục \"Mẫu rời danh sách\", chỉ KTV mới xóa được. Giấy D100, D600, D700, G100, G200 và file chu trình doanh thu dùng đúng mẫu đã lưu.",
-    "Kiểm toán kho nạp được nhiều tệp Nhập - Xuất - Tồn một lần (mỗi kho hoặc mỗi tháng một tệp), thêm hoặc gỡ từng tệp mà không mất các kho đang có. Đối chiếu riêng từng tài khoản và không còn cộng chi phí dở dang 154 vào phần sổ sách nên hết báo lệch sai. Xuất D 553 theo mẫu GLV.",
-    "Bảng ở hơn 60 màn (thuế, ngân hàng, vay, hải quan, giá thành, khấu hao, lập kế hoạch...) gọn dòng như Excel. Chỉ đổi cách hiển thị, không đổi số liệu hay file xuất.",
-    "Màn Mức trọng yếu (A710): ô chọn chỉ tiêu làm căn cứ tự rộng theo chữ, hiện đủ số tiền."
+    "Chọn mẫu theo Quy chế chọn mẫu PACO bản 6.8: mức trọng yếu A710 tính theo bản 6.8, hồ sơ lập theo bản trước được nhắc chuyển sang. Màn Kiểm tra chi tiết giờ là bảng các tài khoản có phát sinh: tích nhiều tài khoản (hoặc bấm nhóm Bán hàng, Mua hàng, D, E, F, G) rồi bấm một lần là ra mẫu của tất cả và lưu vào hồ sơ. Chọn lại tài khoản đã có kết quả thì phần mềm hỏi trước.",
+    "Chi tiết tài khoản nằm ngay dưới bảng: mẫu chia nhóm I đặc biệt, II từ ngưỡng kiểm tra 100%, III chọn theo cỡ mẫu như giấy Dxxx; ghi giá trị đúng ngay trên dòng, bấm Enter để sang mẫu kế tiếp. Khung đánh giá sai sót hiện đúng các dòng của mục IV trên giấy Dxxx.",
+    "Thư xác nhận 131, 331 chọn đối tượng gửi thư như công cụ PACO 7.0. Sửa ngày chốt in sai thành cả khoảng kỳ và ô Đúng/Không đúng hiện ký tự lạ; danh sách mỗi đối tượng một dòng, tách riêng cột Cá nhân.",
+    "Tạo GLV hay xuất trọn gói hồ sơ không còn ghi đè phần KTV đã tự làm. A820 gom thủ tục đáp ứng theo mục chương trình kiểm toán, gọn còn hai dòng mỗi thủ tục.",
+    "Dùng thử gia hạn đến 30/06/2027. Bản quyền được kiểm ở mọi đường xuất file; máy chủ hồ sơ dùng chung chặn dò mật khẩu.",
+    "Chữ số in đậm mảnh hơn trên toàn app; trang Thư viện chuẩn mực và màn chốt công nợ gọn hơn. Hồ sơ doanh thu chưa xuất được khi thiếu mã số thuế, vì lúc đó chưa chọn được mẫu phần còn lại."
   ],
-  "downloadUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.1/AuditSoft-3.5.1-Setup.exe",
-  "portableUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.1/AuditSoft-3.5.1-Portable.exe",
-  "sha256": "c93cf6c5b987c2b8fff8abcca8d6a53b0d1dd2383c5dd2c9da8f555f7942e376",
-  "signature": "Wm7T0xn9Gx_ArHxgiV8nsgD2i35M-h8Sc7bfRhcDzO7dSVZFUP_4t7lofBR364Fst8zmCu2u-LYP80wn3D0eBw"
+  "downloadUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.2/AuditSoft-3.5.2-Setup.exe",
+  "portableUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.2/AuditSoft-3.5.2-Portable.exe",
+  "sha256": "7eb8c21a7e5f58251e51a23656e3afee06dad8eb81ae84b2abca225797213d51",
+  "signature": "aU63DUH4AuaeKYmzNkSACGA_A19JdUJz8W6k0R5VR1Cg5vWAi9FyOv5WGF95Uwzn68tiEANkinodLZt6tCvCDA"
 }
