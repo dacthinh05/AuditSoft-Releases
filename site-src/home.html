@@ -1,105 +1,246 @@
   <main id="noi-dung">
-    <section class="h-hero" aria-labelledby="h-chinh">
-      <div class="container">
-        <div class="h-copy">
-          <p class="eyebrow">Phần mềm Windows cho mùa quyết toán</p>
-          <h1 id="h-chinh">Bớt việc tay từ hóa&nbsp;đơn đến hồ&nbsp;sơ kiểm&nbsp;toán</h1>
-          <p class="lead">InvoiceDesk tải hóa đơn, TaxInsight tải tờ khai, AuditSoft dựng hồ sơ theo mẫu VACPA. Cả ba chạy ngay trên máy tính của&nbsp;bạn.</p>
-          <div class="h-cta">
-            <a href="{{auditsoft.url}}" class="btn btn-primary btn-lg"{{auditsoft.attrs}}>{{icon.download}}<span>{{auditsoft.heroLabel}}</span></a>
-            <a href="#downloads" class="btn btn-secondary btn-lg">Xem ba phần mềm</a>
+    <section class="system-hero" aria-labelledby="h-chinh">
+      <div class="container system-head">
+        <div class="system-copy">
+          <p class="system-tag">Hệ thống TenStartup · 4 công cụ chuyên môn</p>
+          <h1 id="h-chinh"><span>Kế toán.</span> <span>Kiểm toán.</span> <em>Giao dịch liên kết.</em></h1>
+          <p>Từ hóa đơn và hồ sơ thuế đến bút toán điều chỉnh và hồ sơ GDLK, chọn đúng phần mềm cho việc bạn cần làm.</p>
+          <div class="system-actions">
+            <button type="button" class="btn-primary" data-intro-play aria-controls="intro-tenstartup" hidden>▶ <span>Phát giới thiệu · 34 giây</span></button>
+            <a href="#downloads">Chọn phần mềm <span aria-hidden="true">↓</span></a>
           </div>
-          <p class="h-note">{{auditsoft.heroNote}}</p>
-        </div>
-      </div>
-      <picture class="h-pic">
-        <source media="(max-width: 600px)" type="image/avif" srcset="./assets/trang-chu/hero-dt-420.avif 420w, ./assets/trang-chu/hero-dt-800.avif 800w, ./assets/trang-chu/hero-dt-1125.avif 1125w" sizes="100vw" width="1125" height="1125">
-        <source media="(max-width: 600px)" type="image/webp" srcset="./assets/trang-chu/hero-dt-420.webp 420w, ./assets/trang-chu/hero-dt-800.webp 800w, ./assets/trang-chu/hero-dt-1125.webp 1125w" sizes="100vw" width="1125" height="1125">
-        <source type="image/avif" srcset="./assets/trang-chu/hero-960.avif 960w, ./assets/trang-chu/hero-1440.avif 1440w, ./assets/trang-chu/hero-2000.avif 2000w" sizes="(max-width: 900px) 100vw, (max-width: 1279px) 1000px, 1160px" width="2000" height="1000">
-        <img src="./assets/trang-chu/hero-1440.webp" srcset="./assets/trang-chu/hero-960.webp 960w, ./assets/trang-chu/hero-1440.webp 1440w, ./assets/trang-chu/hero-2000.webp 2000w" sizes="(max-width: 900px) 100vw, (max-width: 1279px) 1000px, 1160px" alt="Lynx Kế Toán, mascot máy tính bỏ túi đeo cà vạt, đứng trên bàn làm việc, giơ ngón cái" width="2000" height="1000" fetchpriority="high" decoding="async">
-      </picture>
-    </section>
-    <div class="h-ledger" aria-hidden="true"></div>
 
-    <section id="downloads" class="h-sec" aria-labelledby="h-san-pham">
+        </div>
+        <figure class="intro-plate">
+          <video id="intro-tenstartup" controls playsinline preload="none" poster="./assets/trang-chu/tenstartup-intro-poster.webp" aria-label="Video giới thiệu hệ thống TenStartup, 34 giây">
+            <source src="./assets/trang-chu/tenstartup-intro-34s.mp4" type="video/mp4">
+            <track kind="captions" src="./assets/trang-chu/tenstartup-intro-vi.vtt" srclang="vi" label="Tiếng Việt" default>
+            Trình duyệt của bạn không phát được video.
+          </video>
+          <figcaption class="host-caption">
+            <div class="host-dock"><aside class="desk-face" aria-label="Mascot Lynx Kế Toán"><div class="h-frame"><div class="h-aperture"><div class="h-pose"><picture class="h-pic">
+<source height="1000" sizes="128px" srcset="./assets/trang-chu/hero-960.avif 960w, ./assets/trang-chu/hero-1440.avif 1440w, ./assets/trang-chu/hero-2000.avif 2000w" type="image/avif" width="2000"/>
+<img alt="Lynx Kế Toán, mascot máy tính giơ ngón cái" decoding="async" fetchpriority="low" height="1000" sizes="128px" src="./assets/trang-chu/hero-1440.webp" srcset="./assets/trang-chu/hero-960.webp 960w, ./assets/trang-chu/hero-1440.webp 1440w, ./assets/trang-chu/hero-2000.webp 2000w" width="2000"/>
+</picture><i aria-hidden="true" class="h-keyglow"></i></div></div><i aria-hidden="true" class="h-star"></i></div></aside><span class="host-name"><b>Lynx Kế Toán</b><small>Giới thiệu hệ thống · 34 giây</small></span></div>
+            <span class="intro-media-note">Chữ tiếng Việt · Không lời thoại</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="container intro-summary">
+        <details><summary>Nội dung video bằng chữ</summary>
+          <p>TenStartup có bốn công cụ. InvoiceDesk tải XML/PDF và tra cứu trạng thái hóa đơn. TaxInsight tải tờ khai, giấy nộp tiền và giúp tìm hồ sơ theo kỳ. AuditSoft đối chiếu sổ nhật ký chung trước/sau điều chỉnh và cho xem bút toán tác động lên báo cáo. Vietstock TP hỗ trợ rà soát doanh nghiệp so sánh và xuất mẫu hồ sơ làm việc Phụ lục 05.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="downloads" class="tool-stage workshop-tools brand-stage" aria-labelledby="h-san-pham">
       <div class="container">
         <span id="comparison"></span><span id="pipeline"></span>
-        <div class="h-head">
-          <h2 id="h-san-pham">Ba phần mềm, tải dùng thử ngay</h2>
-          <p>Mỗi phần mềm cài riêng. Hình minh họa theo màn hình phần mềm, dùng dữ liệu&nbsp;mẫu.</p>
-        </div>
-        <div class="h-cards">
-          <article class="h-card" aria-labelledby="sp-auditsoft">
-            <span class="h-tag">Dùng thử đến 31/12/2026</span>
-            <div class="h-card__text">
-              <h3 id="sp-auditsoft"><img src="./assets/auditsoft.svg" alt="" width="32" height="32">AuditSoft</h3>
-              <p>Đối chiếu hai sổ NKC, chọn mẫu theo VSA 530, tự điền 18 mẫu Giấy làm việc&nbsp;VACPA.</p>
-            </div>
-            <div class="ui">
-              <div class="ui__bar">Đối chiếu 2 sổ NKC <span>B360</span></div>
-              <table>
-                <thead><tr><th scope="col" class="x">Chứng từ</th><th scope="col" class="r">Sổ trước</th><th scope="col" class="r">Sổ sau</th><th scope="col">Kết quả</th></tr></thead>
-                <tbody>
-                  <tr><td class="x">PC015</td><td class="r">12.500.000</td><td class="r">12.500.000</td><td class="ok">Khớp</td></tr>
-                  <tr class="hl"><td class="x">UNC042</td><td class="r">845.300.000</td><td class="r">850.300.000</td><td class="bad">Lệch</td></tr>
-                  <tr><td class="x">PKT007</td><td class="r">31.000.000</td><td class="r">31.000.000</td><td class="ok">Khớp</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="h-card__foot">
+        <div class="h-head"><h2 id="h-san-pham">Bốn phần mềm theo công việc</h2></div>
+        <nav class="tool-tablist" aria-label="Chọn phần mềm" aria-labelledby="h-san-pham">
+          <a href="#p-audit" aria-label="AuditSoft"><img class="app-emblem" src="./assets/trang-chu/app-auditsoft.png" alt="" width="128" height="128" decoding="async"><span class="tool-name"><strong>AuditSoft</strong><small>Kiểm toán</small></span></a>
+          <a href="#p-invoice" aria-label="InvoiceDesk"><img class="app-emblem" src="./assets/trang-chu/app-invoicedesk.png" alt="" width="128" height="128" decoding="async"><span class="tool-name"><strong>InvoiceDesk</strong><small>Hóa đơn</small></span></a>
+          <a href="#p-tax" aria-label="TaxInsight"><img class="app-emblem" src="./assets/trang-chu/app-taxinsight.png" alt="" width="128" height="128" decoding="async"><span class="tool-name"><strong>TaxInsight</strong><small>Hồ sơ thuế</small></span></a>
+          <a href="#p-vietstock" aria-label="Vietstock TP"><img class="app-emblem" src="./assets/trang-chu/app-vietstock.png" alt="" width="128" height="128" decoding="async"><span class="tool-name"><strong>Vietstock TP</strong><small>Giao dịch liên kết</small></span></a>
+        </nav>
+        <div class="tool-panels">
+          <article class="tool-panel" id="p-audit" aria-labelledby="sp-auditsoft">
+            <div class="tool-copy">
+              <h3 id="sp-auditsoft">AuditSoft: hồ sơ kiểm toán.</h3>
+              <p>So nhật ký chung trước và sau điều chỉnh để cô lập bút toán phát sinh và xem ảnh hưởng lên báo cáo.</p>
+              <ul><li>B360: tách bút toán điều chỉnh từ hai sổ</li><li>Chọn mẫu kiểm toán theo VSA 530</li><li>Tự điền các mẫu giấy làm việc VACPA</li></ul>
+            <div class="tool-actions">
               <a href="{{auditsoft.url}}" class="btn btn-download"{{auditsoft.attrs}}>{{icon.download}}<span>{{auditsoft.label}}</span></a>
-              <p><span>Kiểm soát chất lượng hồ sơ</span><a href="./tools/auditsoft/">Xem AuditSoft</a></p>
+              <a href="./tools/auditsoft/">Xem tính năng AuditSoft <span aria-hidden="true">↗</span></a>
+            <button hidden type="button" class="b-try" aria-controls="thu-b360">Thử B360 <span aria-hidden="true">→</span></button>
             </div>
+            </div>
+            <div class="brand-visual"><div class="screen-shell"><figure class="tool-figure"><div class="screen-strip"><span><img class="app-emblem" src="./assets/trang-chu/app-auditsoft.png" alt="" width="128" height="128" decoding="async">AuditSoft</span><small>Kiểm toán</small></div>
+<img alt="Giao diện AuditSoft, các phần hành kiểm toán và nút xuất hồ sơ VACPA" decoding="async" height="510" loading="lazy" src="./assets/trang-chu/proof-auditsoft.webp" width="960"/>
+<figcaption>Trích giao diện AuditSoft</figcaption>
+</figure></div><div class="workflow" aria-label="Quy trình phần mềm"><span>NKC trước/sau</span><span>Bút toán</span><span>CĐKT &amp; KQKD</span></div></div>
           </article>
-
-          <article class="h-card" aria-labelledby="sp-invoicedesk">
-            <span class="h-tag">Dùng thử 7 ngày</span>
-            <div class="h-card__text">
-              <h3 id="sp-invoicedesk"><img src="./assets/invoicedesk.png" alt="" width="32" height="32">InvoiceDesk</h3>
-              <p>Tải hóa đơn mua vào, bán ra và máy tính tiền cả năm từ Cổng HĐĐT, xuất&nbsp;Excel.</p>
-            </div>
-            <div class="ui">
-              <div class="ui__bar">Hóa đơn mua vào <span>Năm 2026</span></div>
-              <table>
-                <thead><tr><th scope="col" class="x">Ngày lập</th><th scope="col">Bên bán</th><th scope="col" class="r">Tổng tiền</th><th scope="col">Trạng thái</th></tr></thead>
-                <tbody>
-                  <tr><td class="x">30/09</td><td>Công ty ABC</td><td class="r">15.390.000</td><td class="ok">Gốc</td></tr>
-                  <tr class="hl"><td class="x">29/09</td><td>Công ty XYZ</td><td class="r">2.527.200</td><td class="bad">Thay thế</td></tr>
-                  <tr><td class="x">28/09</td><td>Công ty ABC</td><td class="r">13.500.000</td><td class="ok">Gốc</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="h-card__foot">
+          <article class="tool-panel" id="p-invoice" aria-labelledby="sp-invoicedesk">
+            <div class="tool-copy">
+              <h3 id="sp-invoicedesk">InvoiceDesk: hóa đơn điện tử.</h3>
+              <p>Lấy hóa đơn mua vào, bán ra và hóa đơn từ máy tính tiền trên Cổng HĐĐT. Lọc theo trạng thái trước khi xuất bảng kê.</p>
+              <ul><li>Chọn kỳ tải cho cả năm</li><li>Tải XML, PDF và xem trạng thái hóa đơn</li><li>Xuất bảng kê Excel để rà soát</li></ul>
+            <div class="tool-actions">
               <a href="{{invoicedesk.url}}" class="btn btn-download"{{invoicedesk.attrs}}>{{icon.download}}<span>{{invoicedesk.label}}</span></a>
-              <p><span>Dữ liệu về thẳng máy bạn</span><a href="./tools/invoicedesk/">Xem InvoiceDesk</a></p>
+              <a href="./tools/invoicedesk/">Xem tính năng InvoiceDesk <span aria-hidden="true">↗</span></a>
             </div>
+            </div>
+            <div class="brand-visual"><div class="screen-shell"><figure class="tool-figure"><div class="screen-strip"><span><img class="app-emblem" src="./assets/trang-chu/app-invoicedesk.png" alt="" width="128" height="128" decoding="async">InvoiceDesk</span><small>Hóa đơn</small></div>
+<img alt="Giao diện InvoiceDesk, cột tiền thuế, tổng tiền, trạng thái và các nút XML, PDF" decoding="async" height="510" loading="lazy" src="./assets/trang-chu/proof-invoicedesk.webp" width="960"/>
+<figcaption>Trích giao diện InvoiceDesk</figcaption>
+</figure></div><div class="workflow" aria-label="Quy trình phần mềm"><span>Chọn kỳ</span><span>Tra trạng thái</span><span>XML / PDF</span></div></div>
+            <div class="app-demo" data-demo="invoice" hidden>
+              <div class="app-demo-head"><div><h4>Thử tra cứu hóa đơn</h4><p>Chọn một mã mẫu hoặc nhập mã rồi xem trạng thái.</p></div><span>Dữ liệu giả lập</span></div>
+              <form>
+                <label>Mã hóa đơn <input name="invoice" value="HD-018" type="search" maxlength="24" required></label>
+                <button type="submit">Tra cứu</button>
+              </form>
+              <div class="demo-options" aria-label="Mã mẫu">
+                <button type="button" data-invoice="HD-018">HD-018 · Gốc</button>
+                <button type="button" data-invoice="HD-031">HD-031 · Bị thay thế</button>
+                <button type="button" data-invoice="HD-047">HD-047 · Thay thế</button>
+              </div>
+              <div data-result class="demo-result" role="status" aria-live="polite" aria-atomic="true"></div>
+              <small>Minh họa tra cứu trạng thái, không kết luận khớp thuế hay đối soát tự động.</small>
+            </div>
+            <noscript><p class="app-static">Ví dụ: HD-031 bị thay thế bởi HD-047. Bật JavaScript để tra cứu các mã giả lập.</p></noscript>
           </article>
-
-          <article class="h-card" aria-labelledby="sp-taxinsight">
-            <span class="h-tag">Dùng thử 7 ngày</span>
-            <div class="h-card__text">
-              <h3 id="sp-taxinsight"><img src="./assets/taxinsight.svg" alt="" width="32" height="32">TaxInsight</h3>
-              <p>Tải tờ khai, giấy nộp tiền của nhiều khách hàng, không cần USB&nbsp;Token.</p>
-            </div>
-            <div class="ui">
-              <div class="ui__bar">Tất cả tờ khai <span>Công ty ABC</span></div>
-              <table>
-                <thead><tr><th scope="col">Tờ khai</th><th scope="col">Kỳ</th><th scope="col" class="x">Ngày nộp</th><th scope="col">Trạng thái</th></tr></thead>
-                <tbody>
-                  <tr><td>01/GTGT</td><td>08/2026</td><td class="x">19/09</td><td class="ok">Đã chấp nhận</td></tr>
-                  <tr><td>01/GTGT</td><td>07/2026</td><td class="x">15/08</td><td class="ok">Đã chấp nhận</td></tr>
-                  <tr><td>01/GTGT</td><td>06/2026</td><td class="x">14/07</td><td class="ok">Đã chấp nhận</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="h-card__foot">
+          <article class="tool-panel" id="p-tax" aria-labelledby="sp-taxinsight">
+            <div class="tool-copy">
+              <h3 id="sp-taxinsight">TaxInsight: hồ sơ thuế.</h3>
+              <p>Dùng tài khoản eTax để lấy hồ sơ cho nhiều khách hàng mà không cần mượn USB Token.</p>
+              <ul><li>Tải tờ khai theo kỳ</li><li>Tải giấy nộp tiền cùng hồ sơ thuế</li><li>Lưu theo mã số thuế, năm và loại thuế</li></ul>
+            <div class="tool-actions">
               <a href="{{taxinsight.url}}" class="btn btn-download"{{taxinsight.attrs}}>{{icon.download}}<span>{{taxinsight.label}}</span></a>
-              <p><span>Chỉ cần tài khoản eTax</span><a href="./tools/taxinsight/">Xem TaxInsight</a></p>
+              <a href="./tools/taxinsight/">Xem tính năng TaxInsight <span aria-hidden="true">↗</span></a>
             </div>
+            </div>
+            <div class="brand-visual"><div class="screen-shell"><figure class="tool-figure"><div class="screen-strip"><span><img class="app-emblem" src="./assets/trang-chu/app-taxinsight.png" alt="" width="128" height="128" decoding="async">TaxInsight</span><small>Hồ sơ thuế</small></div>
+<img alt="Giao diện TaxInsight, danh sách tờ khai chia theo kỳ với trạng thái tiếp nhận" decoding="async" height="510" loading="lazy" src="./assets/trang-chu/proof-taxinsight.webp" width="960"/>
+<figcaption>Trích giao diện TaxInsight</figcaption>
+</figure></div><div class="workflow" aria-label="Quy trình phần mềm"><span>Chọn khách hàng</span><span>Chọn kỳ</span><span>Hồ sơ thuế</span></div></div>
+            <div class="app-demo" data-demo="tax" hidden>
+              <div class="app-demo-head"><div><h4>Thử tìm hồ sơ theo kỳ</h4><p>Đổi khách hàng và kỳ để xem tờ khai, giấy nộp tiền mẫu.</p></div><span>Dữ liệu giả lập</span></div>
+              <form>
+                <label>Khách hàng <select name="customer"><option value="a">Khách hàng mẫu A</option><option value="b">Khách hàng mẫu B</option></select></label>
+                <label>Kỳ hồ sơ <select name="period"><option value="2026-03">Tháng 03/2026</option><option value="2026-04">Tháng 04/2026</option></select></label>
+                <button type="submit">Xem hồ sơ</button>
+              </form>
+              <div data-result class="demo-result" role="status" aria-live="polite" aria-atomic="true"></div>
+              <small>Không kết nối eTax, không xác nhận nghĩa vụ, trạng thái nộp hay hạn thuế.</small>
+            </div>
+            <noscript><p class="app-static">Ví dụ: A, 03/2026 có tờ khai và giấy nộp tiền mẫu. Bật JavaScript để đổi kỳ.</p></noscript>
+          </article>
+          <article class="tool-panel" id="p-vietstock" aria-labelledby="sp-vietstock">
+            <div class="tool-copy">
+              <h3 id="sp-vietstock">Vietstock TP: giao dịch liên kết.</h3>
+              <p>Rà soát danh sách doanh nghiệp so sánh và chuẩn bị hồ sơ làm việc về giao dịch liên kết.</p>
+              <ul><li>Xem và sàng lọc danh sách doanh nghiệp so sánh</li><li>Xuất hồ sơ làm việc Phụ lục 05</li><li>Kiểm tra dữ liệu gốc trước khi dùng kết quả</li></ul>
+              <div class="tool-actions"><a href="./tools/vietstock/">Xem Vietstock TP <span aria-hidden="true">↗</span></a></div>
+            </div>
+            <div class="brand-visual"><div class="screen-shell"><figure class="tool-figure"><div class="screen-strip"><span><img class="app-emblem" src="./assets/trang-chu/app-vietstock.png" alt="" width="128" height="128" decoding="async">Vietstock TP</span><small>Giao dịch liên kết</small></div><img src="./assets/trang-chu/proof-vietstock.webp" alt="Thanh công cụ Vietstock TP và sơ đồ minh họa bước rà soát, chuẩn bị, xuất mẫu" width="960" height="510" loading="lazy" decoding="async"><figcaption>Thanh công cụ thật · quy trình minh họa</figcaption></figure></div><div class="workflow" aria-label="Quy trình phần mềm"><span>Danh sách</span><span>Rà soát</span><span>Hồ sơ làm việc</span></div></div>
+            <div class="app-demo" data-demo="vietstock" hidden>
+              <div class="app-demo-head"><div><h4>Thử lọc danh sách so sánh</h4><p>Đổi ngành để rút gọn một danh sách doanh nghiệp giả lập.</p></div><span>Dữ liệu giả lập</span></div>
+              <form>
+                <label>Ngành mẫu <select name="industry"><option value="all">Tất cả ngành</option><option value="retail">Phân phối</option><option value="service">Dịch vụ</option></select></label>
+                <button type="submit">Lọc danh sách</button>
+              </form>
+              <div data-result class="demo-result" role="status" aria-live="polite" aria-atomic="true"></div>
+              <small>Chỉ minh họa thao tác lọc. Không tính dải thị trường, không tự kết luận doanh nghiệp đủ điều kiện; hãy kiểm tra hồ sơ gốc.</small>
+            </div>
+            <noscript><p class="app-static">Ví dụ: chọn Phân phối để lọc danh sách mẫu. Bật JavaScript để thử.</p></noscript>
           </article>
         </div>
       </div>
     </section>
+
+    <section class="h-lab simple-lab workshop-lab" id="doi-chieu-demo" aria-labelledby="demo-b360-title">
+      <div class="container">
+        <div class="lab-head">
+          <div>
+            <h2 id="demo-b360-title">B360: từ hai sổ đến bút toán điều chỉnh.</h2>
+            <p>Xem một bút toán ảnh hưởng thế nào lên bảng cân đối kế toán và báo cáo kết quả kinh doanh.</p>
+          </div>
+        </div>
+        <div class="desk-cue">
+          <p>Hai bản sổ, một bút toán mới. Cuộn qua minh họa hoặc thử trực tiếp.</p>
+          <button type="button" class="desk-skip" aria-controls="thu-b360" hidden>Bỏ qua, thử B360 <span aria-hidden="true">↓</span></button>
+        </div>
+        <section class="ledger-story" aria-label="Minh họa đối chiếu sổ và ảnh hưởng của bút toán điều chỉnh">
+          <div class="ledger-tabletop">
+
+            <header class="ledger-caption"><span>NHẬT KÝ CHUNG</span><p>Dữ liệu giả lập</p></header>
+            <div class="ledger-inputs">
+              <figure class="story-ledger story-before">
+                <figcaption><span>A</span><strong>NKC trước điều chỉnh</strong></figcaption>
+                <table aria-label="Sổ trước điều chỉnh, đơn vị đồng">
+                  <thead><tr><th scope="col">Bút toán</th><th scope="col">Số tiền</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">PC015</th><td>12.500.000</td></tr>
+                    <tr class="story-match"><th scope="row">ĐC042</th><td data-ledger-before>0</td></tr>
+                    <tr><th scope="row">PKT007</th><td>31.000.000</td></tr>
+                  </tbody>
+                </table>
+              </figure>
+              <figure class="story-ledger story-after">
+                <figcaption><span>B</span><strong>NKC sau điều chỉnh</strong></figcaption>
+                <table aria-label="Sổ sau điều chỉnh, đơn vị đồng">
+                  <thead><tr><th scope="col">Bút toán</th><th scope="col">Số tiền</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">PC015</th><td>12.500.000</td></tr>
+                    <tr class="story-match"><th scope="row">ĐC042</th><td data-ledger-after>5.000.000</td></tr>
+                    <tr><th scope="row">PKT007</th><td>31.000.000</td></tr>
+                  </tbody>
+                </table>
+              </figure>
+            </div>
+            <div class="ledger-track" aria-hidden="true"><i></i></div>
+            <div class="ledger-ticket">
+              <div><span>BÚT TOÁN PHÁT SINH</span><strong>ĐC042 · Chi phí dịch vụ chưa thanh toán</strong></div>
+              <b data-ledger-plus>+5.000.000 ₫</b>
+            </div>
+          </div>
+          <div class="ledger-conclusion">
+            <div class="ledger-balance">
+              <div><strong>Nợ · Chi phí quản lý</strong><b data-ledger-money>5.000.000 ₫</b></div>
+              <div><strong>Có · Phải trả</strong><b data-ledger-money>5.000.000 ₫</b></div>
+            </div>
+            <div class="ledger-results">
+              <div><span>BẢNG CÂN ĐỐI KẾ TOÁN</span><p>Phải trả <b data-ledger-plus>+5.000.000 ₫</b><br>Tài sản không đổi.</p></div>
+              <div><span>BÁO CÁO KẾT QUẢ KINH DOANH</span><p>Lợi nhuận trước thuế <b data-ledger-minus>−5.000.000 ₫</b><br>Chi phí quản lý tăng tương ứng.</p></div>
+            </div>
+            <small>Minh họa; không xét VAT hay thuế TNDN.</small>
+          </div>
+        </section>
+        <noscript><p>Bật JavaScript để thử. Tình huống giả lập ghi nhận chi phí dịch vụ chưa thanh toán 5 triệu đồng.</p></noscript>
+        <div class="h-inspect" hidden>
+          <div class="h-sheet" role="region" aria-label="Đối chiếu sổ nhật ký chung, bản minh họa" id="thu-b360">
+            <div class="h-file">
+              <span><img src="./assets/trang-chu/app-auditsoft.png" alt="" width="24" height="24"> AuditSoft <small>B360</small></span>
+              <span>Dữ liệu giả lập · Không xét thuế</span>
+            </div>
+            <div class="b-title"><p class="h-sheet-title" data-question></p></div>
+            <div class="b-body">
+              <div class="h-ledger-sample">
+                <table aria-label="Nhật ký chung trước và sau điều chỉnh, đơn vị đồng">
+                  <thead><tr><th scope="col">Bút toán</th><th scope="col">NKC trước</th><th scope="col">NKC sau</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+                <i class="b-scan" aria-hidden="true"></i>
+              </div>
+              <div class="b-proof" aria-hidden="true">
+                <div class="b-slip"><strong>Chi phí dịch vụ chưa thanh toán</strong><b data-ref></b></div>
+                <dl class="b-entry"><div><dt>Nợ: Chi phí quản lý</dt><dd data-entry-debit></dd></div><div><dt>Có: Phải trả</dt><dd data-entry-credit></dd></div></dl>
+                <div class="b-effects">
+                  <div><strong>Bảng cân đối kế toán</strong><span>Tài sản không đổi</span><span>Phải trả <b data-plus></b></span><span>Vốn chủ sở hữu giảm theo lợi nhuận <b data-minus></b></span></div>
+                  <div><strong>Báo cáo kết quả kinh doanh</strong><span>Chi phí quản lý <b data-plus></b></span><span>Lợi nhuận trước thuế <b data-minus></b></span></div>
+                </div>
+                <p>Giả lập; không xét VAT hay thuế TNDN.</p>
+              </div>
+            </div>
+            <div class="b-context" role="status" aria-live="polite" aria-atomic="true"></div>
+            <div class="b-actions">
+              <button type="button" class="b-next"><span>Đối chiếu 2 NKC</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+              <span class="b-steps" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+          </div>
+        </div>
+        <p class="after-demo">Dùng thử trên máy Windows để đối chiếu dữ liệu của bạn. <a href="{{auditsoft.url}}"{{auditsoft.attrs}}><span>Tải AuditSoft</span></a></p>
+      </div>
+    </section>
+
+    <template id="b360-rows">
+      <table><tbody>
+        <tr><td>PC015</td><td>12.500.000</td><td>12.500.000</td></tr>
+        <tr><td>ĐC042</td><td>0</td><td>5.000.000</td></tr>
+        <tr><td>PKT007</td><td>31.000.000</td><td>31.000.000</td></tr>
+      </tbody></table>
+    </template>
 
     <section id="pricing" class="h-sec" aria-labelledby="h-bang-gia">
       <div class="container">
