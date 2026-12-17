@@ -833,6 +833,7 @@ body:has(.system-hero) :is(.h-post,.h-watch__pic picture){animation:none;}
 .system-actions button{background:#244ad2;border:1px solid #244ad2;color:white;border-radius:7px;cursor:pointer;}
 .system-actions button:hover{background:#1739b3;}
 .system-actions a{padding-inline:2px;text-underline-offset:3px;}
+.system-actions a.btn-primary{background:transparent;box-shadow:none;}
 .system-actions button[hidden]{display:none;}
 .system-copy .desk-face{width:clamp(42px,6vw,72px);margin:10px 0 0;background:#e1eaff;}
 .system-actions :is(button,a):focus-visible,.app-demo :is(button,input,select):focus-visible,.intro-plate video:focus-visible{outline:3px solid #244bca;outline-offset:3px;}
@@ -877,6 +878,8 @@ body:has(.system-hero) :is(.h-post,.h-watch__pic picture){animation:none;}
   .system-copy h1+p{margin-top:8px;}
   .system-actions{margin-top:9px;gap:4px 7px;}
   .system-actions :is(a,button){font-size:var(--co-1);min-height:44px;}
+  .system-actions a.btn-primary{background:#244ad2;color:#fff;border-radius:var(--bo-1);padding-inline:12px;text-decoration:none;}
+  .system-actions a.btn-primary:hover{background:#1739b3;}
   .system-copy .desk-face{width:39px;position:absolute;top:0;right:0;margin:0;}
   .intro-plate{padding:5px;}
   .intro-plate figcaption{font-size:var(--co-1);padding-top:4px;}
