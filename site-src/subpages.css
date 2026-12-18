@@ -141,11 +141,6 @@ body[data-site-page] {
 [data-site-page=guides] .guide-list .card .eyebrow {color:#2344c9;margin-bottom:9px}
 [data-site-page=guides] .guide-card-title {letter-spacing:-.02em;max-width:none;text-wrap:pretty}
 [data-site-page=guides] .guide-card-more {color:#2344c9}
-[data-site-page] .footer {
-  --bg-surface:#fffdf7;--bg-canvas:#f6efdd;--border-color:#e6dcc3;
-  --text-main:#14264f;--text-muted:#4f5b79;--text-faint:#5f6a86;
-  --accent-primary:#14264f;background:#fffdf7;color:#4f5b79;border-color:#e6dcc3
-}
 @media(max-width:1024px) {
   [data-site-page=product] .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"crumb" "copy" "figure" "micro";grid-template-rows:auto;row-gap:16px}
 }

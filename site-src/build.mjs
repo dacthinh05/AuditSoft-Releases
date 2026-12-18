@@ -157,6 +157,14 @@ function latestPosts(list, count = 3) {
   })).sort((a, b) => b.date.localeCompare(a.date) || b.order - a.order).slice(0, count);
 }
 
+const LYNX_SITE = 'https://lynxai.vn/';
+function withLynxFooter(html) {
+  return html.replace(/<footer class="footer">[\s\S]*?<\/footer>/, (footer) => {
+    const afterBrand = /(<div class="footer-brand">[\s\S]*?<\/div>\s*<p>[\s\S]*?<\/p>)/;
+    return footer.replace(afterBrand, '$1\n          <a class="footer-lynx" href="' + LYNX_SITE + '">Lynx AI <span aria-hidden="true">↗</span></a>');
+  });
+}
+
 function homePage(source, list, files, theme) {
   const html = contactInsteadOfPrice(source, 'index.html');
   const faq = [...mustMatch(html, /<section id="faq"[\s\S]*?<\/section>/, 'mục hỏi đáp')[0]
@@ -198,7 +206,7 @@ ${css}
   ${header}
 
 ${fill(read(join(SRC, 'home.html')), data)}
-  ${footer}
+  ${withLynxFooter(footer)}
 
   <script src="./assets/nav.js?v=${hash(read(join(ROOT, 'assets/nav.js')))}" defer></script>
   <script>
@@ -262,7 +270,7 @@ function subPage(html, file, theme, extra) {
   s = s.replace(/<img src="((?:\.\.\/)+)assets\/shot-(\w+)\.webp"(?=[^>]*fetchpriority="high")/, (img, base, name) =>
     `${img} srcset="${base}assets/trang-chu/shot-${name}-800.webp 800w, ${base}assets/shot-${name}.webp 1600w" sizes="(max-width: 1200px) calc(100vw - 32px), 1136px"`);
   s = s.replace(/<link rel="stylesheet" href="((?:\.\.\/)+)assets\/theme\.css[^>]*>/, (_, base) => `<style>\n${inlineCss(theme, base)}\n  </style>`);
-  return subpageChrome(s, file, extra);
+  return subpageChrome(withLynxFooter(s), file, extra);
 }
 
 /* ---------- Kiểm bản dựng: còn giá, mã QR hay số tài khoản thì dừng ---------- */
@@ -276,7 +284,12 @@ function leftovers(out) {
     const file = relative(out, path).split(sep).join('/');
     read(path).split('\n').forEach((line, i) => {
       // Cẩm nang được nêu mức phạt, ngưỡng tiền trong luật nên chỉ soát giá phần mềm.
-      const hit = line.match(PAYMENT) ?? line.match(SOFTWARE_PRICE) ?? (file.startsWith('cam-nang/') ? null : line.match(ANY_PRICE));
+      // Trong nhật ký phát hành đã ký, cụm này chỉ nói tên file sổ 131/331, không phải hướng dẫn thanh toán.
+      // Chỉ bỏ cụm từ kế toán cụ thể khỏi phép soát; không sửa version.json hoặc nới các kiểm tra khác.
+      const paymentLine = file === 'version.json' && /^\s*"Chốt công nợ nhận đúng sổ 131, 331 khi tên file /.test(line)
+        ? line.replace('không ghi số tài khoản (ví dụ', 'không ghi mã TK kế toán (ví dụ')
+        : line;
+      const hit = paymentLine.match(PAYMENT) ?? line.match(SOFTWARE_PRICE) ?? (file.startsWith('cam-nang/') ? null : line.match(ANY_PRICE));
       if (hit) bad.push(`${file}:${i + 1}: ${hit[0]}`);
     });
   }
@@ -291,7 +304,7 @@ for (const name of readdirSync(ROOT)) if (!SKIP.has(name)) cpSync(join(ROOT, nam
 
 cpSync(join(SRC, 'fonts'), join(OUT, 'assets/fonts'), { recursive: true });
 cpSync(join(SRC, 'images'), join(OUT, 'assets/trang-chu'), { recursive: true });
-const theme = `${tokenCss}\n${read(join(ROOT, 'assets/theme.css'))}\n${read(join(SRC, 'so-cai.css'))}`;
+const theme = `${tokenCss}\n${read(join(ROOT, 'assets/theme.css'))}\n${read(join(SRC, 'so-cai.css'))}\n${read(join(SRC, 'tail.css'))}`;
 const subpageCss = compact(read(join(SRC, 'subpages.css')));
 
 const files = Object.fromEntries(await Promise.all(PRODUCTS.map(async (p) => [p.key, await installer(p)])));
