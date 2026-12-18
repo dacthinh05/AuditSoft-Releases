@@ -218,8 +218,41 @@ const inlineCss = (css, base) => compact(css)
   .replace(/^\.vietqr[^{}]*\{[^{}]*\}\n?/gm, '')
   .replace(/url\(fonts\//g, `url(${base}assets/fonts/`);
 
-/* ---------- Trang con: cùng bộ giao diện ---------- */
-function subPage(html, file, theme) {
+/* ---------- Trang con: cùng bộ giao diện, không đổi đầu ra trang chủ ---------- */
+const productCrumb = {
+  auditsoft: 'AuditSoft', invoicedesk: 'InvoiceDesk', taxinsight: 'TaxInsight', vietstock: 'Vietstock TP',
+};
+const themedPages = new Set();
+function subpageChrome(s, file, extra) {
+  const product = file.match(/^tools\/(\w+)\/index\.html$/)?.[1];
+  const kind = product ? 'product' : file === 'cam-nang/index.html' ? 'guides' : file.startsWith('cam-nang/') ? 'article' : 'standard';
+  const opening = mustMatch(s, /<body(?:\s[^>]*)?>/i, `thân trang ở ${file}`)[0];
+  const main = mustMatch(s, /<main(?:\s[^>]*)?>/i, `nội dung chính ở ${file}`)[0];
+  const id = main.match(/\sid="([^"]+)"/)?.[1] ?? 'noi-dung';
+  const skip = /class="[^"]*\bskip-to-content\b/.test(s) ? '' : `\n  <a href="#${id}" class="skip-to-content">Bỏ qua, tới nội dung</a>`;
+  s = s.replace(opening, `${opening.slice(0, -1)} data-site-page="${kind}">${skip}`);
+  const mainAttrs = `${main.includes(' id=') ? '' : ` id="${id}"`}${/\stabindex=/.test(main) ? '' : ' tabindex="-1"'}`;
+  s = s.replace(main, `${main.slice(0, -1)}${mainAttrs}>`);
+  s = s.replaceAll('class="article-breadcrumbs-current"', 'class="article-breadcrumbs-current" aria-current="page"');
+  if (product && productCrumb[product] && !s.includes('class="article-breadcrumbs"')) {
+    const grid = mustMatch(s, /<div class="container hero-grid">/, `mở đầu sản phẩm ở ${file}`)[0];
+    const here = '../../';
+    const crumb = `<nav class="article-breadcrumbs subpage-product-crumb" aria-label="Đường dẫn điều hướng"><a href="${here}">Trang chủ</a><span aria-hidden="true">/</span><a href="${here}#downloads">Sản phẩm</a><span aria-hidden="true">/</span><span aria-current="page">${productCrumb[product]}</span></nav>`;
+    s = s.replace(grid, `${grid}\n        ${crumb}`);
+  }
+  if (kind === 'article') {
+    const toc = s.match(/<ul class="article-toc-list">[\s\S]*?<\/ul>/)?.[0];
+    const articleHeader = s.match(/<header class="article-header">[\s\S]*?<\/header>/)?.[0];
+    // Identical links; CSS exposes only one menu to readers at each viewport.
+    if (toc && articleHeader && !/\bid=/.test(toc)) {
+      const mobile = `<details class="article-toc-mobile"><summary>Mục lục bài viết</summary>${toc}</details>`;
+      s = s.replace(articleHeader, `${articleHeader}\n      ${mobile}`);
+    }
+  }
+  themedPages.add(file);
+  return s.replace('</head>', `  <style id="tenstartup-subpages">\n${extra}\n  </style>\n</head>`);
+}
+function subPage(html, file, theme, extra) {
   if (!html.includes('assets/theme.css')) return html; // trang chuyển hướng cũ
   let s = contactInsteadOfPrice(html, file);
   s = s.replace(/[ \t]*<link rel="preconnect" href="https:\/\/fonts\.[^>]*>\n/g, '');
@@ -228,7 +261,8 @@ function subPage(html, file, theme) {
   s = s.replaceAll('assets/poster-invoicedesk.jpg" width', 'assets/trang-chu/poster-invoicedesk.webp" width');
   s = s.replace(/<img src="((?:\.\.\/)+)assets\/shot-(\w+)\.webp"(?=[^>]*fetchpriority="high")/, (img, base, name) =>
     `${img} srcset="${base}assets/trang-chu/shot-${name}-800.webp 800w, ${base}assets/shot-${name}.webp 1600w" sizes="(max-width: 1200px) calc(100vw - 32px), 1136px"`);
-  return s.replace(/<link rel="stylesheet" href="((?:\.\.\/)+)assets\/theme\.css[^>]*>/, (_, base) => `<style>\n${inlineCss(theme, base)}\n  </style>`);
+  s = s.replace(/<link rel="stylesheet" href="((?:\.\.\/)+)assets\/theme\.css[^>]*>/, (_, base) => `<style>\n${inlineCss(theme, base)}\n  </style>`);
+  return subpageChrome(s, file, extra);
 }
 
 /* ---------- Kiểm bản dựng: còn giá, mã QR hay số tài khoản thì dừng ---------- */
@@ -258,6 +292,7 @@ for (const name of readdirSync(ROOT)) if (!SKIP.has(name)) cpSync(join(ROOT, nam
 cpSync(join(SRC, 'fonts'), join(OUT, 'assets/fonts'), { recursive: true });
 cpSync(join(SRC, 'images'), join(OUT, 'assets/trang-chu'), { recursive: true });
 const theme = `${tokenCss}\n${read(join(ROOT, 'assets/theme.css'))}\n${read(join(SRC, 'so-cai.css'))}`;
+const subpageCss = compact(read(join(SRC, 'subpages.css')));
 
 const files = Object.fromEntries(await Promise.all(PRODUCTS.map(async (p) => [p.key, await installer(p)])));
 const changed = [];
@@ -266,7 +301,7 @@ for (const path of walk(OUT).filter((p) => p.endsWith('.html'))) {
   if (file === 'index.html') continue;
   const before = read(path);
   if (contactInsteadOfPrice(before, file) !== before) changed.push(file);
-  write(path, snap(subPage(before, file, theme)));
+  write(path, snap(subPage(before, file, theme, subpageCss)));
 }
 write(join(OUT, 'index.html'), snap(homePage(read(join(ROOT, 'index.html')), read(join(ROOT, 'cam-nang/index.html')), files, theme)));
 for (const name of ['llms.txt', 'llms-full.txt']) write(join(OUT, name), contactInsteadOfPrice(contactInLlms(read(join(ROOT, name))), name));
@@ -277,6 +312,7 @@ if (bad.length) {
   process.exit(1);
 }
 for (const { key, name } of PRODUCTS) console.log(`${name}: ${files[key].file ?? 'trang phát hành'} ${files[key].bytes ?? ''}`);
+console.log(`Trang con dùng giao diện TenStartup: ${themedPages.size}`);
 console.log(`Trang con có chữ về giá đã đổi: ${changed.length}\n  ${changed.join('\n  ')}`);
 console.log(`Cỡ chữ, bo góc viết tay đã đưa về token-chung.css: ${[...snapped].map(([from, to]) => `${from} → ${to}`).join('; ') || 'không có'}`);
 console.log(`Xong: ${walk(OUT).length} tệp, ${(walk(OUT).reduce((n, p) => n + statSync(p).size, 0) / 1048576).toFixed(1)} MB, ở ${OUT}`);
