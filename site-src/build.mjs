@@ -157,6 +157,54 @@ function latestPosts(list, count = 3) {
   })).sort((a, b) => b.date.localeCompare(a.date) || b.order - a.order).slice(0, count);
 }
 
+// Chỉ làm gọn các lối vào, không sửa tiêu đề bài gốc hoặc bỏ trang cẩm nang.
+const GUIDE_SHORTCUTS = [
+  ['cam-nang/so-khop-nkc/', 'Đối chiếu sổ nhật ký'],
+  ['cam-nang/tai-hoa-don-dien-tu-ca-nam/', 'Tải hóa đơn điện tử'],
+  ['cam-nang/tai-to-khai-khong-can-usb-token/', 'Tải tờ khai thuế'],
+  ['cam-nang/', 'Tất cả cẩm nang'],
+];
+const PRODUCT_SHORT = [
+  ['AuditSoft', 'Hồ sơ kiểm toán'],
+  ['InvoiceDesk', 'Tải và đối soát hóa đơn'],
+  ['TaxInsight', 'Tờ khai và giấy nộp tiền'],
+  ['Vietstock TP', 'Giao dịch liên kết'],
+];
+const HOME_POST_TITLES = {
+  'doi-chieu-hoa-don-dien-tu-cuoi-nam': 'Đối chiếu hóa đơn cuối năm',
+  'khoa-so-ke-toan-cuoi-nam-2026': 'Checklist khóa sổ cuối năm',
+  'xu-phat-ke-toan-kiem-toan-2026': 'Xử phạt kế toán, kiểm toán',
+};
+function withCompactNavigation(html, base) {
+  const guideLink = ([href, title]) => '<a class="nav-dropdown-item" href="' + base + href +
+    '"><div class="nav-dropdown-title">' + title + '</div></a>';
+  const listLink = ([href, title]) => '<li><a class="nav-link" href="' + base + href + '">' + title + '</a></li>';
+  let s = html.replace(/(<div id="navMenuProducts"[^>]*>)([\s\S]*?)(?=<\/li>)/,
+    (_, open, menu) => open + menu.replace(/<div class="nav-dropdown-title">[\s\S]*?<\/div>\s*<div class="nav-dropdown-desc">[\s\S]*?<\/div>/g,
+      item => {
+        const exact = PRODUCT_SHORT.find(([name]) => item.includes('>' + name + '<') || item.includes('>' + name + ' <span'));
+        return exact ? '<div class="nav-dropdown-title">' + exact[0] + '</div>\n                <div class="nav-dropdown-desc">' + exact[1] + '</div>' : item;
+      }));
+  s = s.replace(/(<div id="navMenuGuides"[^>]*>)[\s\S]*?(<\/div>\s*<\/li>)/,
+    (_, open, close) => open + '\n            ' + GUIDE_SHORTCUTS.map(guideLink).join('\n            ') + '\n          ' + close);
+  s = s.replace(/(<div id="navMobileDrawer"[^>]*>)([\s\S]*?)(?=<\/header>)/,
+    (_, open, drawer) => {
+      const clean = drawer.replace(/(<div class="nav-drawer-title">Hỗ trợ<\/div>\s*<ul>)[\s\S]*?(<\/ul>)/,
+        (_, list, close) => list + '\n        ' + [
+          GUIDE_SHORTCUTS.at(-1), ['#pricing','Liên hệ'], ['#faq','Câu hỏi thường gặp']
+        ].map(listLink).join('\n        ') + '\n      ' + close);
+      return open + clean.replace(/(<a href="[^"]*\/tools\/(auditsoft|invoicedesk|taxinsight|vietstock)\/"[^>]*>)[^<]*(<\/a>)/g,
+        (all, a, id, close) => {
+          const index=['auditsoft','invoicedesk','taxinsight','vietstock'].indexOf(id);
+          const [name, kind]=PRODUCT_SHORT[index];
+          return a + name + ' · ' + kind + close;
+        });
+    });
+  return s.replace(/(<footer class="footer">[\s\S]*?<\/footer>)/,
+    footer => footer.replace(/(<div class="footer-heading">Cẩm nang<\/div>\s*<ul class="footer-list">)[\s\S]*?(<\/ul>)/,
+      (_, list, close) => list + '\n            ' + GUIDE_SHORTCUTS.map(listLink).join('\n            ') + '\n          ' + close));
+}
+
 const LYNX_SITE = 'https://lynxai.vn/';
 function withLynxFooter(html) {
   return html.replace(/<footer class="footer">[\s\S]*?<\/footer>/, (footer) => {
@@ -173,7 +221,7 @@ function homePage(source, list, files, theme) {
 
   const data = {
     'icon.download': DOWNLOAD_ICON,
-    posts: latestPosts(list).map((p) => `          <a class="h-post" href="./${p.href}"><small>${p.group}</small><h3>${p.title}</h3><time datetime="${p.date.slice(0, 10)}">${vnDate(p.date)}</time></a>`).join('\n'),
+    posts: latestPosts(list).map((p) => `          <a class="h-post" href="./${p.href}"><small>${p.group}</small><h3>${HOME_POST_TITLES[p.href.split("/").filter(Boolean).at(-1)] || p.title}</h3><time datetime="${p.date.slice(0, 10)}">${vnDate(p.date)}</time></a>`).join('\n'),
     faq: faq.map(([, q, a]) => `            <details name="hoi-dap"><summary>${q}</summary><div>${a}</div></details>`).join('\n'),
   };
   for (const { key, name } of PRODUCTS) {
@@ -193,7 +241,7 @@ function homePage(source, list, files, theme) {
   const footer = mustMatch(contactInsteadOfPrice(list, 'cam-nang/index.html'), /<footer class="footer">[\s\S]*?<\/footer>/, 'chân trang')[0]
     .replaceAll('"../', '"./').replace(/\s*<span>Phiên bản mới nhất:[^<]*<\/span>/, '');
   const css = read(join(SRC, 'home.css')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n').trim();
-  return withProductIcons(`${head}
+  return withCompactNavigation(withProductIcons(`${head}
   <link rel="preload" href="./assets/fonts/be-vietnam-pro-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/be-vietnam-pro-700-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
   <style>
@@ -214,7 +262,7 @@ ${read(join(SRC, 'home.js')).trim()}
   </script>
 </body>
 </html>
-`);
+`), './');
 }
 
 /* ---------- CSS nhúng thẳng vào trang để không phải chờ thêm một lượt tải ---------- */
@@ -274,7 +322,7 @@ function subPage(html, file, theme, extra) {
   s = s.replace(/<img src="((?:\.\.\/)+)assets\/shot-(\w+)\.webp"(?=[^>]*fetchpriority="high")/, (img, base, name) =>
     `${img} srcset="${base}assets/trang-chu/shot-${name}-800.webp 800w, ${base}assets/shot-${name}.webp 1600w" sizes="(max-width: 1200px) calc(100vw - 32px), 1136px"`);
   s = s.replace(/<link rel="stylesheet" href="((?:\.\.\/)+)assets\/theme\.css[^>]*>/, (_, base) => `<style>\n${inlineCss(theme, base)}\n  </style>`);
-  return subpageChrome(withLynxFooter(s), file, extra);
+  return subpageChrome(withCompactNavigation(withLynxFooter(s), '../'.repeat(file.split('/').length - 1)), file, extra);
 }
 
 /* ---------- Kiểm bản dựng: còn giá, mã QR hay số tài khoản thì dừng ---------- */
