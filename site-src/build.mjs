@@ -193,7 +193,7 @@ function homePage(source, list, files, theme) {
   const footer = mustMatch(contactInsteadOfPrice(list, 'cam-nang/index.html'), /<footer class="footer">[\s\S]*?<\/footer>/, 'chân trang')[0]
     .replaceAll('"../', '"./').replace(/\s*<span>Phiên bản mới nhất:[^<]*<\/span>/, '');
   const css = read(join(SRC, 'home.css')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n').trim();
-  return `${head}
+  return withProductIcons(`${head}
   <link rel="preload" href="./assets/fonts/be-vietnam-pro-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/be-vietnam-pro-700-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
   <style>
@@ -214,11 +214,15 @@ ${read(join(SRC, 'home.js')).trim()}
   </script>
 </body>
 </html>
-`.replaceAll('assets/invoicedesk.png" alt=""', `${ICON}" alt=""`);
+`);
 }
 
 /* ---------- CSS nhúng thẳng vào trang để không phải chờ thêm một lượt tải ---------- */
-const ICON = 'assets/trang-chu/invoicedesk-96.webp';
+function withProductIcons(html) {
+  // Chỉ thay đường dẫn của icon; giữ nguyên ảnh chụp màn hình, video và logo TenStartup.
+  return html.replace(/\bsrc="((?:\.{1,2}\/)*assets\/)(invoicedesk\.png|taxinsight\.svg)"/g,
+    (_, base, name) => 'src="' + base + 'trang-chu/app-' + name.split('.')[0] + '.png"');
+}
 const compact = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n').trim();
 // Khối chuyển khoản không còn trên trang nào nên bỏ luôn các dòng CSS của nó.
 const inlineCss = (css, base) => compact(css)
@@ -265,7 +269,7 @@ function subPage(html, file, theme, extra) {
   let s = contactInsteadOfPrice(html, file);
   s = s.replace(/[ \t]*<link rel="preconnect" href="https:\/\/fonts\.[^>]*>\n/g, '');
   s = s.replace(/[ \t]*<link [^>]*fonts\.googleapis\.com[^>]*>\n/g, '');
-  s = s.replaceAll('assets/invoicedesk.png" alt=""', `${ICON}" alt=""`);
+  s = withProductIcons(s);
   s = s.replaceAll('assets/poster-invoicedesk.jpg" width', 'assets/trang-chu/poster-invoicedesk.webp" width');
   s = s.replace(/<img src="((?:\.\.\/)+)assets\/shot-(\w+)\.webp"(?=[^>]*fetchpriority="high")/, (img, base, name) =>
     `${img} srcset="${base}assets/trang-chu/shot-${name}-800.webp 800w, ${base}assets/shot-${name}.webp 1600w" sizes="(max-width: 1200px) calc(100vw - 32px), 1136px"`);
