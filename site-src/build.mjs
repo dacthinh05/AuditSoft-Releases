@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeAgentResources } from './agent-ready.mjs';
 import { snap, snapped, tokenCss } from './token.mjs';
 
 const SRC = dirname(fileURLToPath(import.meta.url));
@@ -242,6 +243,10 @@ function homePage(source, list, files, theme) {
     .replaceAll('"../', '"./').replace(/\s*<span>Phiên bản mới nhất:[^<]*<\/span>/, '');
   const css = read(join(SRC, 'home.css')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n').trim();
   return withCompactNavigation(withProductIcons(`${head}
+  <link rel="ai-catalog" href="/.well-known/ai-catalog.json" type="application/json">
+  <link rel="api-catalog" href="/.well-known/api-catalog.json" type="application/json">
+  <link rel="alternate" href="/index.md" type="text/markdown">
+  <script src="/assets/tenstartup-agent-tools.js?v=${hash(read(join(ROOT, 'assets/tenstartup-agent-tools.js')))}" defer></script>
   <link rel="preload" href="./assets/fonts/be-vietnam-pro-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/be-vietnam-pro-700-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
   <style>
@@ -370,6 +375,8 @@ for (const path of walk(OUT).filter((p) => p.endsWith('.html'))) {
 }
 write(join(OUT, 'index.html'), snap(homePage(read(join(ROOT, 'index.html')), read(join(ROOT, 'cam-nang/index.html')), files, theme)));
 for (const name of ['llms.txt', 'llms-full.txt']) write(join(OUT, name), contactInsteadOfPrice(contactInLlms(read(join(ROOT, name))), name));
+
+writeAgentResources(OUT);
 
 const bad = leftovers(OUT);
 if (bad.length) {

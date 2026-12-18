@@ -22,6 +22,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       # Ghép giao diện mới, lấy link và dung lượng bộ cài từ bản phát hành; còn giá hay thông tin chuyển khoản thì dừng.
+      - name: Test Agent Ready resources
+        run: node --test site-src/agent-ready.test.mjs
       - name: Build site
         run: node site-src/build.mjs --out _site
         env:
