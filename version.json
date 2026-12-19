@@ -1,18 +1,15 @@
 {
-  "version": "3.5.4",
+  "version": "3.5.5",
   "releaseDate": "2026-12-19",
-  "title": "AuditSoft v3.5.4: Chốt Công Nợ 331 Có Cờ Rủi Ro, Dòng Kiểm Tra Khớp, E252 Tách Dư Có Và Dư Nợ",
+  "title": "AuditSoft v3.5.5: Chép Phần Chữ Từ GLV Năm Trước Và Đợt 1, Sửa Mẫu D500",
   "changelog": [
-    "Chốt công nợ 331 có thêm 5 cờ rủi ro: Đứng từ ĐK, Nghi nhầm mã, Số lẻ, Bút toán bất thường, Mã trùng tên. Cột Lưu ý chỉ ghi tên cờ và số tiền; bấm vào thì mở sheet Danh mục cờ có giải thích, số chứng từ và bút toán đề xuất. Phần mềm chỉ đề xuất, không sửa sổ TH331, CT331.",
-    "Dòng 3 của sheet Chốt CN 331 kiểm tra Tổng Chốt và Đánh giá thanh toán với TH331, tách Dư Có và Dư Nợ. Dòng Cộng từng mã ở Bảng 2 ghi \"Khớp Bảng 1\" hoặc \"Lệch X đ\".",
-    "Sheet E252 trong file Chốt công nợ 331 có cột Tính chất và hai dòng tổng riêng: dư Nợ (trả trước) không còn cộng vào tổng phải trả. Nhà cung cấp có số dư USD trên TH331 ghi loại tiền USD.",
-    "Số dư USD lẻ trên TH331 không còn bị mất. Có cảnh báo khi tỷ giá ngầm lệch quá 5% so với tỷ giá cuối kỳ, và khi USD bằng 0 mà VND khác 0 hoặc ngược lại. Bảng 1 có thêm cột Tỷ giá.",
-    "Đối trừ 331 theo số hóa đơn, rồi theo đúng số tiền, phần còn lại theo FIFO. Đánh giá thanh toán dùng ngưỡng lớn hơn giữa thời hạn hợp đồng và 1,5 lần chu kỳ bình quân; dưới 3 lần thanh toán thì lấy 30 ngày. Vì vậy tuổi nợ và đánh giá của một số nhà cung cấp có thể khác bản trước.",
-    "Bảng 1 của 331 bỏ cột \"↓ CT\": bấm vào mã nhà cung cấp để xuống Bảng 2, bấm ô Dòng TH để mở đúng dòng trên TH331. Tab sổ nguồn màu cam, tab kết quả màu xanh lá.",
-    "Đọc đủ sổ tổng hợp công nợ khi dòng \"Tổng cộng\" nằm giữa bảng: trước đây phần mềm chỉ đọc tới dòng đó và báo lệch các đối tượng phía sau."
+    "Màn Làm phần hành có thêm khối Chép phần chữ từ GLV cũ: xem các câu KTV đã viết ở GLV năm trước hoặc GLV đợt 1, chọn câu cần dùng rồi chép sang file đang làm. Chạy phần hành trước rồi mới chép.",
+    "Phần mềm chỉ ghi vào ô trống và sao lưu file trước khi ghi. Ô đã chép được tô vàng, có dấu \"[Chép từ GLV 2025, KTV soát lại]\" ở đầu và vẫn còn khi chạy lại phần hành. Câu có số, ngày hoặc kết quả kiểm tra của kỳ trước không được chọn sẵn.",
+    "GLV cũ khác mẫu nhiều thì phần mềm chỉ tìm được chỗ cho một phần nhỏ, các câu còn lại KTV gõ ô đích. Không chép bảng thủ tục, lưu ý, sheet chọn mẫu và các bảng danh sách. G500 chưa có chức năng này.",
+    "Mẫu D500: sửa công thức chênh lệch 627 và chênh lệch tổng ở sheet D556.1, gồm cả bảng TK 155. GLV D500 đã tạo bằng bản trước không tự đổi."
   ],
-  "downloadUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.4/AuditSoft-3.5.4-Setup.exe",
-  "portableUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.4/AuditSoft-3.5.4-Portable.exe",
-  "sha256": "71eefa66722d312cadae4cd51203aa89aab0e9bd2e39083a0575207bd82f747c",
-  "signature": "aySkiSRGy6tzdKsYDPL80-7b5gh0e1n8TFoVQZbiMpwVUTa9rOLWoba3fFE8r2xcbOE9KlKQbT1_ymcCj68TDw"
+  "downloadUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.5/AuditSoft-3.5.5-Setup.exe",
+  "portableUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.5/AuditSoft-3.5.5-Portable.exe",
+  "sha256": "e573578f7361c00d7c19cff5518423fa1f2c93f62e3134f7e6cfe0bc5dbc4dc6",
+  "signature": "44GTsyBT4P0PJD9BDiQmQxgQDRrozY7pJUbet_VAQREEG9ORI7-JR2L8wTHKMXXJ65VPQ0Y723g4nDoz2vTcCQ"
 }
