@@ -1,17 +1,18 @@
 {
-  "version": "3.5.6",
+  "version": "3.5.7",
   "releaseDate": "2026-12-19",
-  "title": "AuditSoft v3.5.6: Đọc Hồ Sơ Paco Sample, E 380 Chỉ Lấy Tờ Khai Trong Niên Độ",
+  "title": "AuditSoft v3.5.7: Sửa Số Liệu D553, E 380, E252, G500 Và Chống Mất Dữ Liệu Hồ Sơ",
   "changelog": [
-    "Tab Chọn mẫu có nút Đọc hồ sơ Paco Sample: mở file .paco, so mẫu của Paco Sample với mẫu AuditSoft tính trên cùng sổ, và ghi rõ chỗ khác nhau. Đọc được file của Paco Sample tới bản 7.0.20. Hướng dẫn nằm ở mục Cách dùng trong cửa sổ so mẫu.",
-    "Từ file .paco, KTV chọn nhận thông tin chung (ADD) và kết quả kiểm tra mẫu vào hồ sơ. Phần mềm chỉ nhận phần KTV chọn. KTV đối chiếu lại với hồ sơ Paco Sample sau khi nhận.",
-    "Giấy làm việc Thuế E 380: tờ khai GTGT ghép theo cả tháng và năm, chỉ lấy tờ trong niên độ đang kiểm. Trước đây tờ khai 07/2025 bị cộng chung vào dòng tháng 7/2026, và tờ khai sau ngày khóa sổ vẫn bị so với sổ. Đã sửa cùng lỗi ở E 381, E 340, G 150 và phần so thuế TNCN của E400.",
-    "Cột \"PS CÓ 33311\" của E 380 lấy số phát sinh trên sổ, nên cột chênh lệch mới có tác dụng. Trước đây cột này chép lại số tờ khai và chênh lệch luôn bằng 0.",
-    "E 340 chỉ so chỉ tiêu [22] với [43] khi hai tờ khai liền kỳ. Số thuế của tờ khai 05/GTGT không còn ghi vào cột 33311 vì mẫu không có cột riêng cho số này.",
-    "File GLV đã tạo bằng bản trước không tự đổi: chạy lại phần hành Thuế, Lương và Doanh thu để lấy số đúng. Kiểm lại kỳ kiểm toán trong Thông tin hồ sơ trước khi chạy, vì tờ khai được chọn theo kỳ này."
+    "CẦN LÀM SAU KHI CẬP NHẬT: số liệu và câu kết luận trên GLV của Tồn kho, Phải trả, Thuế và Doanh thu chi phí tài chính có thay đổi. File GLV đã tạo bằng bản trước không tự đổi. KTV chạy lại các phần hành này rồi soát lại kết luận.",
+    "D553 và màn Kiểm kê kho: bảng Nhập - Xuất - Tồn chỉ có số lượng thì ghi \"Chỉ có SL\" và nêu tài khoản, tháng chưa đủ căn cứ. Trước đây phần tiền bị coi là 0 đồng nên báo lệch sai với sổ. Kho có số tiền vẫn so như trước.",
+    "E 380: có dòng Đầu kỳ, cột Số dư cộng số thuế phải nộp [40], chỉ tiêu để trống không còn lấy nhầm số bên cạnh. E 398 để trống và ghi chưa đủ căn cứ khi tờ khai không có chỉ tiêu [22].",
+    "E252: chỉ cộng thư xác nhận đã nhận. Chưa có thư nào thì ghi rõ là chưa có, KTV tự kết luận. Trước đây bảng có sẵn tỷ lệ và chữ \"Đạt mục tiêu\" dù chưa nhận thư.",
+    "G 591.1 và G 595: bỏ dấu kiểm tra và kết luận cut-off in sẵn. Đợt 1 không làm cut-off, đợt 2 không còn lấy nhầm chứng từ năm sau.",
+    "Hồ sơ an toàn hơn: khi một sổ hồ sơ không đọc được, phần mềm báo lỗi và dừng, không ghi sổ trống đè lên. Hồ sơ đã đóng được chặn ghi ở cả các lệnh xuất file. Nút \"Nạp cặp NKC mới\" hỏi lại khi còn thay đổi chưa lưu. Nếu ổ mạng bận lúc lưu, phần mềm sẽ báo để thử lại.",
+    "Phần mềm không còn tự tắt khi nạp hồ sơ có bảng tính thuế TNCN dung lượng lớn. Excel chạy ẩn được tắt khi chuyển file .xls quá thời gian chờ."
   ],
-  "downloadUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.6/AuditSoft-3.5.6-Setup.exe",
-  "portableUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.6/AuditSoft-3.5.6-Portable.exe",
-  "sha256": "36c8301e19974ab35e4e8aaa18012a12014847a84ba2fd1a1e7f7a6728154489",
-  "signature": "w_BkIf2cqOtbsmwF-74w2fqefEpR43AH2fiBXJqE52_xalAZNmHyyNTVX7u1UQs_0QleBXtAjciccWvd35HRBQ"
+  "downloadUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.7/AuditSoft-3.5.7-Setup.exe",
+  "portableUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.7/AuditSoft-3.5.7-Portable.exe",
+  "sha256": "af87e626c3dd5ae3a01b95f041a500c7cfa4f9aa3f205926cf34090cb3bd2ab4",
+  "signature": "S0wdxMChmPusJlhL-xekZBmwTjycliI4rg1X9q79zoPycC0LR-CvOlXpiOCi9Zh5Ud0QdTJzAQz5QdEWPldcAw"
 }
