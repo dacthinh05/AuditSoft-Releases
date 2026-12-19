@@ -1,8 +1,10 @@
 {
   "version": "3.5.6",
   "releaseDate": "2026-12-19",
-  "title": "AuditSoft v3.5.6: E 380 Chỉ Lấy Tờ Khai Trong Niên Độ, Cột 33311 Lấy Số Sổ",
+  "title": "AuditSoft v3.5.6: Đọc Hồ Sơ Paco Sample, E 380 Chỉ Lấy Tờ Khai Trong Niên Độ",
   "changelog": [
+    "Tab Chọn mẫu có nút Đọc hồ sơ Paco Sample: mở file .paco, so mẫu của Paco Sample với mẫu AuditSoft tính trên cùng sổ, và ghi rõ chỗ khác nhau. Đọc được file của Paco Sample tới bản 7.0.20. Hướng dẫn nằm ở mục Cách dùng trong cửa sổ so mẫu.",
+    "Từ file .paco, KTV chọn nhận thông tin chung (ADD) và kết quả kiểm tra mẫu vào hồ sơ. Phần mềm chỉ nhận phần KTV chọn. KTV đối chiếu lại với hồ sơ Paco Sample sau khi nhận.",
     "Giấy làm việc Thuế E 380: tờ khai GTGT ghép theo cả tháng và năm, chỉ lấy tờ trong niên độ đang kiểm. Trước đây tờ khai 07/2025 bị cộng chung vào dòng tháng 7/2026, và tờ khai sau ngày khóa sổ vẫn bị so với sổ. Đã sửa cùng lỗi ở E 381, E 340, G 150 và phần so thuế TNCN của E400.",
     "Cột \"PS CÓ 33311\" của E 380 lấy số phát sinh trên sổ, nên cột chênh lệch mới có tác dụng. Trước đây cột này chép lại số tờ khai và chênh lệch luôn bằng 0.",
     "E 340 chỉ so chỉ tiêu [22] với [43] khi hai tờ khai liền kỳ. Số thuế của tờ khai 05/GTGT không còn ghi vào cột 33311 vì mẫu không có cột riêng cho số này.",
@@ -10,6 +12,6 @@
   ],
   "downloadUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.6/AuditSoft-3.5.6-Setup.exe",
   "portableUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.6/AuditSoft-3.5.6-Portable.exe",
-  "sha256": "3eb2c050a2505868b24e0664ee3a252c476bb37ca61ec8148f1f69b87c7f9367",
-  "signature": "kta6gU_tAXnVmO9FIUKR9mdVz6KrJdk8EGcYsqyJFJM4btPhyqGAuhjkIUlFktU_jm9zwUxzryUcHNoypU7FAg"
+  "sha256": "36c8301e19974ab35e4e8aaa18012a12014847a84ba2fd1a1e7f7a6728154489",
+  "signature": "w_BkIf2cqOtbsmwF-74w2fqefEpR43AH2fiBXJqE52_xalAZNmHyyNTVX7u1UQs_0QleBXtAjciccWvd35HRBQ"
 }
