@@ -1,18 +1,17 @@
 {
-  "version": "3.5.7",
-  "releaseDate": "2026-12-19",
-  "title": "AuditSoft v3.5.7: Sửa Số Liệu D553, E 380, E252, G500 Và Chống Mất Dữ Liệu Hồ Sơ",
+  "version": "3.5.8",
+  "releaseDate": "2026-12-21",
+  "title": "AuditSoft v3.5.8: Gợi Ý A410–A450 Cho Hồ Sơ Paco Sample, Sửa Kỳ Đợt 1 Và E 490",
   "changelog": [
-    "CẦN LÀM SAU KHI CẬP NHẬT: số liệu và câu kết luận trên GLV của Tồn kho, Phải trả, Thuế và Doanh thu chi phí tài chính có thay đổi. File GLV đã tạo bằng bản trước không tự đổi. KTV chạy lại các phần hành này rồi soát lại kết luận.",
-    "D553 và màn Kiểm kê kho: bảng Nhập - Xuất - Tồn chỉ có số lượng thì ghi \"Chỉ có SL\" và nêu tài khoản, tháng chưa đủ căn cứ. Trước đây phần tiền bị coi là 0 đồng nên báo lệch sai với sổ. Kho có số tiền vẫn so như trước.",
-    "E 380: có dòng Đầu kỳ, cột Số dư cộng số thuế phải nộp [40], chỉ tiêu để trống không còn lấy nhầm số bên cạnh. E 398 để trống và ghi chưa đủ căn cứ khi tờ khai không có chỉ tiêu [22].",
-    "E252: chỉ cộng thư xác nhận đã nhận. Chưa có thư nào thì ghi rõ là chưa có, KTV tự kết luận. Trước đây bảng có sẵn tỷ lệ và chữ \"Đạt mục tiêu\" dù chưa nhận thư.",
-    "G 591.1 và G 595: bỏ dấu kiểm tra và kết luận cut-off in sẵn. Đợt 1 không làm cut-off, đợt 2 không còn lấy nhầm chứng từ năm sau.",
-    "Hồ sơ an toàn hơn: khi một sổ hồ sơ không đọc được, phần mềm báo lỗi và dừng, không ghi sổ trống đè lên. Hồ sơ đã đóng được chặn ghi ở cả các lệnh xuất file. Nút \"Nạp cặp NKC mới\" hỏi lại khi còn thay đổi chưa lưu. Nếu ổ mạng bận lúc lưu, phần mềm sẽ báo để thử lại.",
-    "Phần mềm không còn tự tắt khi nạp hồ sơ có bảng tính thuế TNCN dung lượng lớn. Excel chạy ẩn được tắt khi chuyển file .xls quá thời gian chờ."
+    "CẦN LÀM SAU KHI CẬP NHẬT: với hồ sơ đợt 1, số liệu trên D146, D 390, E 290, G 190.1 và E 490 có thay đổi. File GLV đã tạo bằng bản trước không tự đổi. KTV chạy lại các phần hành này rồi soát lại kết luận.",
+    "Mới: màn hình \"Gợi Ý A410–A450 Cho Paco Sample\" trong nhóm Công cụ. Màn hình điền sẵn phần Tìm hiểu chu trình A410–A450 vào file hồ sơ .paco: số liệu tính từ Nhật ký chung, câu mô tả và mục 3 do AI viết nháp theo ngành nghề. Chỉ ghi câu còn trống hoặc còn nguyên câu mẫu; sao lưu file gốc vào Ban_cu và xuất Excel đối chiếu. Đóng hồ sơ trong Paco Sample trước khi ghi.",
+    "Hồ sơ đợt 1: D146, D 390, E 290, G 190.1 lấy kỳ đợt 1 nhập ở Sửa HSKT, không còn cố định tháng 1 đến 6. E 490 không còn ghi số dư 334 tại 31/12 và kết luận như hồ sơ cả năm; bút toán 334 ghi ngày năm trước được cộng vào số dư tính lại.",
+    "Tạo GLV lần đầu: xóa người thực hiện, ngày và kết luận in sẵn trong bảng thủ tục của file mẫu.",
+    "Mở hồ sơ khác khi còn thay đổi chưa lưu: phần mềm hỏi lưu, bỏ hay hủy. Mở hồ sơ lỗi thì báo lên màn hình.",
+    "Bản quyền: mỗi bản quyền chỉ dùng trên đúng máy đã kích hoạt; gia hạn tính đúng số máy của thuê bao."
   ],
-  "downloadUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.7/AuditSoft-3.5.7-Setup.exe",
-  "portableUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.7/AuditSoft-3.5.7-Portable.exe",
-  "sha256": "af87e626c3dd5ae3a01b95f041a500c7cfa4f9aa3f205926cf34090cb3bd2ab4",
-  "signature": "S0wdxMChmPusJlhL-xekZBmwTjycliI4rg1X9q79zoPycC0LR-CvOlXpiOCi9Zh5Ud0QdTJzAQz5QdEWPldcAw"
+  "downloadUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.8/AuditSoft-3.5.8-Setup.exe",
+  "portableUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.8/AuditSoft-3.5.8-Portable.exe",
+  "sha256": "633cecbcc8ef44c35fa793fd4d126dbcae40b33d2104219c079be1409c0b3a15",
+  "signature": "IZ0osh0RfZ_ILUE_KWwOHIw346rL76B8wUXXUVSxPss0dUtR44ENDUMT-5k_AFvwSQktY2z_QOTgzA0abfBpBA"
 }
