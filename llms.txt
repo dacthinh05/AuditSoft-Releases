@@ -12,11 +12,11 @@
 
 ## Sản phẩm
 
-### AuditSoft 3.5.0
+### AuditSoft 3.5.8
 - Trang: https://tenstartup.com/tools/auditsoft/
 - Tải về: https://github.com/dacthinh05/AuditSoft-Releases/releases
 - Tóm tắt: Phần mềm làm hồ sơ kiểm toán báo cáo tài chính theo 4 giai đoạn: tiếp nhận sổ NKC và CĐSPS, lập kế hoạch và mức trọng yếu, thực hiện thủ tục theo từng phần hành, hoàn thành và lưu trữ hồ sơ. Tự điền bộ Giấy làm việc theo mẫu VACPA từ số liệu sổ sách.
-- Dùng thử: Dùng thử đầy đủ tính năng đến 31/12/2026
+- Dùng thử: Dùng thử đầy đủ tính năng đến 30/06/2027
 - Dữ liệu: Sổ sách và hồ sơ được xử lý và lưu trên máy của bạn. Trợ lý AI là tùy chọn: chỉ khi bạn bật và nhập API key Gemini của mình, phần nội dung cần soát xét mới được gửi tới Google.
 - Các gói bản quyền (theo máy; giá liên hệ Zalo 0817.567.008):
   - Gói 1 Năm (Chuyên Nghiệp) (1 năm (365 ngày) / 1 máy)
@@ -24,7 +24,7 @@
   - Early Bird — Vĩnh Viễn (Trọn đời / 1 máy, mở bán đến 31/12/2026)
   - Gia Hạn 1 Năm (1 năm (gia hạn))
 
-### InvoiceDesk 4.9.6
+### InvoiceDesk 5.1.6
 - Trang: https://tenstartup.com/tools/invoicedesk/
 - Tải về: https://github.com/dacthinh05/InvoiceDesk/releases
 - Tóm tắt: Tải hàng loạt hóa đơn mua vào, bán ra và hóa đơn máy tính tiền từ Cổng HĐĐT của Cục Thuế, tự chia khoảng tra cứu theo tháng để lấy đủ cả năm. Xuất bảng kê chi tiết từng dòng hàng và mẫu nhập MISA AMIS, FAST, HTKK.

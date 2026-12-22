@@ -12,11 +12,11 @@
 
 ## Sản phẩm
 
-### AuditSoft 3.5.0
+### AuditSoft 3.5.8
 - Trang: https://tenstartup.com/tools/auditsoft/
 - Tải về: https://github.com/dacthinh05/AuditSoft-Releases/releases
 - Tóm tắt: Phần mềm làm hồ sơ kiểm toán báo cáo tài chính theo 4 giai đoạn: tiếp nhận sổ NKC và CĐSPS, lập kế hoạch và mức trọng yếu, thực hiện thủ tục theo từng phần hành, hoàn thành và lưu trữ hồ sơ. Tự điền bộ Giấy làm việc theo mẫu VACPA từ số liệu sổ sách.
-- Dùng thử: Dùng thử đầy đủ tính năng đến 31/12/2026
+- Dùng thử: Dùng thử đầy đủ tính năng đến 30/06/2027
 - Dữ liệu: Sổ sách và hồ sơ được xử lý và lưu trên máy của bạn. Trợ lý AI là tùy chọn: chỉ khi bạn bật và nhập API key Gemini của mình, phần nội dung cần soát xét mới được gửi tới Google.
 - Các gói bản quyền (theo máy; giá liên hệ Zalo 0817.567.008):
   - Gói 1 Năm (Chuyên Nghiệp) (1 năm (365 ngày) / 1 máy)
@@ -68,7 +68,7 @@
 - G200: Chi phí SXKD & giá vốn
 - G500: Doanh thu & CP tài chính
 
-### InvoiceDesk 4.9.6
+### InvoiceDesk 5.1.6
 - Trang: https://tenstartup.com/tools/invoicedesk/
 - Tải về: https://github.com/dacthinh05/InvoiceDesk/releases
 - Tóm tắt: Tải hàng loạt hóa đơn mua vào, bán ra và hóa đơn máy tính tiền từ Cổng HĐĐT của Cục Thuế, tự chia khoảng tra cứu theo tháng để lấy đủ cả năm. Xuất bảng kê chi tiết từng dòng hàng và mẫu nhập MISA AMIS, FAST, HTKK.
@@ -148,7 +148,7 @@
 
 ## Câu hỏi thường gặp
 - Dữ liệu tài chính có bị đưa lên máy chủ không? Không. Sổ sách, hóa đơn và tờ khai được xử lý và lưu trên máy của bạn. InvoiceDesk và TaxInsight kết nối thẳng tới cổng của Cục Thuế bằng tài khoản của bạn để tải dữ liệu về. Trợ lý AI trong AuditSoft và InvoiceDesk là tùy chọn: chỉ khi bạn bật và nhập API key Gemini của mình, phần nội dung cần phân tích mới được gửi tới Google.
-- Dùng thử được bao lâu? Bản dùng thử có đầy đủ tính năng. AuditSoft: dùng thử đến 31/12/2026; InvoiceDesk: dùng thử 7 ngày; TaxInsight: dùng thử 7 ngày.
+- Dùng thử được bao lâu? Bản dùng thử có đầy đủ tính năng. AuditSoft: dùng thử đến 30/06/2027; InvoiceDesk: dùng thử 7 ngày; TaxInsight: dùng thử 7 ngày.
 - Đổi máy tính thì bản quyền có chuyển sang máy mới được không? Có. Bản quyền gắn với mã máy. Khi đổi máy, cài lại Windows hoặc máy hỏng, nhắn Zalo 0817.567.008 kèm mã máy mới để được cấp lại mã kích hoạt.
 - Khi Cục Thuế thay đổi cổng hoặc mẫu tờ khai thì sao? Các phần mềm tự kiểm tra bản cập nhật mỗi khi mở. Bản sửa lỗi tương thích được phát hành qua GitHub Releases trong thời hạn bản quyền của bạn.
 - Làm dịch vụ kế toán cho nhiều công ty nên chọn gói nào? TaxInsight có Gói Dịch Vụ / Đại Lý (1 Năm) (1 năm / 2 máy); gói cá nhân (1 năm) cũng không giới hạn số mã số thuế tải. Các gói còn lại tính theo máy; nhắn Zalo 0817.567.008 để được tư vấn gói phù hợp.
