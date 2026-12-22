@@ -33,7 +33,6 @@
 - Các gói bản quyền (theo máy; giá liên hệ Zalo 0817.567.008):
   - PRO 1 Năm (1 năm / 1 máy)
   - PRO 2 Năm (2 năm / 1 máy)
-  - Dùng Trọn Đời (Trọn đời / 1 máy)
 
 ### TaxInsight 3.16.5
 - Trang: https://tenstartup.com/tools/taxinsight/

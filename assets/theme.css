@@ -259,6 +259,8 @@ p { margin: 0; color: var(--text-muted); }
 
 /* Bảng giá */
 .pricing-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+/* Sản phẩm chỉ còn hai gói: chia đôi hàng, không để trống cột thứ ba */
+@media (min-width: 1025px) { .pricing-grid-3:not(:has(> :nth-child(3))) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .pricing-card { position: relative; display: flex; flex-direction: column; padding: 24px; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); }
 .pricing-card.featured { border: 2px solid var(--accent-primary); }
 .pricing-card .eyebrow { margin-bottom: 8px; }
