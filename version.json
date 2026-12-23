@@ -1,17 +1,22 @@
 {
-  "version": "3.5.8",
-  "releaseDate": "2026-12-21",
-  "title": "AuditSoft v3.5.8: Gợi Ý A410–A450 Cho Hồ Sơ Paco Sample, Sửa Kỳ Đợt 1 Và E 490",
+  "version": "3.5.9",
+  "releaseDate": "2026-12-24",
+  "title": "AuditSoft v3.5.9: Soát Gộp Kết Quả Máy, Sửa Công Nợ 131/331, Lương E400 Và Nhận Đúng File Ngân Hàng",
   "changelog": [
-    "CẦN LÀM SAU KHI CẬP NHẬT: với hồ sơ đợt 1, số liệu trên D146, D 390, E 290, G 190.1 và E 490 có thay đổi. File GLV đã tạo bằng bản trước không tự đổi. KTV chạy lại các phần hành này rồi soát lại kết luận.",
-    "Mới: màn hình \"Gợi Ý A410–A450 Cho Paco Sample\" trong nhóm Công cụ. Màn hình điền sẵn phần Tìm hiểu chu trình A410–A450 vào file hồ sơ .paco: số liệu tính từ Nhật ký chung, câu mô tả và mục 3 do AI viết nháp theo ngành nghề. Chỉ ghi câu còn trống hoặc còn nguyên câu mẫu; sao lưu file gốc vào Ban_cu và xuất Excel đối chiếu. Đóng hồ sơ trong Paco Sample trước khi ghi.",
-    "Hồ sơ đợt 1: D146, D 390, E 290, G 190.1 lấy kỳ đợt 1 nhập ở Sửa HSKT, không còn cố định tháng 1 đến 6. E 490 không còn ghi số dư 334 tại 31/12 và kết luận như hồ sơ cả năm; bút toán 334 ghi ngày năm trước được cộng vào số dư tính lại.",
-    "Tạo GLV lần đầu: xóa người thực hiện, ngày và kết luận in sẵn trong bảng thủ tục của file mẫu.",
-    "Mở hồ sơ khác khi còn thay đổi chưa lưu: phần mềm hỏi lưu, bỏ hay hủy. Mở hồ sơ lỗi thì báo lên màn hình.",
-    "Bản quyền: mỗi bản quyền chỉ dùng trên đúng máy đã kích hoạt; gia hạn tính đúng số máy của thuê bao."
+    "CẦN LÀM SAU KHI CẬP NHẬT: số liệu có thể đổi ở D100, D 310, E110, E 490, E 491, G 110, bảng vay và file Chốt CN. File GLV đã tạo bằng bản trước không tự đổi. KTV nạp lại CĐPS, sổ và sao kê, chạy lại các phần hành này rồi soát lại kết luận.",
+    "Hồ sơ đang làm dở: tiến độ % sẽ giảm, vì thủ tục máy đã chạy chỉ được tính là xong khi KTV xác nhận. Mở lại bảng A820 một lần để phần mềm tính lại. Nếu từng mở hồ sơ này ngay sau hồ sơ khách khác, xem lại PM ở A710 và đánh giá rủi ro.",
+    "Mới: nút \"Soát kết quả máy\" trong trang Chương trình thủ tục. Các thủ tục máy đã so và không vượt ngưỡng được chọn sẵn để KTV xem rồi xác nhận một lượt; dòng có chênh lệch hoặc cần xét đoán phải mở kết quả trước khi xác nhận.",
+    "Cổng phát hành: chặn khi còn bút toán chờ duyệt, khi rủi ro cao trên A820 chưa làm đủ thủ tục, và khi sai sót không điều chỉnh từ mức OM trở lên mà thành viên BGĐ chưa ghi kết luận. Khi loại bút toán, người duyệt chọn \"Đơn vị không điều chỉnh\" hoặc \"Đề xuất sai\".",
+    "GLV: máy không còn đánh sẵn dấu \"đã kiểm tra\" hay tự chấm điểm ở cuối phần hành; file xuất khấu hao, giá thành và G152 không còn ghi sẵn \"khớp\", \"đã đối chiếu\" khi chưa ai làm. Bút toán máy đề xuất chỉ vào cột điều chỉnh sau khi được duyệt. D 310, G 110 và bảng vay không còn cộng trùng hoặc bỏ sót số.",
+    "Công nợ: đọc đúng sổ có tiêu đề hai tầng và sổ song ngữ Việt - Hoa. TK 131 chốt theo FIFO thuần nên dự phòng có thể đổi; TK 331 giữ quy tắc cũ. Tuổi nợ tính từ ngày chứng từ đến ngày chốt, giống nhau giữa màn hình và file Chốt CN. Khi xuất, phần mềm báo đối tượng lệch số dư.",
+    "Lương và vay: E 490 điền bảng kiểm tra chi lương; E 491 tính đúng chênh lệch bảo hiểm và tách kinh phí công đoàn; E400 chỉ lấy chứng từ trong niên độ; nợ vay đến hạn trả tính theo niên độ của hồ sơ.",
+    "Đọc dữ liệu: không bỏ sót dòng nhật ký chung và tài sản có tên dễ nhầm với dòng cộng; đọc đúng số tiền dạng chữ trong sao kê và CĐPS; nhận đúng kỳ khi sổ dừng ở tháng 4, 5 hoặc 7. CĐPS có nhiều cột đầu kỳ trùng tên: màn hình đã chọn đúng cột, nhưng GLV có thể vẫn lấy cột đầu tiên, KTV cần đối chiếu lại số đầu kỳ trên GLV.",
+    "Quét hồ sơ: file nằm trong thư mục \"1. Du lieu khach hang\" không còn bị nhận nhầm là công nợ, nên sao kê ngân hàng vào đúng nhóm ngân hàng.",
+    "Thử nghiệm kiểm soát C110–C150: chọn điểm xuất phát ngẫu nhiên đều và chia kỳ theo năm tài chính. Mở lại thử nghiệm đã lưu có thể ra mẫu khác; phần mềm cảnh báo và giữ mẫu cũ trong hồ sơ.",
+    "Mở hồ sơ hoặc gắn thư mục của khách khác: không còn mang theo PM, đánh giá rủi ro của khách trước."
   ],
-  "downloadUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.8/AuditSoft-3.5.8-Setup.exe",
-  "portableUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.8/AuditSoft-3.5.8-Portable.exe",
-  "sha256": "633cecbcc8ef44c35fa793fd4d126dbcae40b33d2104219c079be1409c0b3a15",
-  "signature": "IZ0osh0RfZ_ILUE_KWwOHIw346rL76B8wUXXUVSxPss0dUtR44ENDUMT-5k_AFvwSQktY2z_QOTgzA0abfBpBA"
+  "downloadUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.9/AuditSoft-3.5.9-Setup.exe",
+  "portableUrl": "https://github.com/dacthinh05/AuditSoft-Releases/releases/download/v3.5.9/AuditSoft-3.5.9-Portable.exe",
+  "sha256": "92bb211c1eec2598621169364df5508cc2e3a86c47f268d1eca29a2680f39c2f",
+  "signature": "Rwt-0EP9Dit9aAVt2n81R6JKF_u72SYOosm9PigjrZl1G-UYy5DLyayDOe0bVwFR5Er8uz8SavNP06LCMr1aDg"
 }
