@@ -269,230 +269,206 @@
       <a href="https://github.com/dacthinh05/InvoiceDesk/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">Tải bản mới nhất</a>
     </div>
   </header>
+  <link rel="stylesheet" href="invoicedesk.css">
   <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow">InvoiceDesk 5.1.6</span>
-          <h1>Tải đủ hóa đơn điện tử cả năm, không phải tra cứu từng tháng</h1>
-          <p class="hero-lead">Cổng HĐĐT chỉ cho tra cứu tối đa 1 tháng mỗi lần. InvoiceDesk tự chia khoảng ngày và tải đủ hóa đơn mua vào, bán ra, máy tính tiền kèm XML gốc và PDF.</p>
-          <div class="hero-actions">
-            <a href="https://github.com/dacthinh05/InvoiceDesk/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg nowrap">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Tải bộ cài InvoiceDesk (.exe)</span>
-            </a>
-            <a href="#pricing" class="btn btn-ghost">Liên hệ</a>
-          </div>
-        </div>
-        <figure class="hero-figure">
-          <img src="../../assets/shot-invoicedesk.webp" alt="Ảnh chụp màn hình InvoiceDesk" class="shot" width="1600" height="853" fetchpriority="high" decoding="async">
-          <figcaption class="shot-caption">Danh sách hóa đơn trong InvoiceDesk. Tên, mã số thuế và số hóa đơn đã được che.</figcaption>
-        </figure>
-        <div class="hero-micro">
-          <span class="hero-micro-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Tải hóa đơn mua vào, bán ra và máy tính tiền cả năm</span></span>
-          <span class="hero-micro-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Bảng kê Excel chi tiết từng dòng hàng</span></span>
-          <span class="hero-micro-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Xuất mẫu nhập MISA AMIS, FAST, HTKK</span></span>
-          <span class="hero-micro-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Dùng thử 7 ngày</span></span>
+<div class="idk hoan">
+<section class="nam" aria-labelledby="tieu-de">
+  <div class="id-khung">
+    <nav class="article-breadcrumbs" aria-label="Đường dẫn điều hướng"><a href="../../">Trang chủ</a><span aria-hidden="true">/</span><a href="../../#downloads">Sản phẩm</a><span aria-hidden="true">/</span><span aria-current="page">InvoiceDesk</span></nav>
+    <h1 id="tieu-de">Tải đủ hóa đơn điện tử cả&nbsp;năm, <span>không phải tra cứu từng&nbsp;tháng</span></h1>
+    <p class="nam-mo-ta">Cổng HĐĐT chỉ cho tra 1 tháng mỗi lần. InvoiceDesk tự chia khoảng ngày rồi tải đủ 12 tháng, kèm XML gốc và PDF.</p>
+    <div class="nam-tai">
+      <a href="https://github.com/dacthinh05/InvoiceDesk/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Tải bộ cài InvoiceDesk (.exe)</span></a>
+      <div class="nam-yen-tam">
+        <p><b>Dùng thử 7 ngày.</b> Bản InvoiceDesk 5.1.6, Windows 10 và 11.</p>
+        <p>Hóa đơn tải thẳng từ Cổng về máy bạn, không qua máy chủ trung gian. <a href="#du-lieu">Xem dữ liệu nằm ở đâu</a></p>
+      </div>
+    </div>
+
+    <div class="ban" id="ban">
+      <div class="ban-dau">
+        <p class="ban-tinh" id="tinh"></p>
+        <button type="button" class="ban-lai" id="lai">Xem lại từ đầu</button>
+      </div>
+      <div class="vong-lai" id="vong-lai" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path id="cung" d="M1150 39 C1150 4 1120 4 1080 4 L720 4 C680 4 650 4 650 39" pathLength="1"/></svg><i class="mui"></i><span>Tháng 7 lỗi, phần mềm tự thử lại</span></div>
+      <div class="thang-hang" id="thang" role="group" aria-label="Chọn tháng để xem bảng kê"></div>
+      <div class="ban-chan">
+        <ul class="ban-chu-giai" aria-label="Mỗi ô là một tờ hóa đơn"><li><i class="to mua"></i>Mua vào</li><li><i class="to mtt"></i>Máy tính tiền</li><li><i class="to ban-ra"></i>Bán ra</li></ul>
+        <p>Mô phỏng bằng dữ liệu mẫu, không phải tốc độ tải thật.</p>
+      </div>
+    </div>
+    <noscript><p>Trang này có bảng kê mẫu bấm lọc được. Hãy bật JavaScript để xem.</p></noscript>
+  </div>
+</section>
+
+<section class="ke" aria-labelledby="ke-tieu-de">
+  <div class="id-khung">
+    <div class="ke-dau">
+      <h2 id="ke-tieu-de">Bảng kê <span id="ke-ky">cả năm 2025</span></h2>
+      <p>Tải xong là có bảng kê để lọc ngay. Bạn thử bấm vào một tháng ở trên, hoặc chọn dạng hóa đơn dưới đây, dòng cộng sẽ đổi theo. Tên công ty, mã số thuế và số tiền đều là ví dụ.</p>
+    </div>
+    <div class="loc">
+      <div class="loc-nhom" role="group" aria-label="Chiều hóa đơn" id="loc-chieu"></div>
+      <div class="loc-nhom" role="group" aria-label="Dạng hóa đơn" id="loc-dang"></div>
+    </div>
+    <div class="ke-khung">
+      <table class="ke-bang">
+        <thead><tr><th>Ký hiệu</th><th>Số HĐ</th><th>Ngày lập</th><th>Dạng HĐ</th><th>Bên bán, bên mua</th><th class="phai">Trước thuế</th><th class="phai">Thuế GTGT</th><th class="phai">Tổng tiền</th><th>Trạng thái</th></tr></thead>
+        <tbody id="dong"></tbody>
+      </table>
+      <div class="ke-chan"><p id="tong" aria-live="polite"></p><button type="button" id="them">Hiện thêm</button></div>
+    </div>
+    <p class="ke-them">Danh sách xuất từ Cổng chỉ có số tổng của từng tờ. InvoiceDesk lấy thêm chi tiết từng tờ, nên bảng kê Excel có từng dòng hàng với tên hàng, số lượng, đơn giá và thuế suất.</p>
+  </div>
+</section>
+
+<section class="viec" id="features" aria-labelledby="viec-tieu-de">
+  <div class="id-khung">
+    <div class="viec-mo">
+      <h2 id="viec-tieu-de">Từ tải hóa đơn đến bảng kê và đối soát</h2>
+      <div>
+        <h3>Tải đủ hóa đơn cả năm</h3>
+        <p>Bạn đăng nhập bằng tài khoản Cổng HĐĐT của công ty rồi chọn kỳ cần lấy. Phần mềm tải hóa đơn mua vào, bán ra và cả hóa đơn khởi tạo từ máy tính tiền, là loại phải tra ở mục riêng trên Cổng nên hay bị sót.</p>
+        <p>Gặp mã captcha, phần mềm tự đọc ngay trên máy, đọc sai thì bạn gõ tay. Tháng nào lỗi do mạng hay do Cổng Thuế gián đoạn, phần mềm tự thử lại vài lần. Vẫn chưa được thì nó báo rõ tháng nào còn thiếu để bạn bấm “Thử lại”.</p>
+      </div>
+    </div>
+
+    <figure class="anh-that">
+      <picture><source media="(max-width:760px)" srcset="anh/trang-thai-dt.webp" width="511" height="511"><img src="anh/trang-thai.webp" width="1658" height="511" loading="lazy" decoding="async" alt="Danh sách hóa đơn trong InvoiceDesk đang lọc các tờ thay thế, bị thay thế, điều chỉnh, bị điều chỉnh. Mỗi dòng có nút XML và PDF."></picture>
+      <figcaption>Ảnh chụp InvoiceDesk với dữ liệu mẫu, đã bỏ cột tên và mã số thuế. Tờ 00001089 thay cho tờ 00001042, nên chỉ tờ 00001089 còn được tính.</figcaption>
+    </figure>
+
+    <div class="viec-hai">
+      <div>
+        <h3>Trạng thái và rủi ro hóa đơn</h3>
+        <p>Tờ đã bị thay thế mà vẫn nằm trong bảng kê thì số thuế sẽ sai. Vì vậy phần mềm ghi rõ trạng thái từng tờ: gốc, điều chỉnh, bị điều chỉnh, thay thế, bị thay thế, hủy. Tờ nào thay cho tờ nào cũng được nối lại thành chuỗi để bạn lần theo.</p>
+        <p>Trước khi chốt kỳ, phần mềm rà giúp bạn hóa đơn sai kỳ (cut-off) và hóa đơn về muộn, đếm số lượng theo từng loại và lọc nhanh những tờ đang bị ẩn.</p>
+      </div>
+      <div>
+        <h3>XML, PDF gốc và bản thể hiện</h3>
+        <p>Bạn tải tệp XML gốc về máy hàng loạt. Cần bản PDF, phần mềm tải từ chính nhà cung cấp hóa đơn như MISA, Viettel, VNPT, BKAV, FPT, EasyInvoice, và kết xuất được cả bản thể hiện.</p>
+        <p>Phần mềm kiểm tra được cả chữ ký số trên hóa đơn. Còn tên tệp thì đổi hàng loạt theo một quy tắc, để lúc cần đưa cho kiểm toán bạn tìm ra ngay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="do" id="doi-soat" aria-labelledby="do-tieu-de">
+  <div class="id-khung do-luoi">
+    <div class="do-loi">
+      <h2 id="do-tieu-de">Bảng kê và đối soát</h2>
+      <p>Có đủ hóa đơn rồi thì tới việc dò với bảng kê của bạn. Phần mềm so danh sách trên Cổng thuế với bảng kê Excel theo mã số thuế và số hóa đơn, nhận ra cả mã số thuế chi nhánh.</p>
+      <p>Bạn kéo thử cây thước để xem từng dòng.</p>
+      <div class="so-chan">
+        <p class="doc" id="doc" aria-live="polite"></p>
+        <div class="so-nut">
+          <label class="keo"><span class="id-an">Kéo thước tới dòng</span><input type="range" id="keo" min="1" max="12" value="3" step="1"></label>
+          <button type="button" id="tiep">Chỗ lệch tiếp theo</button>
         </div>
       </div>
-    </section>
+    </div>
+    <div class="so-khung">
+      <div class="so-dau"><span>Trên Cổng thuế</span><span class="giua">Lệch thuế</span><span>Bảng kê của bạn</span></div>
+      <div class="so-than" id="than"><div id="hai-ben"></div><div class="thuoc" id="thuoc" aria-hidden="true"><i></i></div></div>
+      <p class="so-ghi">Dữ liệu mẫu, cột số là thuế GTGT. <span id="dem"></span></p>
+    </div>
+  </div>
+  <div class="id-khung nhom">
+    <p>Cây thước chỉ để minh họa cách dò. Trong phần mềm, kết quả được chia sẵn thành bốn nhóm như trong ảnh: chỉ có trên Cổng Thuế, chỉ có trên Bảng kê, lệch thuế GTGT và khớp thuế GTGT. Tờ nào chỉ ghép gần đúng thì có dấu cảnh báo để bạn xác nhận. Bạn xuất được kết quả ra Excel để xử lý tiếp. Tờ lệch thì bạn vẫn là người xem lại và quyết định số nào đúng.</p>
+    <div class="nhom-anh">
+      <img src="anh/nhom-1.webp" width="399" height="128" loading="lazy" decoding="async" alt="Nhóm chỉ có trên Cổng Thuế: 20.700.000 đồng, gồm 2 hóa đơn">
+      <img src="anh/nhom-2.webp" width="399" height="128" loading="lazy" decoding="async" alt="Nhóm chỉ có trên Bảng kê: 1.500.000 đồng, gồm 1 hóa đơn">
+      <img src="anh/nhom-3.webp" width="399" height="128" loading="lazy" decoding="async" alt="Nhóm lệch thuế GTGT: 630.000 đồng, gồm 2 nhóm lệch">
+      <img src="anh/nhom-4.webp" width="399" height="128" loading="lazy" decoding="async" alt="Nhóm khớp thuế GTGT: 379.617.000 đồng, gồm 176 nhóm khớp">
+      <p>Ảnh chụp InvoiceDesk, dữ liệu mẫu.</p>
+    </div>
+  </div>
+</section>
 
-    <section id="features" class="section section--alt">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Chức năng chính</span>
-          <h2>Từ tải hóa đơn đến bảng kê và đối soát</h2>
-          <p>Tải, phân loại, kết xuất và đối soát hóa đơn điện tử ngay trên máy của bạn.</p>
-        </div>
+<section class="xuat" aria-labelledby="xuat-tieu-de">
+  <div class="id-khung xuat-luoi">
+    <figure class="anh-that">
+      <picture><source media="(max-width:760px)" srcset="anh/thue-suat-dt.webp" width="480" height="423"><img src="anh/thue-suat.webp" width="1223" height="499" loading="lazy" decoding="async" alt="Bảng tổng hợp thuế GTGT mua vào trong InvoiceDesk, chia theo thuế suất: không chịu thuế, 0%, 5%, 8%, 10%."></picture>
+      <figcaption>Ảnh chụp bảng tổng hợp GTGT mua vào, dữ liệu mẫu, đã bỏ cột giá trị mua vào.</figcaption>
+    </figure>
+    <div>
+      <h2 id="xuat-tieu-de">Xuất mẫu nhập MISA AMIS, FAST, HTKK</h2>
+      <p>Số đã dò xong thì không phải gõ lại. InvoiceDesk xuất ra mẫu nhập của MISA AMIS, FAST và HTKK, tách sẵn theo thuế suất 0%, 5%, 8%, 10%.</p>
+      <p>Trước khi nhập vào sổ, bạn xem lại tài khoản hạch toán, vì phần này vẫn cần người làm kế toán quyết.</p>
+    </div>
+  </div>
+</section>
 
-        <div class="grid-2">
-          <div class="card">
-            <span class="eyebrow">TẢI HÓA ĐƠN</span>
-            <h3>Tải đủ hóa đơn cả năm</h3>
-            <ul class="feature-check-list">
-              <li class="feature-check-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Tải hóa đơn mua vào, bán ra và hóa đơn khởi tạo từ máy tính tiền (MTT).</span>
-              </li>
-              <li class="feature-check-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Tự chia khoảng ngày theo tháng vì Cổng HĐĐT chỉ cho tra cứu tối đa 1 tháng mỗi lần; tự tải lại các tháng bị lỗi.</span>
-              </li>
-              <li class="feature-check-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Tự nhận diện mã captcha ngay trên máy, cho nhập tay khi nhận sai.</span>
-              </li>
-            </ul>
-          </div>
-          <div class="card">
-            <span class="eyebrow">TỆP GỐC</span>
-            <h3>XML, PDF gốc và bản thể hiện</h3>
-            <ul class="feature-check-list">
-              <li class="feature-check-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Lưu tệp XML gốc và tải PDF gốc từ nhà cung cấp hóa đơn (MISA, Viettel, VNPT, BKAV, FPT, EasyInvoice…).</span>
-              </li>
-              <li class="feature-check-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Kết xuất bản thể hiện hóa đơn, kiểm tra chữ ký số.</span>
-              </li>
-              <li class="feature-check-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Đổi tên tệp hàng loạt theo quy tắc thống nhất.</span>
-              </li>
-            </ul>
-          </div>
-          <div class="card">
-            <span class="eyebrow">PHÂN LOẠI</span>
-            <h3>Trạng thái và rủi ro hóa đơn</h3>
-            <ul class="feature-check-list">
-              <li class="feature-check-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Phân loại 6 trạng thái: gốc, điều chỉnh, bị điều chỉnh, thay thế, bị thay thế, hủy; dựng chuỗi hóa đơn thay thế.</span>
-              </li>
-              <li class="feature-check-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Rà soát rủi ro, cut-off kỳ kế toán, phát hiện hóa đơn về muộn.</span>
-              </li>
-              <li class="feature-check-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Thống kê số lượng theo từng loại hóa đơn, lọc nhanh hóa đơn bị ẩn.</span>
-              </li>
-            </ul>
-          </div>
-          <div class="card">
-            <span class="eyebrow">KẾT XUẤT</span>
-            <h3>Bảng kê và đối soát</h3>
-            <ul class="feature-check-list">
-              <li class="feature-check-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Bảng kê Excel chi tiết từng dòng hàng: tên hàng, số lượng, đơn giá, thuế suất.</span>
-              </li>
-              <li class="feature-check-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Xuất mẫu nhập MISA AMIS, FAST và HTKK (tách thuế suất 0%, 5%, 8%, 10%).</span>
-              </li>
-              <li class="feature-check-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Đối soát danh sách hóa đơn trên Cổng thuế với bảng kê của bạn theo mã số thuế và số hóa đơn, nhận diện mã số thuế chi nhánh.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
+<section class="so-sanh" id="comparison" aria-labelledby="ss-tieu-de">
+  <div class="id-khung">
+    <h2 id="ss-tieu-de">Làm tay so với InvoiceDesk</h2>
+    <table class="ss-bang">
+      <thead><tr><th scope="col">Công việc</th><th scope="col">Làm tay</th><th scope="col">InvoiceDesk</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Khoảng ngày tra cứu</th><td data-nhan="Làm tay">Cổng HĐĐT chỉ cho tra 1 tháng mỗi lần, phải chia nhiều đợt</td><td data-nhan="InvoiceDesk">Tự chia theo tháng và tải đủ cả năm</td></tr>
+        <tr><th scope="row">Mã captcha</th><td data-nhan="Làm tay">Gõ tay mỗi lần đăng nhập</td><td data-nhan="InvoiceDesk">Tự nhận diện trên máy, cho nhập tay khi nhận sai</td></tr>
+        <tr><th scope="row">Dữ liệu xuất Excel</th><td data-nhan="Làm tay">Chỉ có tổng tiền và mã số thuế</td><td data-nhan="InvoiceDesk">Chi tiết từng dòng hàng, đơn giá, thuế suất</td></tr>
+        <tr><th scope="row">Tệp gốc</th><td data-nhan="Làm tay">Tải lẻ từng XML hoặc PDF</td><td data-nhan="InvoiceDesk">XML gốc, PDF gốc từ nhà cung cấp và bản thể hiện</td></tr>
+        <tr><th scope="row">Đưa vào phần mềm kế toán</th><td data-nhan="Làm tay">Nhập tay lại từng hóa đơn</td><td data-nhan="InvoiceDesk">Xuất mẫu nhập MISA AMIS, FAST, HTKK</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
-        <p class="lead-note"><strong>Về dữ liệu:</strong> Hóa đơn được tải thẳng từ Cổng HĐĐT về máy của bạn, thông tin đăng nhập lưu mã hóa trên máy, không qua máy chủ trung gian. Trợ lý AI Gemini là tùy chọn và dùng API key của bạn.</p>
-      </div>
-    </section>
+<section class="du-lieu" id="du-lieu" aria-labelledby="dl-tieu-de">
+  <div class="id-khung dl-luoi">
+    <h2 id="dl-tieu-de">Hóa đơn và thông tin đăng nhập nằm ở đâu</h2>
+    <div class="dl-loi">
+      <p>Hóa đơn được tải thẳng từ Cổng HĐĐT về máy của bạn, thông tin đăng nhập lưu mã hóa trên máy, không qua máy chủ trung gian.</p>
+      <p>Trợ lý AI Gemini là tùy chọn và dùng API key của bạn. Chỉ khi bạn bật trợ lý và nhập key thì phần nội dung cần phân tích mới được gửi tới Google.</p>
+    </div>
+  </div>
+</section>
 
-    <section id="showcase" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Video demo</span>
-          <h2>Xem InvoiceDesk trong 24 giây</h2>
-          <p>Video minh họa dùng dữ liệu mẫu.</p>
-        </div>
+<section class="phim" id="showcase" aria-labelledby="phim-tieu-de">
+  <div class="id-khung phim-luoi">
+    <div class="phim-khung">
+      <video id="phim" controls playsinline preload="none" poster="anh/video-bia.webp" width="1920" height="1080"><source src="../../assets/video-invoicedesk.mp4" type="video/mp4"></video>
+      <button type="button" id="phim-mo"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Xem video 24 giây</span></button>
+    </div>
+    <div>
+      <h2 id="phim-tieu-de">Xem InvoiceDesk trong 24 giây</h2>
+      <p>Video minh họa dùng dữ liệu mẫu. Bạn đang cần xem phần nào thì bấm thẳng vào phần đó.</p>
+      <ol class="phim-doan">
+        <li><button type="button" data-giay="7"><span>0:07</span>Tải hàng loạt</button></li>
+        <li><button type="button" data-giay="12"><span>0:12</span>Phân loại trạng thái</button></li>
+        <li><button type="button" data-giay="16.5"><span>0:16</span>Xuất Excel theo mẫu</button></li>
+        <li><button type="button" data-giay="20.5"><span>0:20</span>Rà soát hóa đơn về muộn</button></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
-        <video class="shot" controls playsinline preload="none" poster="../../assets/poster-invoicedesk.jpg" width="1920" height="1080">
-          <source src="../../assets/video-invoicedesk.mp4" type="video/mp4">
-        </video>
-      </div>
-    </section>
-    <section id="comparison" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Làm tay và dùng phần mềm</span>
-          <h2>Làm tay so với InvoiceDesk</h2>
-          <p>Những việc phần mềm làm thay bạn trong mùa quyết toán.</p>
-        </div>
+<section class="ban-quyen" id="pricing" aria-labelledby="mua-tieu-de">
+  <div class="id-khung">
+    <div class="mua-dau">
+      <h2 id="mua-tieu-de">Mua bản quyền InvoiceDesk</h2>
+      <p>Bạn dùng thử đầy đủ tính năng 7 ngày trước đã. Thấy hợp thì nhắn Zalo 0817.567.008 để được tư vấn gói phù hợp và nhận mã kích hoạt. Bản quyền tính theo máy.</p>
+    </div>
+    <div class="goi">
+      <div><h3>PRO 1 Năm</h3><p>Dùng trong 1 năm cho 1 máy.</p><a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="btn btn-secondary nowrap" aria-label="Liên hệ qua Zalo về gói PRO 1 Năm">Liên hệ qua Zalo</a></div>
+      <div class="nen"><h3>PRO 2 Năm <span>Khuyên dùng</span></h3><p>Dùng trong 2 năm cho 1 máy.</p><a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="btn btn-primary nowrap" aria-label="Liên hệ qua Zalo về gói PRO 2 Năm">Liên hệ qua Zalo</a></div>
+    </div>
+    <p class="doc-them">Muốn đọc kỹ trước khi tải, bạn xem cẩm nang <a href="../../cam-nang/tai-hoa-don-dien-tu-ca-nam/">tải hóa đơn điện tử cả năm từ Cổng HĐĐT</a>. Sau khi có hóa đơn, bài <a href="../../cam-nang/so-khop-nkc/">đối chiếu sổ nhật ký</a> và bài <a href="../../cam-nang/tai-to-khai-khong-can-usb-token/">tải tờ khai thuế</a> nói về hai việc thường làm tiếp theo.</p>
+  </div>
+</section>
 
-        <div class="comparison-table-wrap">
-          <table class="comparison-table">
-            <thead>
-              <tr>
-                <th class="col-task">Công việc</th>
-                <th class="col-bad">Làm tay</th>
-                <th class="col-good">InvoiceDesk</th>
-              </tr>
-            </thead>
-            <tbody>
-            <tr>
-              <td class="col-task">Khoảng ngày tra cứu</td>
-              <td class="col-bad" data-label="Làm tay">Cổng HĐĐT chỉ cho tra 1 tháng mỗi lần, phải chia nhiều&nbsp;đợt</td>
-              <td class="col-good" data-label="InvoiceDesk">Tự chia theo tháng và tải đủ cả&nbsp;năm</td>
-            </tr>
-            <tr>
-              <td class="col-task">Mã captcha</td>
-              <td class="col-bad" data-label="Làm tay">Gõ tay mỗi lần đăng&nbsp;nhập</td>
-              <td class="col-good" data-label="InvoiceDesk">Tự nhận diện trên máy, cho nhập tay khi nhận&nbsp;sai</td>
-            </tr>
-            <tr>
-              <td class="col-task">Dữ liệu xuất Excel</td>
-              <td class="col-bad" data-label="Làm tay">Chỉ có tổng tiền và mã số&nbsp;thuế</td>
-              <td class="col-good" data-label="InvoiceDesk">Chi tiết từng dòng hàng, đơn giá, thuế&nbsp;suất</td>
-            </tr>
-            <tr>
-              <td class="col-task">Tệp gốc</td>
-              <td class="col-bad" data-label="Làm tay">Tải lẻ từng XML hoặc&nbsp;PDF</td>
-              <td class="col-good" data-label="InvoiceDesk">XML gốc, PDF gốc từ nhà cung cấp và bản thể&nbsp;hiện</td>
-            </tr>
-            <tr>
-              <td class="col-task">Đưa vào phần mềm kế toán</td>
-              <td class="col-bad" data-label="Làm tay">Nhập tay lại từng hóa&nbsp;đơn</td>
-              <td class="col-good" data-label="InvoiceDesk">Xuất mẫu nhập MISA AMIS, FAST,&nbsp;HTKK</td>
-            </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="pricing" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Liên hệ</span>
-          <h2>Mua bản quyền InvoiceDesk</h2>
-          <p>Dùng thử đầy đủ tính năng 7 ngày. Bản quyền tính theo máy. Nhắn Zalo 0817.567.008 để được tư vấn gói phù hợp và nhận mã kích hoạt.</p>
-        </div>
-
-        <div class="pricing-grid-3">
-          <div class="pricing-card">
-            <span class="eyebrow">1 năm / 1 máy</span>
-            <h3 class="plan-name">PRO 1 Năm</h3>
-            <p class="plan-note">Dùng trong 1 năm cho 1 máy.</p>
-            <div class="plan-cta">
-              <a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block nowrap">Liên hệ qua Zalo</a>
-            </div>
-          </div>
-          <div class="pricing-card featured">
-            <div class="featured-pill">Khuyên dùng</div>
-            <span class="eyebrow">2 năm / 1 máy</span>
-            <h3 class="plan-name">PRO 2 Năm</h3>
-            <p class="plan-note">Dùng trong 2 năm cho 1 máy.</p>
-            <div class="plan-cta">
-              <a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block nowrap">Liên hệ qua Zalo</a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="section section--alt">
-      <div class="container">
-        <div class="final-cta">
-          <h2>Tải và đối soát hóa đơn điện tử cả năm từ Cổng HĐĐT</h2>
-          <p>Dùng thử đầy đủ tính năng 7 ngày. Bộ cài cho Windows 10 và 11, tự kiểm tra bản cập nhật khi mở.</p>
-          <div class="final-cta-actions">
-            <a href="https://github.com/dacthinh05/InvoiceDesk/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg nowrap">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Tải bộ cài InvoiceDesk (.exe)</span>
-            </a>
-            <a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Hỏi qua Zalo</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
+<section class="cuoi" aria-labelledby="cuoi-tieu-de">
+  <div class="id-khung">
+    <h2 id="cuoi-tieu-de">Tải và đối soát hóa đơn điện tử cả năm từ Cổng HĐĐT</h2>
+    <p>Dùng thử đầy đủ tính năng 7 ngày. Bộ cài cho Windows 10 và 11, tự kiểm tra bản cập nhật khi mở.</p>
+    <div class="cuoi-nut">
+      <a href="https://github.com/dacthinh05/InvoiceDesk/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg nowrap"><span>Tải bộ cài InvoiceDesk (.exe)</span></a>
+      <a href="https://zalo.me/0817567008" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Hỏi qua Zalo</a>
+    </div>
+  </div>
+</section>
+</div>
   </main>
   <footer class="footer">
     <div class="container">
@@ -553,5 +529,6 @@
   </footer>
 
   <script src="../../assets/nav.js?v=1.1.1"></script>
+  <script src="invoicedesk.js" defer></script>
 </body>
 </html>
