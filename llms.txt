@@ -24,7 +24,7 @@
   - Early Bird — Vĩnh Viễn (Trọn đời / 1 máy, mở bán đến 31/12/2026)
   - Gia Hạn 1 Năm (1 năm (gia hạn))
 
-### InvoiceDesk 5.1.6
+### InvoiceDesk 5.1.8
 - Trang: https://tenstartup.com/tools/invoicedesk/
 - Tải về: https://github.com/dacthinh05/InvoiceDesk/releases
 - Tóm tắt: Tải hàng loạt hóa đơn mua vào, bán ra và hóa đơn máy tính tiền từ Cổng HĐĐT của Cục Thuế, tự chia khoảng tra cứu theo tháng để lấy đủ cả năm. Xuất bảng kê chi tiết từng dòng hàng và mẫu nhập MISA AMIS, FAST, HTKK.
